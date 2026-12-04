@@ -1,0 +1,23 @@
+# bağımlılıklar ve geçici dosyalar
+node_modules/
+**/__pycache__/
+**/.venv/
+*.log
+~$*
+.claude/settings.local.json
+
+# GERÇEK MÜŞTERİ VERİSİ: depoya girmez (kişisel veri / KVKK)
+RPR002*.docx
+B-*E İMZA.pdf
+baca-takip/tools/word_xlsx/girdi/
+baca-takip/tools/word_xlsx/cikti/
+
+# üçüncü taraf / ilgisiz belgeler
+TEZ_YAZIM_KILAVUZU_*.docx
+base-etiket-*.svg
+
+# gizli bilgiler
+.env
+.env.*
+*.dump
+*.dump.gpg

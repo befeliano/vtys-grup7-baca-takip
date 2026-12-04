@@ -1,0 +1,1371 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>
+@font-face{font-family:Onest;src:url(file:///C:/Users/befes/Desktop/VTYS-Proje/baca-takip/web/assets/fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Onest;src:url(file:///C:/Users/befes/Desktop/VTYS-Proje/baca-takip/web/assets/fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+body{margin:0;background:#fff;font:13px/1.25 Onest,sans-serif;color:#1B2430}
+.sekil{position:relative;display:inline-block;padding:22px 26px 14px;background:#FAF7F2;margin:0 0 40px}
+.izgara{display:flex;gap:74px;align-items:flex-start}.kol{display:flex;flex-direction:column;gap:30px}
+.kutu{background:#fff;border:1.6px solid var(--r);border-radius:10px;min-width:250px;overflow:hidden;position:relative;z-index:2}
+.kutu .bas{background:var(--s);color:var(--r);font-weight:700;font-size:15px;padding:7px 12px;text-align:center;border-bottom:1.4px solid var(--r)}
+.kutu .bas small{display:block;font-weight:500;font-size:11px;opacity:.8}
+.kutu.taslak{border-style:dashed;min-width:170px;background:var(--s)}.kutu.taslak .bas{border:0}
+.sat{display:grid;grid-template-columns:52px 1fr auto 40px;align-items:center;gap:6px;padding:3px 10px;height:24px;box-sizing:border-box}
+.sat:nth-child(odd){background:#fbfaf7}.ad{font-weight:500}.ad.kalin{font-weight:700}.tip{color:#5E6774;font-size:12px}.tip.enum{font-style:italic;color:#7B4F7D}
+.rozet{display:flex;gap:2px}.rozet b,.lejant b.pk,.lejant b.fk{font-size:9.5px;font-weight:700;padding:1px 4px;border-radius:4px;border:1px solid}
+.pk{background:#FBF1C9;color:#8A6A00;border-color:#E2CB6B!important}.fk{background:#E2F1E6;color:#2F6B45;border-color:#9DCBAA!important}
+.bayrak{display:flex;gap:2px;justify-content:flex-end}.bayrak i,.lejant i{font-style:normal;font-size:9.5px;font-weight:700;border:1px solid #9AA1AB;border-radius:4px;padding:0 3px;color:#3c4654;background:#fff}
+i.u{border-color:#6f8fc0;color:#3B5A82}i.g{border-color:#c79a62;color:#8a5a1a}
+.notlar{width:250px}.not{background:#fff;border:1px solid #E6DFD3;border-radius:10px;padding:10px 13px}.not b{color:#C2551F;font-size:14px}.not p{margin:5px 0 0;color:#3c4654}
+svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:visible}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;color:#5E6774;font-size:12px;align-items:center}.lejant .kesik{border:1.2px dashed #9AA1AB;border-radius:5px;padding:0 6px}
+.gsvg svg{display:block;height:auto}.gsvg text{font-family:Onest}.genel .izgara{gap:46px}.genel .kol{gap:18px}.kutu.mini{min-width:200px}.kutu.mini .bas{border:0;font-size:14px;padding:9px 12px}
+</style></head><body><section class="sekil" id="sekil-A"><div class="izgara"><div class="kol"><div class="kutu" data-t="il" style="--r:#6F757E;--s:#ECECEA"><div class="bas">il</div><div class="sat" data-k="il_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">il_id</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="il_adi"><span class="rozet"></span>
+    <span class="ad ">il_adi</span><span class="tip ">varchar(30)</span>
+    <span class="bayrak"><i class="u">U</i></span></div></div><div class="kutu" data-t="ilce" style="--r:#6F757E;--s:#ECECEA"><div class="bas">ilce</div><div class="sat" data-k="ilce_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">ilce_id</span><span class="tip ">integer</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="il_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">il_id</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="ilce_adi"><span class="rozet"></span>
+    <span class="ad ">ilce_adi</span><span class="tip ">varchar(50)</span>
+    <span class="bayrak"></span></div></div></div><div class="kol"><div class="kutu" data-t="bina" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">bina</div><div class="sat" data-k="bina_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">bina_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="ilce_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">ilce_id</span><span class="tip ">integer</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="mahalle"><span class="rozet"></span>
+    <span class="ad ">mahalle</span><span class="tip ">varchar(100)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="cadde_sokak"><span class="rozet"></span>
+    <span class="ad ">cadde_sokak</span><span class="tip ">varchar(150)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="dis_kapi_no"><span class="rozet"></span>
+    <span class="ad ">dis_kapi_no</span><span class="tip ">varchar(10)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="ic_kapi_no"><span class="rozet"></span>
+    <span class="ad ">ic_kapi_no</span><span class="tip ">varchar(10)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="bina_adi"><span class="rozet"></span>
+    <span class="ad ">bina_adi</span><span class="tip ">varchar(150)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="adres_ham"><span class="rozet"></span>
+    <span class="ad ">adres_ham</span><span class="tip ">text</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="adres_normalize"><span class="rozet"></span>
+    <span class="ad ">adres_normalize</span><span class="tip ">text</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="rakim"><span class="rozet"></span>
+    <span class="ad ">rakim</span><span class="tip ">numeric(6,1)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="aktif_mi"><span class="rozet"></span>
+    <span class="ad ">aktif_mi</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="olusturma_zamani"><span class="rozet"></span>
+    <span class="ad ">olusturma_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="guncelleme_zamani"><span class="rozet"></span>
+    <span class="ad ">guncelleme_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div></div><div class="kutu" data-t="adres_kisaltma" style="--r:#6F757E;--s:#ECECEA"><div class="bas">adres_kisaltma</div><div class="sat" data-k="kisaltma_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">kisaltma_id</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="kisaltma"><span class="rozet"></span>
+    <span class="ad ">kisaltma</span><span class="tip ">varchar(15)</span>
+    <span class="bayrak"><i class="u">U</i></span></div><div class="sat" data-k="acik_hali"><span class="rozet"></span>
+    <span class="ad ">acik_hali</span><span class="tip ">varchar(30)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="aktif_mi"><span class="rozet"></span>
+    <span class="ad ">aktif_mi</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div></div></div><div class="kol"><div class="kutu" data-t="musteri" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">musteri</div><div class="sat" data-k="musteri_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">musteri_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="musteri_tipi"><span class="rozet"></span>
+    <span class="ad ">musteri_tipi</span><span class="tip enum">musteri_tipi</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="ad_unvan"><span class="rozet"></span>
+    <span class="ad ">ad_unvan</span><span class="tip ">varchar(200)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="ad_normalize"><span class="rozet"></span>
+    <span class="ad ">ad_normalize</span><span class="tip ">varchar(200)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="telefon"><span class="rozet"></span>
+    <span class="ad ">telefon</span><span class="tip ">varchar(20)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="eposta"><span class="rozet"></span>
+    <span class="ad ">eposta</span><span class="tip ">varchar(120)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="aktif_mi"><span class="rozet"></span>
+    <span class="ad ">aktif_mi</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="olusturma_zamani"><span class="rozet"></span>
+    <span class="ad ">olusturma_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="guncelleme_zamani"><span class="rozet"></span>
+    <span class="ad ">guncelleme_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div></div><div class="kutu" data-t="firma" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">firma</div><div class="sat" data-k="firma_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">firma_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="unvan"><span class="rozet"></span>
+    <span class="ad ">unvan</span><span class="tip ">varchar(200)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="unvan_normalize"><span class="rozet"></span>
+    <span class="ad ">unvan_normalize</span><span class="tip ">varchar(200)</span>
+    <span class="bayrak"><i class="u">U</i></span></div><div class="sat" data-k="firma_turu"><span class="rozet"></span>
+    <span class="ad ">firma_turu</span><span class="tip enum">firma_turu</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="vergi_no"><span class="rozet"></span>
+    <span class="ad ">vergi_no</span><span class="tip ">varchar(10)</span>
+    <span class="bayrak"><i class="u">U</i><i class="n">N</i></span></div><div class="sat" data-k="telefon"><span class="rozet"></span>
+    <span class="ad ">telefon</span><span class="tip ">varchar(20)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="eposta"><span class="rozet"></span>
+    <span class="ad ">eposta</span><span class="tip ">varchar(120)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="adres"><span class="rozet"></span>
+    <span class="ad ">adres</span><span class="tip ">text</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="aktif_mi"><span class="rozet"></span>
+    <span class="ad ">aktif_mi</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="olusturma_zamani"><span class="rozet"></span>
+    <span class="ad ">olusturma_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="guncelleme_zamani"><span class="rozet"></span>
+    <span class="ad ">guncelleme_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div></div></div><div class="kol"><div class="kutu" data-t="personel" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">personel</div><div class="sat" data-k="personel_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">personel_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="firma_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">firma_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="ad"><span class="rozet"></span>
+    <span class="ad ">ad</span><span class="tip ">varchar(50)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="soyad"><span class="rozet"></span>
+    <span class="ad ">soyad</span><span class="tip ">varchar(50)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="unvan"><span class="rozet"></span>
+    <span class="ad ">unvan</span><span class="tip ">varchar(80)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="telefon"><span class="rozet"></span>
+    <span class="ad ">telefon</span><span class="tip ">varchar(20)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="eposta"><span class="rozet"></span>
+    <span class="ad ">eposta</span><span class="tip ">varchar(120)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="myk_seviye"><span class="rozet"></span>
+    <span class="ad ">myk_seviye</span><span class="tip enum">myk_seviye</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="myk_belge_no"><span class="rozet"></span>
+    <span class="ad ">myk_belge_no</span><span class="tip ">varchar(30)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="myk_belge_gecerlilik"><span class="rozet"></span>
+    <span class="ad ">myk_belge_gecerlilik</span><span class="tip ">date</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="onay_yetkisi"><span class="rozet"></span>
+    <span class="ad ">onay_yetkisi</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="aktif_mi"><span class="rozet"></span>
+    <span class="ad ">aktif_mi</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="olusturma_zamani"><span class="rozet"></span>
+    <span class="ad ">olusturma_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="guncelleme_zamani"><span class="rozet"></span>
+    <span class="ad ">guncelleme_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div></div><div class="kutu" data-t="kullanici" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">kullanici</div><div class="sat" data-k="kullanici_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">kullanici_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="auth_kullanici_id"><span class="rozet"></span>
+    <span class="ad ">auth_kullanici_id</span><span class="tip ">uuid</span>
+    <span class="bayrak"><i class="u">U</i></span></div><div class="sat" data-k="eposta"><span class="rozet"></span>
+    <span class="ad ">eposta</span><span class="tip ">varchar(120)</span>
+    <span class="bayrak"><i class="u">U</i></span></div><div class="sat" data-k="personel_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">personel_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="u">U</i><i class="n">N</i></span></div><div class="sat" data-k="rol"><span class="rozet"></span>
+    <span class="ad ">rol</span><span class="tip enum">kullanici_rol</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="durum"><span class="rozet"></span>
+    <span class="ad ">durum</span><span class="tip enum">kullanici_durum</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="onaylayan_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">onaylayan_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="onay_zamani"><span class="rozet"></span>
+    <span class="ad ">onay_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="son_giris_zamani"><span class="rozet"></span>
+    <span class="ad ">son_giris_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="aktif_mi"><span class="rozet"></span>
+    <span class="ad ">aktif_mi</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="olusturma_zamani"><span class="rozet"></span>
+    <span class="ad ">olusturma_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="guncelleme_zamani"><span class="rozet"></span>
+    <span class="ad ">guncelleme_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div></div></div>
+  <div class="kol notlar"><div class="not"><b>Adres tekilliği</b><p>bina: (ilce_id, adres_normalize) tekildir. adres_normalize, kısaltmaları açılmış sade adrestir; tetikleyici üretir.</p></div><div class="not"><b>Benzerlik</b><p>pg_trgm GIN dizini ile benzer bina aranır (≥ 0,85 aynı, 0,60–0,85 uyarı).</p></div><div class="not"><b>Kullanıcı onayı</b><p>Google ile ilk giriş BEKLIYOR açılır; AKTIF için personel ve rol zorunludur. onaylayan_id: onaylayan yönetici.</p></div></div></div><svg class="cizgi"></svg><div class="lejant"><span><b class="pk">PK</b> birincil anahtar</span><span><b class="fk">FK</b> yabancı anahtar</span><span><i class="u">U</i> tekil</span><span><i class="n">N</i> boş olabilir</span>
+  <span><i class="g">G</i> hesaplanan sütun</span><span><em>eğik tip</em> = sabit değer kümesi (ENUM)</span><span class="kesik">kesik kutu: başka şekilde ayrıntılı</span>
+  <span>uçlar: ─┼ bir (zorunlu) · ─o┼ sıfır ya da bir · ─&lt; çok</span></div></section><section class="sekil" id="sekil-B"><div class="izgara"><div class="kol"><div class="kutu taslak" data-t="bina" data-kopya="0" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">bina<small>Şekil A</small></div></div><div class="kutu taslak" data-t="firma" data-kopya="1" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">firma<small>Şekil A</small></div></div><div class="kutu taslak" data-t="personel" data-kopya="2" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">personel<small>Şekil A</small></div></div></div><div class="kol"><div class="kutu" data-t="baca" style="--r:#687A2B;--s:#EDF0DD"><div class="bas">baca</div><div class="sat" data-k="baca_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">baca_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="bina_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">bina_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="baca_tanimi"><span class="rozet"></span>
+    <span class="ad ">baca_tanimi</span><span class="tip ">varchar(100)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="tesisat_no"><span class="rozet"></span>
+    <span class="ad ">tesisat_no</span><span class="tip ">varchar(20)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="abone_no"><span class="rozet"></span>
+    <span class="ad ">abone_no</span><span class="tip ">varchar(20)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="yakma_tertibati"><span class="rozet"></span>
+    <span class="ad ">yakma_tertibati</span><span class="tip enum">yakma_tertibati</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="baca_konumu"><span class="rozet"></span>
+    <span class="ad ">baca_konumu</span><span class="tip enum">baca_konumu</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="baca_statusu"><span class="rozet"></span>
+    <span class="ad ">baca_statusu</span><span class="tip enum">baca_statusu</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="imalatci_firma_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">imalatci_firma_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="montajci_firma_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">montajci_firma_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="myk3_personel_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">myk3_personel_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="myk4_personel_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">myk4_personel_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="montaj_tarihi"><span class="rozet"></span>
+    <span class="ad ">montaj_tarihi</span><span class="tip ">date</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="ek_bilgi"><span class="rozet"></span>
+    <span class="ad ">ek_bilgi</span><span class="tip ">text</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="aktif_mi"><span class="rozet"></span>
+    <span class="ad ">aktif_mi</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="olusturma_zamani"><span class="rozet"></span>
+    <span class="ad ">olusturma_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="guncelleme_zamani"><span class="rozet"></span>
+    <span class="ad ">guncelleme_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div></div></div><div class="kol"><div class="kutu" data-t="yakici_cihaz" style="--r:#687A2B;--s:#EDF0DD"><div class="bas">yakici_cihaz</div><div class="sat" data-k="cihaz_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">cihaz_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="baca_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">baca_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="marka"><span class="rozet"></span>
+    <span class="ad ">marka</span><span class="tip ">varchar(80)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="model"><span class="rozet"></span>
+    <span class="ad ">model</span><span class="tip ">varchar(80)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="yakit_turu"><span class="rozet"></span>
+    <span class="ad ">yakit_turu</span><span class="tip enum">yakit_turu</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="isil_guc_deger"><span class="rozet"></span>
+    <span class="ad ">isil_guc_deger</span><span class="tip ">numeric(10,2)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="isil_guc_birim"><span class="rozet"></span>
+    <span class="ad ">isil_guc_birim</span><span class="tip enum">isil_guc_birim</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="isil_guc_kcal_h"><span class="rozet"></span>
+    <span class="ad ">isil_guc_kcal_h</span><span class="tip ">numeric(12,2)</span>
+    <span class="bayrak"><i class="n">N</i><i class="g">G</i></span></div><div class="sat" data-k="atik_gaz_sicakligi"><span class="rozet"></span>
+    <span class="ad ">atik_gaz_sicakligi</span><span class="tip ">numeric(5,1)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="cikis_capi"><span class="rozet"></span>
+    <span class="ad ">cikis_capi</span><span class="tip ">smallint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="cihaz_sayisi"><span class="rozet"></span>
+    <span class="ad ">cihaz_sayisi</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="brulor_tipi"><span class="rozet"></span>
+    <span class="ad ">brulor_tipi</span><span class="tip enum">brulor_tipi</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="seri_no"><span class="rozet"></span>
+    <span class="ad ">seri_no</span><span class="tip ">varchar(50)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="ilave_bilgi"><span class="rozet"></span>
+    <span class="ad ">ilave_bilgi</span><span class="tip ">text</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="saft_olculeri"><span class="rozet"></span>
+    <span class="ad ">saft_olculeri</span><span class="tip ">varchar(50)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="aktif_mi"><span class="rozet"></span>
+    <span class="ad ">aktif_mi</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="olusturma_zamani"><span class="rozet"></span>
+    <span class="ad ">olusturma_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="guncelleme_zamani"><span class="rozet"></span>
+    <span class="ad ">guncelleme_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div></div><div class="kutu" data-t="baca_hatti" style="--r:#687A2B;--s:#EDF0DD"><div class="bas">baca_hatti</div><div class="sat" data-k="hat_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">hat_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="baca_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">baca_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="hat_tipi"><span class="rozet"></span>
+    <span class="ad ">hat_tipi</span><span class="tip enum">hat_tipi</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="uretici_firma_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">uretici_firma_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="model"><span class="rozet"></span>
+    <span class="ad ">model</span><span class="tip ">varchar(80)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="bolum_sayisi"><span class="rozet"></span>
+    <span class="ad ">bolum_sayisi</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="cap"><span class="rozet"></span>
+    <span class="ad ">cap</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="etkili_yukseklik"><span class="rozet"></span>
+    <span class="ad ">etkili_yukseklik</span><span class="tip ">numeric(6,2)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="toplam_uzunluk"><span class="rozet"></span>
+    <span class="ad ">toplam_uzunluk</span><span class="tip ">numeric(6,2)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="sistem_tanimi"><span class="rozet"></span>
+    <span class="ad ">sistem_tanimi</span><span class="tip ">varchar(100)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="malzeme"><span class="rozet"></span>
+    <span class="ad ">malzeme</span><span class="tip ">varchar(80)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="et_kalinligi"><span class="rozet"></span>
+    <span class="ad ">et_kalinligi</span><span class="tip ">numeric(4,2)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="puruzluluk"><span class="rozet"></span>
+    <span class="ad ">puruzluluk</span><span class="tip ">numeric(4,2)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="aktif_mi"><span class="rozet"></span>
+    <span class="ad ">aktif_mi</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="olusturma_zamani"><span class="rozet"></span>
+    <span class="ad ">olusturma_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="guncelleme_zamani"><span class="rozet"></span>
+    <span class="ad ">guncelleme_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div></div></div><div class="kol"><div class="kutu" data-t="hat_direnc_unsuru" style="--r:#687A2B;--s:#EDF0DD"><div class="bas">hat_direnc_unsuru</div><div class="sat" data-k="direnc_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">direnc_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="hat_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">hat_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="unsur_tipi"><span class="rozet"></span>
+    <span class="ad ">unsur_tipi</span><span class="tip enum">direnc_tipi</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="adet"><span class="rozet"></span>
+    <span class="ad ">adet</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="aciklama"><span class="rozet"></span>
+    <span class="ad ">aciklama</span><span class="tip ">varchar(100)</span>
+    <span class="bayrak"><i class="n">N</i></span></div></div><div class="kutu taslak" data-t="firma" data-kopya="1" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">firma<small>Şekil A</small></div></div></div>
+  <div class="kol notlar"><div class="not"><b>Güç birimi</b><p>isil_guc_kcal_h hesaplanan sütundur: kW girilirse × 859,845.</p></div><div class="not"><b>MYK</b><p>myk3 / myk4 personelinin belge seviyesi ve geçerliliği tetikleyiciyle denetlenir.</p></div><div class="not"><b>Hat</b><p>toplam_uzunluk ≥ etkili_yukseklik (CHECK). Aynı hatta aynı direnç türü bir kez yazılır, adet tutulur.</p></div></div></div><svg class="cizgi"></svg><div class="lejant"><span><b class="pk">PK</b> birincil anahtar</span><span><b class="fk">FK</b> yabancı anahtar</span><span><i class="u">U</i> tekil</span><span><i class="n">N</i> boş olabilir</span>
+  <span><i class="g">G</i> hesaplanan sütun</span><span><em>eğik tip</em> = sabit değer kümesi (ENUM)</span><span class="kesik">kesik kutu: başka şekilde ayrıntılı</span>
+  <span>uçlar: ─┼ bir (zorunlu) · ─o┼ sıfır ya da bir · ─&lt; çok</span></div></section><section class="sekil" id="sekil-C"><div class="izgara"><div class="kol"><div class="kutu taslak" data-t="baca" data-kopya="0" style="--r:#687A2B;--s:#EDF0DD"><div class="bas">baca<small>Şekil B</small></div></div><div class="kutu taslak" data-t="musteri" data-kopya="1" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">musteri<small>Şekil A</small></div></div><div class="kutu taslak" data-t="firma" data-kopya="2" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">firma<small>Şekil A</small></div></div><div class="kutu taslak" data-t="personel" data-kopya="3" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">personel<small>Şekil A</small></div></div><div class="kutu taslak" data-t="kullanici" data-kopya="4" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">kullanici<small>Şekil A</small></div></div></div><div class="kol"><div class="kutu" data-t="kontrol" style="--r:#C2551F;--s:#FBE8DC"><div class="bas">kontrol</div><div class="sat" data-k="kontrol_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">kontrol_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="baca_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">baca_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="musteri_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">musteri_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="kontrol_turu"><span class="rozet"></span>
+    <span class="ad ">kontrol_turu</span><span class="tip enum">kontrol_turu</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="onceki_kontrol_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">onceki_kontrol_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="talep_kaynagi"><span class="rozet"></span>
+    <span class="ad ">talep_kaynagi</span><span class="tip enum">talep_kaynagi</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="talep_eden_firma_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">talep_eden_firma_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="talep_tarihi"><span class="rozet"></span>
+    <span class="ad ">talep_tarihi</span><span class="tip ">date</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="muayene_tarihi"><span class="rozet"></span>
+    <span class="ad ">muayene_tarihi</span><span class="tip ">date</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="yapan_personel_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">yapan_personel_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="onaylayan_personel_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">onaylayan_personel_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="sonuc"><span class="rozet"></span>
+    <span class="ad ">sonuc</span><span class="tip enum">kontrol_sonucu</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="sonuc_aciklamasi"><span class="rozet"></span>
+    <span class="ad ">sonuc_aciklamasi</span><span class="tip ">text</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="durum"><span class="rozet"></span>
+    <span class="ad ">durum</span><span class="tip enum">kontrol_durumu</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="revizyon_mu"><span class="rozet"></span>
+    <span class="ad ">revizyon_mu</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="istemci_kimligi"><span class="rozet"></span>
+    <span class="ad ">istemci_kimligi</span><span class="tip ">uuid</span>
+    <span class="bayrak"><i class="u">U</i><i class="n">N</i></span></div><div class="sat" data-k="surum"><span class="rozet"></span>
+    <span class="ad ">surum</span><span class="tip ">integer</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="olusturan_kullanici_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">olusturan_kullanici_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="olusturma_zamani"><span class="rozet"></span>
+    <span class="ad ">olusturma_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="guncelleme_zamani"><span class="rozet"></span>
+    <span class="ad ">guncelleme_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div></div><div class="kutu" data-t="sizdirmazlik_testi" style="--r:#C2551F;--s:#FBE8DC"><div class="bas">sizdirmazlik_testi</div><div class="sat" data-k="test_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">test_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="kontrol_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">kontrol_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="u">U</i></span></div><div class="sat" data-k="cihaz_marka"><span class="rozet"></span>
+    <span class="ad ">cihaz_marka</span><span class="tip ">varchar(80)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="cihaz_model"><span class="rozet"></span>
+    <span class="ad ">cihaz_model</span><span class="tip ">varchar(80)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="cihaz_seri_no"><span class="rozet"></span>
+    <span class="ad ">cihaz_seri_no</span><span class="tip ">varchar(50)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="kalibrasyon_tarihi"><span class="rozet"></span>
+    <span class="ad ">kalibrasyon_tarihi</span><span class="tip ">date</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="test_yontemi"><span class="rozet"></span>
+    <span class="ad ">test_yontemi</span><span class="tip ">varchar(80)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="test_basinci"><span class="rozet"></span>
+    <span class="ad ">test_basinci</span><span class="tip ">numeric(7,1)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="baca_capi"><span class="rozet"></span>
+    <span class="ad ">baca_capi</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="test_uzunlugu"><span class="rozet"></span>
+    <span class="ad ">test_uzunlugu</span><span class="tip ">numeric(6,2)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="kacak_birimi"><span class="rozet"></span>
+    <span class="ad ">kacak_birimi</span><span class="tip enum">kacak_birimi</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="izin_verilen_kacak"><span class="rozet"></span>
+    <span class="ad ">izin_verilen_kacak</span><span class="tip ">numeric(8,3)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="olculen_kacak"><span class="rozet"></span>
+    <span class="ad ">olculen_kacak</span><span class="tip ">numeric(8,3)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="sonuc"><span class="rozet"></span>
+    <span class="ad ">sonuc</span><span class="tip ">varchar(10)</span>
+    <span class="bayrak"><i class="n">N</i><i class="g">G</i></span></div></div></div><div class="kol"><div class="kutu" data-t="cekis_hesabi" style="--r:#C2551F;--s:#FBE8DC"><div class="bas">cekis_hesabi</div><div class="sat" data-k="hesap_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">hesap_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="kontrol_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">kontrol_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="u">U</i></span></div><div class="sat" data-k="hesap_yazilimi"><span class="rozet"></span>
+    <span class="ad ">hesap_yazilimi</span><span class="tip ">varchar(50)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="yazilim_surumu"><span class="rozet"></span>
+    <span class="ad ">yazilim_surumu</span><span class="tip ">varchar(20)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="hesap_standardi"><span class="rozet"></span>
+    <span class="ad ">hesap_standardi</span><span class="tip enum">hesap_standardi</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="hesap_tarihi"><span class="rozet"></span>
+    <span class="ad ">hesap_tarihi</span><span class="tip ">date</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="atik_gaz_tesisati_turu"><span class="rozet"></span>
+    <span class="ad ">atik_gaz_tesisati_turu</span><span class="tip ">varchar(80)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="guzergah"><span class="rozet"></span>
+    <span class="ad ">guzergah</span><span class="tip enum">guzergah</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="hava_temini"><span class="rozet"></span>
+    <span class="ad ">hava_temini</span><span class="tip ">varchar(100)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="kurulum_odasi"><span class="rozet"></span>
+    <span class="ad ">kurulum_odasi</span><span class="tip ">varchar(100)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="agiz_tipi"><span class="rozet"></span>
+    <span class="ad ">agiz_tipi</span><span class="tip ">varchar(80)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="agiz_zeta"><span class="rozet"></span>
+    <span class="ad ">agiz_zeta</span><span class="tip ">numeric(5,2)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="mekan"><span class="rozet"></span>
+    <span class="ad ">mekan</span><span class="tip ">varchar(50)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="rakim"><span class="rozet"></span>
+    <span class="ad ">rakim</span><span class="tip ">numeric(6,1)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="guvenlik_se"><span class="rozet"></span>
+    <span class="ad ">guvenlik_se</span><span class="tip ">numeric(3,2)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="duzeltme_sh"><span class="rozet"></span>
+    <span class="ad ">duzeltme_sh</span><span class="tip ">numeric(3,2)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="t_baca_agzi"><span class="rozet"></span>
+    <span class="ad ">t_baca_agzi</span><span class="tip ">numeric(4,1)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="t_disarida"><span class="rozet"></span>
+    <span class="ad ">t_disarida</span><span class="tip ">numeric(4,1)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="t_isitilmayan"><span class="rozet"></span>
+    <span class="ad ">t_isitilmayan</span><span class="tip ">numeric(4,1)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="t_sicak_alan"><span class="rozet"></span>
+    <span class="ad ">t_sicak_alan</span><span class="tip ">numeric(4,1)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="t_cevre_havasi"><span class="rozet"></span>
+    <span class="ad ">t_cevre_havasi</span><span class="tip ">numeric(4,1)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="isletme_turu"><span class="rozet"></span>
+    <span class="ad ">isletme_turu</span><span class="tip ">varchar(80)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="genel_sonuc"><span class="rozet"></span>
+    <span class="ad ">genel_sonuc</span><span class="tip enum">kontrol_sonucu</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="uyarilar"><span class="rozet"></span>
+    <span class="ad ">uyarilar</span><span class="tip ">text</span>
+    <span class="bayrak"><i class="n">N</i></span></div></div><div class="kutu" data-t="kontrol_madde_sonucu" style="--r:#C2551F;--s:#FBE8DC"><div class="bas">kontrol_madde_sonucu</div><div class="sat" data-k="kontrol_id"><span class="rozet"><b class="pk">PK</b><b class="fk">FK</b></span>
+    <span class="ad kalin">kontrol_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="madde_id"><span class="rozet"><b class="pk">PK</b><b class="fk">FK</b></span>
+    <span class="ad kalin">madde_id</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="sonuc"><span class="rozet"></span>
+    <span class="ad ">sonuc</span><span class="tip enum">madde_sonucu</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="aciklama"><span class="rozet"></span>
+    <span class="ad ">aciklama</span><span class="tip ">varchar(250)</span>
+    <span class="bayrak"><i class="n">N</i></span></div></div><div class="kutu" data-t="kontrol_standart" style="--r:#C2551F;--s:#FBE8DC"><div class="bas">kontrol_standart</div><div class="sat" data-k="kontrol_id"><span class="rozet"><b class="pk">PK</b><b class="fk">FK</b></span>
+    <span class="ad kalin">kontrol_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="standart_id"><span class="rozet"><b class="pk">PK</b><b class="fk">FK</b></span>
+    <span class="ad kalin">standart_id</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div></div></div><div class="kol"><div class="kutu" data-t="cekis_yuk_degeri" style="--r:#C2551F;--s:#FBE8DC"><div class="bas">cekis_yuk_degeri</div><div class="sat" data-k="hesap_id"><span class="rozet"><b class="pk">PK</b><b class="fk">FK</b></span>
+    <span class="ad kalin">hesap_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="yuk_durumu"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">yuk_durumu</span><span class="tip enum">yuk_durumu</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="nominal_guc_kw"><span class="rozet"></span>
+    <span class="ad ">nominal_guc_kw</span><span class="tip ">numeric(8,2)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="nominal_guc_kcal_h"><span class="rozet"></span>
+    <span class="ad ">nominal_guc_kcal_h</span><span class="tip ">numeric(12,2)</span>
+    <span class="bayrak"><i class="n">N</i><i class="g">G</i></span></div><div class="sat" data-k="atesleme_guc_kw"><span class="rozet"></span>
+    <span class="ad ">atesleme_guc_kw</span><span class="tip ">numeric(8,2)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="co2_orani"><span class="rozet"></span>
+    <span class="ad ">co2_orani</span><span class="tip ">numeric(4,2)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="atik_gaz_debisi"><span class="rozet"></span>
+    <span class="ad ">atik_gaz_debisi</span><span class="tip ">numeric(8,2)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="yanma_havasi_debisi"><span class="rozet"></span>
+    <span class="ad ">yanma_havasi_debisi</span><span class="tip ">numeric(8,2)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="hava_ihtiyaci"><span class="rozet"></span>
+    <span class="ad ">hava_ihtiyaci</span><span class="tip ">numeric(8,2)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="atik_gaz_sicakligi"><span class="rozet"></span>
+    <span class="ad ">atik_gaz_sicakligi</span><span class="tip ">numeric(5,1)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="azami_sevk_basinci"><span class="rozet"></span>
+    <span class="ad ">azami_sevk_basinci</span><span class="tip ">numeric(6,1)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="gercek_sevk_basinci"><span class="rozet"></span>
+    <span class="ad ">gercek_sevk_basinci</span><span class="tip ">numeric(6,1)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="basinc_sarti"><span class="rozet"></span>
+    <span class="ad ">basinc_sarti</span><span class="tip ">numeric(6,2)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="basinc_uygun"><span class="rozet"></span>
+    <span class="ad ">basinc_uygun</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="negatif_basinc"><span class="rozet"></span>
+    <span class="ad ">negatif_basinc</span><span class="tip ">numeric(6,2)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="negatif_basinc_uygun"><span class="rozet"></span>
+    <span class="ad ">negatif_basinc_uygun</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="sicaklik_farki"><span class="rozet"></span>
+    <span class="ad ">sicaklik_farki</span><span class="tip ">numeric(5,1)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="sicaklik_uygun"><span class="rozet"></span>
+    <span class="ad ">sicaklik_uygun</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="atik_gaz_hizi"><span class="rozet"></span>
+    <span class="ad ">atik_gaz_hizi</span><span class="tip ">numeric(5,2)</span>
+    <span class="bayrak"><i class="n">N</i></span></div></div><div class="kutu" data-t="kontrol_maddesi" style="--r:#6F757E;--s:#ECECEA"><div class="bas">kontrol_maddesi</div><div class="sat" data-k="madde_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">madde_id</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="sira_no"><span class="rozet"></span>
+    <span class="ad ">sira_no</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="madde_metni"><span class="rozet"></span>
+    <span class="ad ">madde_metni</span><span class="tip ">varchar(250)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="madde_grubu"><span class="rozet"></span>
+    <span class="ad ">madde_grubu</span><span class="tip enum">madde_grubu</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="gecerlilik_baslangic"><span class="rozet"></span>
+    <span class="ad ">gecerlilik_baslangic</span><span class="tip ">date</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="aktif_mi"><span class="rozet"></span>
+    <span class="ad ">aktif_mi</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div></div><div class="kutu" data-t="standart" style="--r:#6F757E;--s:#ECECEA"><div class="bas">standart</div><div class="sat" data-k="standart_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">standart_id</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="standart_kodu"><span class="rozet"></span>
+    <span class="ad ">standart_kodu</span><span class="tip ">varchar(40)</span>
+    <span class="bayrak"><i class="u">U</i></span></div><div class="sat" data-k="standart_adi"><span class="rozet"></span>
+    <span class="ad ">standart_adi</span><span class="tip ">varchar(250)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="proje_varsayilan"><span class="rozet"></span>
+    <span class="ad ">proje_varsayilan</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="montaj_varsayilan"><span class="rozet"></span>
+    <span class="ad ">montaj_varsayilan</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="periyodik_varsayilan"><span class="rozet"></span>
+    <span class="ad ">periyodik_varsayilan</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="sizdirmazlik_varsayilan"><span class="rozet"></span>
+    <span class="ad ">sizdirmazlik_varsayilan</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="aktif_mi"><span class="rozet"></span>
+    <span class="ad ">aktif_mi</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div></div></div>
+  <div class="kol notlar"><div class="not"><b>Süreç sırası</b><p>Yeni bacada proje → montaj → sızdırmazlık; onceki_kontrol_id revizyon zincirini kurar.</p></div><div class="not"><b>Türetilen sonuç</b><p>genel_sonuc yük satırlarından, sızdırmazlık sonucu ölçümden hesaplanır; elle girilmez.</p></div><div class="not"><b>Çevrimdışı / eşzamanlılık</b><p>istemci_kimligi tekrar gönderimde kopyayı, surum aynı anda düzenlemede ezilmeyi önler.</p></div></div></div><svg class="cizgi"></svg><div class="lejant"><span><b class="pk">PK</b> birincil anahtar</span><span><b class="fk">FK</b> yabancı anahtar</span><span><i class="u">U</i> tekil</span><span><i class="n">N</i> boş olabilir</span>
+  <span><i class="g">G</i> hesaplanan sütun</span><span><em>eğik tip</em> = sabit değer kümesi (ENUM)</span><span class="kesik">kesik kutu: başka şekilde ayrıntılı</span>
+  <span>uçlar: ─┼ bir (zorunlu) · ─o┼ sıfır ya da bir · ─&lt; çok</span></div></section><section class="sekil" id="sekil-D"><div class="izgara"><div class="kol"><div class="kutu taslak" data-t="kontrol" data-kopya="0" style="--r:#C2551F;--s:#FBE8DC"><div class="bas">kontrol<small>Şekil C</small></div></div><div class="kutu taslak" data-t="kullanici" data-kopya="1" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">kullanici<small>Şekil A</small></div></div></div><div class="kol"><div class="kutu" data-t="rapor" style="--r:#3B5A82;--s:#E4EBF4"><div class="bas">rapor</div><div class="sat" data-k="rapor_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">rapor_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="kontrol_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">kontrol_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="u">U</i></span></div><div class="sat" data-k="rapor_no"><span class="rozet"></span>
+    <span class="ad ">rapor_no</span><span class="tip ">varchar(20)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="rapor_tipi"><span class="rozet"></span>
+    <span class="ad ">rapor_tipi</span><span class="tip enum">rapor_tipi</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="rapor_tarihi"><span class="rozet"></span>
+    <span class="ad ">rapor_tarihi</span><span class="tip ">date</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="revizyon_no"><span class="rozet"></span>
+    <span class="ad ">revizyon_no</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="onceki_rapor_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">onceki_rapor_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="durum"><span class="rozet"></span>
+    <span class="ad ">durum</span><span class="tip enum">rapor_durumu</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="onay_zamani"><span class="rozet"></span>
+    <span class="ad ">onay_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="veri_goruntusu"><span class="rozet"></span>
+    <span class="ad ">veri_goruntusu</span><span class="tip ">jsonb</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="dogrulama_kodu"><span class="rozet"></span>
+    <span class="ad ">dogrulama_kodu</span><span class="tip ">varchar(64)</span>
+    <span class="bayrak"><i class="u">U</i></span></div><div class="sat" data-k="kaynak"><span class="rozet"></span>
+    <span class="ad ">kaynak</span><span class="tip enum">rapor_kaynagi</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="imzali_pdf_dosya_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">imzali_pdf_dosya_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="surum"><span class="rozet"></span>
+    <span class="ad ">surum</span><span class="tip ">integer</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="olusturma_zamani"><span class="rozet"></span>
+    <span class="ad ">olusturma_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="guncelleme_zamani"><span class="rozet"></span>
+    <span class="ad ">guncelleme_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div></div><div class="kutu" data-t="kontrol_notu" style="--r:#3B5A82;--s:#E4EBF4"><div class="bas">kontrol_notu</div><div class="sat" data-k="kayit_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">kayit_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="kontrol_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">kontrol_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="not_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">not_id</span><span class="tip ">smallint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="serbest_metin"><span class="rozet"></span>
+    <span class="ad ">serbest_metin</span><span class="tip ">text</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="sira_no"><span class="rozet"></span>
+    <span class="ad ">sira_no</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div></div></div><div class="kol"><div class="kutu" data-t="ek_dosya" style="--r:#3B5A82;--s:#E4EBF4"><div class="bas">ek_dosya</div><div class="sat" data-k="dosya_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">dosya_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="kontrol_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">kontrol_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="dosya_turu"><span class="rozet"></span>
+    <span class="ad ">dosya_turu</span><span class="tip enum">dosya_turu</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="dosya_adi"><span class="rozet"></span>
+    <span class="ad ">dosya_adi</span><span class="tip ">varchar(255)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="dosya_yolu"><span class="rozet"></span>
+    <span class="ad ">dosya_yolu</span><span class="tip ">varchar(500)</span>
+    <span class="bayrak"><i class="u">U</i></span></div><div class="sat" data-k="boyut_bayt"><span class="rozet"></span>
+    <span class="ad ">boyut_bayt</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="sha256_ozeti"><span class="rozet"></span>
+    <span class="ad ">sha256_ozeti</span><span class="tip ">char(64)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="yukleyen_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">yukleyen_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="yuklenme_zamani"><span class="rozet"></span>
+    <span class="ad ">yuklenme_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div></div><div class="kutu" data-t="not_sablonu" style="--r:#6F757E;--s:#ECECEA"><div class="bas">not_sablonu</div><div class="sat" data-k="not_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">not_id</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="not_metni"><span class="rozet"></span>
+    <span class="ad ">not_metni</span><span class="tip ">text</span>
+    <span class="bayrak"><i class="u">U</i></span></div><div class="sat" data-k="varsayilan_mi"><span class="rozet"></span>
+    <span class="ad ">varsayilan_mi</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="aktif_mi"><span class="rozet"></span>
+    <span class="ad ">aktif_mi</span><span class="tip ">boolean</span>
+    <span class="bayrak"></span></div></div><div class="kutu" data-t="rapor_numara_sayaci" style="--r:#6F757E;--s:#ECECEA"><div class="bas">rapor_numara_sayaci</div><div class="sat" data-k="rapor_tipi"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">rapor_tipi</span><span class="tip enum">rapor_tipi</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="yil"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">yil</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="son_sira"><span class="rozet"></span>
+    <span class="ad ">son_sira</span><span class="tip ">integer</span>
+    <span class="bayrak"></span></div></div></div><div class="kol"><div class="kutu taslak" data-t="kontrol" data-kopya="0" style="--r:#C2551F;--s:#FBE8DC"><div class="bas">kontrol<small>Şekil C</small></div></div><div class="kutu taslak" data-t="kullanici" data-kopya="1" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">kullanici<small>Şekil A</small></div></div><div class="kutu taslak" data-t="bina" data-kopya="2" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">bina<small>Şekil A</small></div></div></div><div class="kol"><div class="kutu" data-t="aktarim_kaydi" style="--r:#3B5A82;--s:#E4EBF4"><div class="bas">aktarim_kaydi</div><div class="sat" data-k="aktarim_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">aktarim_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="kullanici_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">kullanici_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="kaynak_dosya_adi"><span class="rozet"></span>
+    <span class="ad ">kaynak_dosya_adi</span><span class="tip ">varchar(255)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="aktarim_zamani"><span class="rozet"></span>
+    <span class="ad ">aktarim_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div></div><div class="kutu" data-t="aktarim_satiri" style="--r:#3B5A82;--s:#E4EBF4"><div class="bas">aktarim_satiri</div><div class="sat" data-k="satir_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">satir_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="aktarim_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">aktarim_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="satir_no"><span class="rozet"></span>
+    <span class="ad ">satir_no</span><span class="tip ">integer</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="ham_veri"><span class="rozet"></span>
+    <span class="ad ">ham_veri</span><span class="tip ">jsonb</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="durum"><span class="rozet"></span>
+    <span class="ad ">durum</span><span class="tip enum">aktarim_durumu</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="hata_mesaji"><span class="rozet"></span>
+    <span class="ad ">hata_mesaji</span><span class="tip ">text</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="bina_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">bina_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="benzerlik_skoru"><span class="rozet"></span>
+    <span class="ad ">benzerlik_skoru</span><span class="tip ">numeric(4,3)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="olusturulan_kontrol_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">olusturulan_kontrol_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div></div></div><div class="kol"><div class="kutu" data-t="islem_logu" style="--r:#3B5A82;--s:#E4EBF4"><div class="bas">islem_logu</div><div class="sat" data-k="log_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">log_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="tablo_adi"><span class="rozet"></span>
+    <span class="ad ">tablo_adi</span><span class="tip ">varchar(63)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="kayit_anahtari"><span class="rozet"></span>
+    <span class="ad ">kayit_anahtari</span><span class="tip ">varchar(100)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="islem_turu"><span class="rozet"></span>
+    <span class="ad ">islem_turu</span><span class="tip enum">islem_turu</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="eski_deger"><span class="rozet"></span>
+    <span class="ad ">eski_deger</span><span class="tip ">jsonb</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="yeni_deger"><span class="rozet"></span>
+    <span class="ad ">yeni_deger</span><span class="tip ">jsonb</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="kullanici_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">kullanici_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="islem_zamani"><span class="rozet"></span>
+    <span class="ad ">islem_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div></div><div class="kutu" data-t="sistem_parametresi" style="--r:#6F757E;--s:#ECECEA"><div class="bas">sistem_parametresi</div><div class="sat" data-k="parametre_adi"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">parametre_adi</span><span class="tip ">varchar(50)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="deger"><span class="rozet"></span>
+    <span class="ad ">deger</span><span class="tip ">varchar(100)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="veri_tipi"><span class="rozet"></span>
+    <span class="ad ">veri_tipi</span><span class="tip enum">parametre_tipi</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="aciklama"><span class="rozet"></span>
+    <span class="ad ">aciklama</span><span class="tip ">varchar(250)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="guncelleme_zamani"><span class="rozet"></span>
+    <span class="ad ">guncelleme_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div></div><div class="kutu taslak" data-t="kullanici" data-kopya="2" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">kullanici<small>Şekil A</small></div></div></div>
+  <div class="kol notlar"><div class="not"><b>Değişmez rapor</b><p>Onayda tüm içerik veri_goruntusu (JSONB) olarak saklanır; onaylı rapor ve kontrolü tetikleyiciyle kilitlenir.</p></div><div class="not"><b>Numara</b><p>rapor_numara_sayaci (tip, yıl) başına kesintisiz sıra: B-PE-2026 00001.</p></div><div class="not"><b>Aktarım</b><p>Her Excel/CSV satırı ayrı alt işlemde (SAVEPOINT) işlenir; hatalı satır diğerlerini bozmaz.</p></div></div></div><svg class="cizgi"></svg><div class="lejant"><span><b class="pk">PK</b> birincil anahtar</span><span><b class="fk">FK</b> yabancı anahtar</span><span><i class="u">U</i> tekil</span><span><i class="n">N</i> boş olabilir</span>
+  <span><i class="g">G</i> hesaplanan sütun</span><span><em>eğik tip</em> = sabit değer kümesi (ENUM)</span><span class="kesik">kesik kutu: başka şekilde ayrıntılı</span>
+  <span>uçlar: ─┼ bir (zorunlu) · ─o┼ sıfır ya da bir · ─&lt; çok</span></div></section><section class="sekil" id="sekil-E"><div class="izgara"><div class="kol"><div class="kutu taslak" data-t="kullanici" data-kopya="0" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">kullanici<small>Şekil A</small></div></div><div class="kutu taslak" data-t="kontrol" data-kopya="1" style="--r:#C2551F;--s:#FBE8DC"><div class="bas">kontrol<small>Şekil C</small></div></div></div><div class="kol"><div class="kutu" data-t="esitleme_kaydi" style="--r:#1E5E5A;--s:#E2EEEB"><div class="bas">esitleme_kaydi</div><div class="sat" data-k="esitleme_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">esitleme_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="kullanici_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">kullanici_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="kontrol_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">kontrol_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="istemci_kimligi"><span class="rozet"></span>
+    <span class="ad ">istemci_kimligi</span><span class="tip ">uuid</span>
+    <span class="bayrak"><i class="u">U</i></span></div><div class="sat" data-k="sonuc"><span class="rozet"></span>
+    <span class="ad ">sonuc</span><span class="tip enum">esitleme_sonucu</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="mesaj"><span class="rozet"></span>
+    <span class="ad ">mesaj</span><span class="tip ">text</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="cihaz_bilgisi"><span class="rozet"></span>
+    <span class="ad ">cihaz_bilgisi</span><span class="tip ">varchar(100)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="istemci_zamani"><span class="rozet"></span>
+    <span class="ad ">istemci_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="sunucu_zamani"><span class="rozet"></span>
+    <span class="ad ">sunucu_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div></div></div><div class="kol"><div class="kutu" data-t="eposta_kaydi" style="--r:#1E5E5A;--s:#E2EEEB"><div class="bas">eposta_kaydi</div><div class="sat" data-k="eposta_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">eposta_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="baca_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">baca_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="personel_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">personel_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="alici_adresi"><span class="rozet"></span>
+    <span class="ad ">alici_adresi</span><span class="tip ">varchar(120)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="konu"><span class="rozet"></span>
+    <span class="ad ">konu</span><span class="tip ">varchar(200)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="tur"><span class="rozet"></span>
+    <span class="ad ">tur</span><span class="tip ">varchar(20)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="planlanan_vade"><span class="rozet"></span>
+    <span class="ad ">planlanan_vade</span><span class="tip ">date</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="durum"><span class="rozet"></span>
+    <span class="ad ">durum</span><span class="tip enum">eposta_durumu</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="deneme_sayisi"><span class="rozet"></span>
+    <span class="ad ">deneme_sayisi</span><span class="tip ">smallint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="hata_mesaji"><span class="rozet"></span>
+    <span class="ad ">hata_mesaji</span><span class="tip ">text</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="gonderim_zamani"><span class="rozet"></span>
+    <span class="ad ">gonderim_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="olusturma_zamani"><span class="rozet"></span>
+    <span class="ad ">olusturma_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div></div></div><div class="kol"><div class="kutu taslak" data-t="baca" data-kopya="0" style="--r:#687A2B;--s:#EDF0DD"><div class="bas">baca<small>Şekil B</small></div></div><div class="kutu taslak" data-t="personel" data-kopya="1" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">personel<small>Şekil A</small></div></div></div>
+  <div class="kol notlar"><div class="not"><b>Eşitleme</b><p>Çevrimdışı taslağın her gönderimi kaydedilir; istemci_kimligi tekil olduğu için tekrar gönderim kopya üretmez.</p></div><div class="not"><b>E-posta</b><p>Aynı baca, alıcı ve vade için tek kayıt (UNIQUE NULLS NOT DISTINCT); gönderimi Edge Function yapar.</p></div></div></div><svg class="cizgi"></svg><div class="lejant"><span><b class="pk">PK</b> birincil anahtar</span><span><b class="fk">FK</b> yabancı anahtar</span><span><i class="u">U</i> tekil</span><span><i class="n">N</i> boş olabilir</span>
+  <span><i class="g">G</i> hesaplanan sütun</span><span><em>eğik tip</em> = sabit değer kümesi (ENUM)</span><span class="kesik">kesik kutu: başka şekilde ayrıntılı</span>
+  <span>uçlar: ─┼ bir (zorunlu) · ─o┼ sıfır ya da bir · ─&lt; çok</span></div></section><section class="sekil genel" id="sekil-G"><div class="gsvg"><svg width="1516pt" height="780pt"
+ viewBox="0.00 0.00 1516.00 780.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 776)">
+<title>G</title>
+<g id="clust1" class="cluster">
+<title>cluster_A</title>
+<path fill="none" stroke="#d8cfc0" stroke-width="1.2" stroke-dasharray="5,2" d="M42.08,-294C42.08,-294 734.1,-294 734.1,-294 740.1,-294 746.1,-300 746.1,-306 746.1,-306 746.1,-434 746.1,-434 746.1,-440 740.1,-446 734.1,-446 734.1,-446 42.08,-446 42.08,-446 36.08,-446 30.08,-440 30.08,-434 30.08,-434 30.08,-306 30.08,-306 30.08,-300 36.08,-294 42.08,-294"/>
+<text xml:space="preserve" text-anchor="middle" x="94.74" y="-428.5" font-family="Onest" font-size="15.00" fill="#5e6774">Adres, kişi, kurum</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_B</title>
+<path fill="none" stroke="#d8cfc0" stroke-width="1.2" stroke-dasharray="5,2" d="M646.42,-630C646.42,-630 1235.06,-630 1235.06,-630 1241.06,-630 1247.06,-636 1247.06,-642 1247.06,-642 1247.06,-752 1247.06,-752 1247.06,-758 1241.06,-764 1235.06,-764 1235.06,-764 646.42,-764 646.42,-764 640.42,-764 634.42,-758 634.42,-752 634.42,-752 634.42,-642 634.42,-642 634.42,-636 640.42,-630 646.42,-630"/>
+<text xml:space="preserve" text-anchor="middle" x="698.22" y="-746.5" font-family="Onest" font-size="15.00" fill="#5e6774">Baca ve bileşenler</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_C</title>
+<path fill="none" stroke="#d8cfc0" stroke-width="1.2" stroke-dasharray="5,2" d="M821.1,-256C821.1,-256 1488.02,-256 1488.02,-256 1494.02,-256 1500.02,-262 1500.02,-268 1500.02,-268 1500.02,-490 1500.02,-490 1500.02,-496 1494.02,-502 1488.02,-502 1488.02,-502 821.1,-502 821.1,-502 815.1,-502 809.1,-496 809.1,-490 809.1,-490 809.1,-268 809.1,-268 809.1,-262 815.1,-256 821.1,-256"/>
+<text xml:space="preserve" text-anchor="middle" x="882.08" y="-484.5" font-family="Onest" font-size="15.00" fill="#5e6774">Kontrol ve ayrıntılar</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_D</title>
+<path fill="none" stroke="#d8cfc0" stroke-width="1.2" stroke-dasharray="5,2" d="M20,-8C20,-8 1451.4,-8 1451.4,-8 1457.4,-8 1463.4,-14 1463.4,-20 1463.4,-20 1463.4,-186 1463.4,-186 1463.4,-192 1457.4,-198 1451.4,-198 1451.4,-198 20,-198 20,-198 14,-198 8,-192 8,-186 8,-186 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="85.57" y="-180.5" font-family="Onest" font-size="15.00" fill="#5e6774">Rapor, aktarım, sistem</text>
+</g>
+<g id="clust5" class="cluster">
+<title>cluster_E</title>
+<path fill="none" stroke="#d8cfc0" stroke-width="1.2" stroke-dasharray="5,2" d="M833.18,-544C833.18,-544 1221.29,-544 1221.29,-544 1227.29,-544 1233.29,-550 1233.29,-556 1233.29,-556 1233.29,-610 1233.29,-610 1233.29,-616 1227.29,-622 1221.29,-622 1221.29,-622 833.18,-622 833.18,-622 827.18,-622 821.18,-616 821.18,-610 821.18,-610 821.18,-556 821.18,-556 821.18,-550 827.18,-544 833.18,-544"/>
+<text xml:space="preserve" text-anchor="middle" x="875.41" y="-604.5" font-family="Onest" font-size="15.00" fill="#5e6774">v3.0 eklenenler</text>
+</g>
+<!-- adres_kisaltma -->
+<g id="node1" class="node">
+<title>adres_kisaltma</title>
+<path fill="#ececea" stroke="#6f757e" stroke-width="1.6" d="M172.54,-338.04C172.54,-338.04 50.08,-338.04 50.08,-338.04 44.08,-338.04 38.08,-332.04 38.08,-326.04 38.08,-326.04 38.08,-313.96 38.08,-313.96 38.08,-307.96 44.08,-301.96 50.08,-301.96 50.08,-301.96 172.54,-301.96 172.54,-301.96 178.54,-301.96 184.54,-307.96 184.54,-313.96 184.54,-313.96 184.54,-326.04 184.54,-326.04 184.54,-332.04 178.54,-338.04 172.54,-338.04"/>
+<text xml:space="preserve" text-anchor="start" x="62.56" y="-320.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#6f757e">adres_kisaltma</text>
+<text xml:space="preserve" text-anchor="start" x="95.27" y="-309.1" font-family="Onest" font-size="11.00" fill="#6f757e">4 sütun</text>
+</g>
+<!-- bina -->
+<g id="node2" class="node">
+<title>bina</title>
+<path fill="#f1e7f1" stroke="#7b4f7d" stroke-width="1.6" d="M534,-356.04C534,-356.04 471.45,-356.04 471.45,-356.04 465.45,-356.04 459.45,-350.04 459.45,-344.04 459.45,-344.04 459.45,-331.96 459.45,-331.96 459.45,-325.96 465.45,-319.96 471.45,-319.96 471.45,-319.96 534,-319.96 534,-319.96 540,-319.96 546,-325.96 546,-331.96 546,-331.96 546,-344.04 546,-344.04 546,-350.04 540,-356.04 534,-356.04"/>
+<text xml:space="preserve" text-anchor="start" x="488.55" y="-338.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#7b4f7d">bina</text>
+<text xml:space="preserve" text-anchor="start" x="483.93" y="-327.1" font-family="Onest" font-size="11.00" fill="#7b4f7d">13 sütun</text>
+</g>
+<!-- baca -->
+<g id="node9" class="node">
+<title>baca</title>
+<path fill="#edf0dd" stroke="#687a2b" stroke-width="1.6" d="M716.97,-674.04C716.97,-674.04 654.42,-674.04 654.42,-674.04 648.42,-674.04 642.42,-668.04 642.42,-662.04 642.42,-662.04 642.42,-649.96 642.42,-649.96 642.42,-643.96 648.42,-637.96 654.42,-637.96 654.42,-637.96 716.97,-637.96 716.97,-637.96 722.97,-637.96 728.97,-643.96 728.97,-649.96 728.97,-649.96 728.97,-662.04 728.97,-662.04 728.97,-668.04 722.97,-674.04 716.97,-674.04"/>
+<text xml:space="preserve" text-anchor="start" x="670.69" y="-656.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#687a2b">baca</text>
+<text xml:space="preserve" text-anchor="start" x="666.9" y="-645.1" font-family="Onest" font-size="11.00" fill="#687a2b">17 sütun</text>
+</g>
+<!-- bina&#45;&gt;baca -->
+<g id="edge5" class="edge">
+<title>bina&#45;&gt;baca</title>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" d="M508.48,-364.44C519.96,-421.15 554.33,-555.69 633.29,-634 633.94,-634.65 634.62,-635.28 635.32,-635.9"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="503.17,-358.21 511.02,-356.66 511.33,-358.23 503.48,-359.78 503.17,-358.21"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="506.95,-356.65 507.72,-360.58"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="503.95,-362.13 511.8,-360.59 512.1,-362.16 504.26,-363.7 503.95,-362.13"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="507.72,-360.58 508.49,-364.5"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="635.31,-635.89 639.53,-643.58 638.85,-638.56 641.35,-640.44 641.35,-640.44 641.35,-640.44 638.85,-638.56 643.86,-637.82 635.31,-635.89"/>
+</g>
+<!-- aktarim_satiri -->
+<g id="node22" class="node">
+<title>aktarim_satiri</title>
+<path fill="#e4ebf4" stroke="#3b5a82" stroke-width="1.6" d="M1212.04,-52.04C1212.04,-52.04 1094.6,-52.04 1094.6,-52.04 1088.6,-52.04 1082.6,-46.04 1082.6,-40.04 1082.6,-40.04 1082.6,-27.96 1082.6,-27.96 1082.6,-21.96 1088.6,-15.96 1094.6,-15.96 1094.6,-15.96 1212.04,-15.96 1212.04,-15.96 1218.04,-15.96 1224.04,-21.96 1224.04,-27.96 1224.04,-27.96 1224.04,-40.04 1224.04,-40.04 1224.04,-46.04 1218.04,-52.04 1212.04,-52.04"/>
+<text xml:space="preserve" text-anchor="start" x="1107.08" y="-34.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#3b5a82">aktarim_satiri</text>
+<text xml:space="preserve" text-anchor="start" x="1137.28" y="-23.1" font-family="Onest" font-size="11.00" fill="#3b5a82">9 sütun</text>
+</g>
+<!-- bina&#45;&gt;aktarim_satiri -->
+<g id="edge3" class="edge">
+<title>bina&#45;&gt;aktarim_satiri</title>
+<path fill="none" stroke="#3b5a82" stroke-width="1.3" stroke-dasharray="5,2" d="M556.95,-315.07C637.56,-280.43 783.92,-217.95 809.1,-210 880.81,-187.37 911.74,-215.55 974.41,-174 1025.18,-140.34 1003.7,-97.2 1053.41,-62 1059.85,-57.44 1067.03,-53.61 1074.48,-50.41"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="548.82,-322.92 545.66,-315.57 547.13,-314.93 550.29,-322.28 548.82,-322.92"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="546.51,-319.56 550.18,-317.98"/>
+<ellipse fill="none" stroke="#3b5a82" stroke-width="1.3" cx="553.72" cy="-316.46" rx="3.2" ry="3.2"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="1074.18,-50.53 1082.94,-50.92 1078.3,-48.89 1081.21,-47.73 1081.21,-47.73 1081.21,-47.73 1078.3,-48.89 1080.28,-44.23 1074.18,-50.53"/>
+</g>
+<!-- firma -->
+<g id="node3" class="node">
+<title>firma</title>
+<path fill="#f1e7f1" stroke="#7b4f7d" stroke-width="1.6" d="M360.16,-412.04C360.16,-412.04 297.62,-412.04 297.62,-412.04 291.62,-412.04 285.62,-406.04 285.62,-400.04 285.62,-400.04 285.62,-387.96 285.62,-387.96 285.62,-381.96 291.62,-375.96 297.62,-375.96 297.62,-375.96 360.16,-375.96 360.16,-375.96 366.16,-375.96 372.16,-381.96 372.16,-387.96 372.16,-387.96 372.16,-400.04 372.16,-400.04 372.16,-406.04 366.16,-412.04 360.16,-412.04"/>
+<text xml:space="preserve" text-anchor="start" x="310.98" y="-394.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#7b4f7d">firma</text>
+<text xml:space="preserve" text-anchor="start" x="310.1" y="-383.1" font-family="Onest" font-size="11.00" fill="#7b4f7d">11 sütun</text>
+</g>
+<!-- personel -->
+<g id="node8" class="node">
+<title>personel</title>
+<path fill="#f1e7f1" stroke="#7b4f7d" stroke-width="1.6" d="M542.29,-412.04C542.29,-412.04 463.16,-412.04 463.16,-412.04 457.16,-412.04 451.16,-406.04 451.16,-400.04 451.16,-400.04 451.16,-387.96 451.16,-387.96 451.16,-381.96 457.16,-375.96 463.16,-375.96 463.16,-375.96 542.29,-375.96 542.29,-375.96 548.29,-375.96 554.29,-381.96 554.29,-387.96 554.29,-387.96 554.29,-400.04 554.29,-400.04 554.29,-406.04 548.29,-412.04 542.29,-412.04"/>
+<text xml:space="preserve" text-anchor="start" x="475.64" y="-394.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#7b4f7d">personel</text>
+<text xml:space="preserve" text-anchor="start" x="483.93" y="-383.1" font-family="Onest" font-size="11.00" fill="#7b4f7d">14 sütun</text>
+</g>
+<!-- firma&#45;&gt;personel -->
+<g id="edge39" class="edge">
+<title>firma&#45;&gt;personel</title>
+<path fill="none" stroke="#7b4f7d" stroke-width="1.3" d="M380.73,-394C399.99,-394 422.08,-394 442.07,-394"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="373.61,-398 373.61,-390 375.21,-390 375.21,-398 373.61,-398"/>
+<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="372.81,-394 376.81,-394"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="377.61,-398 377.61,-390 379.21,-390 379.21,-398 377.61,-398"/>
+<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="376.81,-394 380.81,-394"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="442.06,-394 450.06,-397.6 446.49,-394 449.62,-394 449.62,-394 449.62,-394 446.49,-394 450.06,-390.4 442.06,-394"/>
+</g>
+<!-- firma&#45;&gt;baca -->
+<g id="edge6" class="edge">
+<title>firma&#45;&gt;baca</title>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" stroke-dasharray="5,2" d="M345.61,-422.96C364.93,-460.64 401.36,-525.52 451.16,-564 505.6,-606.06 583.28,-627.58 633.84,-640.25"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="337.19,-415.16 344.33,-411.55 345.05,-412.98 337.91,-416.59 337.19,-415.16"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="340.4,-412.64 342.2,-416.21"/>
+<ellipse fill="none" stroke="#687a2b" stroke-width="1.3" cx="343.94" cy="-419.65" rx="3.2" ry="3.2"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="633.84,-640.25 640.73,-645.67 638.14,-641.32 641.18,-642.08 641.18,-642.08 641.18,-642.08 638.14,-641.32 642.47,-638.69 633.84,-640.25"/>
+</g>
+<!-- firma&#45;&gt;baca -->
+<g id="edge7" class="edge">
+<title>firma&#45;&gt;baca</title>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" stroke-dasharray="5,2" d="M339.69,-423.56C356.81,-465.54 395.7,-541.15 451.16,-584 505.6,-626.06 583.28,-647.58 633.84,-655.36"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="332.01,-414.87 339.46,-411.96 340.04,-413.45 332.59,-416.36 332.01,-414.87"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="335.44,-412.67 336.9,-416.39"/>
+<ellipse fill="none" stroke="#687a2b" stroke-width="1.3" cx="338.3" cy="-419.98" rx="3.2" ry="3.2"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="633.67,-655.34 641.08,-660.03 638.06,-655.96 641.16,-656.41 641.16,-656.41 641.16,-656.41 638.06,-655.96 642.1,-652.91 633.67,-655.34"/>
+</g>
+<!-- baca_hatti -->
+<g id="node10" class="node">
+<title>baca_hatti</title>
+<path fill="#edf0dd" stroke="#687a2b" stroke-width="1.6" d="M941.99,-730.04C941.99,-730.04 849.53,-730.04 849.53,-730.04 843.53,-730.04 837.53,-724.04 837.53,-718.04 837.53,-718.04 837.53,-705.96 837.53,-705.96 837.53,-699.96 843.53,-693.96 849.53,-693.96 849.53,-693.96 941.99,-693.96 941.99,-693.96 947.99,-693.96 953.99,-699.96 953.99,-705.96 953.99,-705.96 953.99,-718.04 953.99,-718.04 953.99,-724.04 947.99,-730.04 941.99,-730.04"/>
+<text xml:space="preserve" text-anchor="start" x="862.01" y="-712.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#687a2b">baca_hatti</text>
+<text xml:space="preserve" text-anchor="start" x="876.96" y="-701.1" font-family="Onest" font-size="11.00" fill="#687a2b">16 sütun</text>
+</g>
+<!-- firma&#45;&gt;baca_hatti -->
+<g id="edge11" class="edge">
+<title>firma&#45;&gt;baca_hatti</title>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" stroke-dasharray="5,2" d="M331.84,-423.87C337.7,-486.13 360.82,-629.3 451.16,-693 563.68,-772.34 735.12,-750.22 828.5,-729.59"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="326.97,-413.67 334.94,-413 335.08,-414.59 327.11,-415.27 326.97,-413.67"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="330.89,-412.54 331.23,-416.52"/>
+<ellipse fill="none" stroke="#687a2b" stroke-width="1.3" cx="331.55" cy="-420.36" rx="3.2" ry="3.2"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="828.51,-729.59 837.1,-731.34 832.83,-728.61 835.89,-727.92 835.89,-727.92 835.89,-727.92 832.83,-728.61 835.52,-724.32 828.51,-729.59"/>
+</g>
+<!-- kontrol -->
+<g id="node15" class="node">
+<title>kontrol</title>
+<path fill="#fbe8dc" stroke="#c2551f" stroke-width="1.6" d="M931.99,-338.04C931.99,-338.04 859.52,-338.04 859.52,-338.04 853.52,-338.04 847.52,-332.04 847.52,-326.04 847.52,-326.04 847.52,-313.96 847.52,-313.96 847.52,-307.96 853.52,-301.96 859.52,-301.96 859.52,-301.96 931.99,-301.96 931.99,-301.96 937.99,-301.96 943.99,-307.96 943.99,-313.96 943.99,-313.96 943.99,-326.04 943.99,-326.04 943.99,-332.04 937.99,-338.04 931.99,-338.04"/>
+<text xml:space="preserve" text-anchor="start" x="872" y="-320.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#c2551f">kontrol</text>
+<text xml:space="preserve" text-anchor="start" x="876.96" y="-309.1" font-family="Onest" font-size="11.00" fill="#c2551f">20 sütun</text>
+</g>
+<!-- firma&#45;&gt;kontrol -->
+<g id="edge29" class="edge">
+<title>firma&#45;&gt;kontrol</title>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" stroke-dasharray="5,2" d="M345.15,-422.9C364.65,-456.35 401.87,-509.7 451.16,-532 570.59,-586.04 638.21,-606.45 746.1,-532 811.05,-487.18 757.05,-425.31 809.1,-366 817.5,-356.43 828.4,-348.5 839.58,-342.08"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="336.36,-415.47 343.33,-411.54 344.11,-412.93 337.15,-416.86 336.36,-415.47"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="339.45,-412.81 341.42,-416.29"/>
+<ellipse fill="none" stroke="#c2551f" stroke-width="1.3" cx="343.31" cy="-419.64" rx="3.2" ry="3.2"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="839.54,-342.1 848.29,-341.45 843.43,-339.99 846.18,-338.49 846.18,-338.49 846.18,-338.49 843.43,-339.99 844.85,-335.12 839.54,-342.1"/>
+</g>
+<!-- il -->
+<g id="node4" class="node">
+<title>il</title>
+<path fill="#ececea" stroke="#6f757e" stroke-width="1.6" d="M139.83,-394.04C139.83,-394.04 82.79,-394.04 82.79,-394.04 76.79,-394.04 70.79,-388.04 70.79,-382.04 70.79,-382.04 70.79,-369.96 70.79,-369.96 70.79,-363.96 76.79,-357.96 82.79,-357.96 82.79,-357.96 139.83,-357.96 139.83,-357.96 145.83,-357.96 151.83,-363.96 151.83,-369.96 151.83,-369.96 151.83,-382.04 151.83,-382.04 151.83,-388.04 145.83,-394.04 139.83,-394.04"/>
+<text xml:space="preserve" text-anchor="start" x="107.14" y="-376.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#6f757e">il</text>
+<text xml:space="preserve" text-anchor="start" x="95.27" y="-365.1" font-family="Onest" font-size="11.00" fill="#6f757e">2 sütun</text>
+</g>
+<!-- ilce -->
+<g id="node5" class="node">
+<title>ilce</title>
+<path fill="#ececea" stroke="#6f757e" stroke-width="1.6" d="M357.41,-356.04C357.41,-356.04 300.37,-356.04 300.37,-356.04 294.37,-356.04 288.37,-350.04 288.37,-344.04 288.37,-344.04 288.37,-331.96 288.37,-331.96 288.37,-325.96 294.37,-319.96 300.37,-319.96 300.37,-319.96 357.41,-319.96 357.41,-319.96 363.41,-319.96 369.41,-325.96 369.41,-331.96 369.41,-331.96 369.41,-344.04 369.41,-344.04 369.41,-350.04 363.41,-356.04 357.41,-356.04"/>
+<text xml:space="preserve" text-anchor="start" x="318.07" y="-338.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#6f757e">ilce</text>
+<text xml:space="preserve" text-anchor="start" x="312.85" y="-327.1" font-family="Onest" font-size="11.00" fill="#6f757e">3 sütun</text>
+</g>
+<!-- il&#45;&gt;ilce -->
+<g id="edge22" class="edge">
+<title>il&#45;&gt;ilce</title>
+<path fill="none" stroke="#6f757e" stroke-width="1.3" d="M160.07,-367.58C195.56,-361.32 243.82,-352.82 279.47,-346.53"/>
+<polygon fill="#6f757e" stroke="#6f757e" stroke-width="1.3" points="154.09,-372.7 152.7,-364.82 154.27,-364.54 155.66,-372.42 154.09,-372.7"/>
+<polyline fill="none" stroke="#6f757e" stroke-width="1.3" points="152.61,-368.9 156.54,-368.2"/>
+<polygon fill="#6f757e" stroke="#6f757e" stroke-width="1.3" points="158.03,-372 156.64,-364.12 158.21,-363.85 159.6,-371.73 158.03,-372"/>
+<polyline fill="none" stroke="#6f757e" stroke-width="1.3" points="156.54,-368.2 160.48,-367.51"/>
+<polygon fill="#6f757e" stroke="#6f757e" stroke-width="1.3" points="279.49,-346.53 287.99,-348.69 283.85,-345.76 286.94,-345.22 286.94,-345.22 286.94,-345.22 283.85,-345.76 286.74,-341.6 279.49,-346.53"/>
+</g>
+<!-- ilce&#45;&gt;bina -->
+<g id="edge12" class="edge">
+<title>ilce&#45;&gt;bina</title>
+<path fill="none" stroke="#7b4f7d" stroke-width="1.3" d="M377.86,-338C400.45,-338 427.41,-338 450.41,-338"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="370.98,-342 370.98,-334 372.58,-334 372.58,-342 370.98,-342"/>
+<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="370.18,-338 374.18,-338"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="374.98,-342 374.98,-334 376.58,-334 376.58,-342 374.98,-342"/>
+<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="374.18,-338 378.18,-338"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="450.25,-338 458.25,-341.6 454.69,-338 457.82,-338 457.82,-338 457.82,-338 454.69,-338 458.25,-334.4 450.25,-338"/>
+</g>
+<!-- kullanici -->
+<g id="node6" class="node">
+<title>kullanici</title>
+<path fill="#f1e7f1" stroke="#7b4f7d" stroke-width="1.6" d="M726.1,-338.04C726.1,-338.04 645.29,-338.04 645.29,-338.04 639.29,-338.04 633.29,-332.04 633.29,-326.04 633.29,-326.04 633.29,-313.96 633.29,-313.96 633.29,-307.96 639.29,-301.96 645.29,-301.96 645.29,-301.96 726.1,-301.96 726.1,-301.96 732.1,-301.96 738.1,-307.96 738.1,-313.96 738.1,-313.96 738.1,-326.04 738.1,-326.04 738.1,-332.04 732.1,-338.04 726.1,-338.04"/>
+<text xml:space="preserve" text-anchor="start" x="657.77" y="-320.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#7b4f7d">kullanici</text>
+<text xml:space="preserve" text-anchor="start" x="666.9" y="-309.1" font-family="Onest" font-size="11.00" fill="#7b4f7d">12 sütun</text>
+</g>
+<!-- kullanici&#45;&gt;kullanici -->
+<g id="edge37" class="edge">
+<title>kullanici&#45;&gt;kullanici</title>
+<path fill="none" stroke="#9aa1ab" stroke-width="1.3" stroke-dasharray="5,2" d="M654.19,-350.07C658.85,-354.8 669.36,-358.04 685.69,-358.04 705.04,-358.04 716.21,-353.5 719.19,-347.31"/>
+<polygon fill="#9aa1ab" stroke="#9aa1ab" stroke-width="1.3" points="648.93,-340.07 656.87,-339.1 657.07,-340.68 649.13,-341.66 648.93,-340.07"/>
+<polyline fill="none" stroke="#9aa1ab" stroke-width="1.3" points="652.8,-338.79 653.29,-342.76"/>
+<ellipse fill="none" stroke="#9aa1ab" stroke-width="1.3" cx="653.76" cy="-346.58" rx="3.2" ry="3.2"/>
+<polygon fill="#9aa1ab" stroke="#9aa1ab" stroke-width="1.3" points="719.18,-347.2 722.21,-338.97 718.87,-342.78 718.65,-339.66 718.65,-339.66 718.65,-339.66 718.87,-342.78 715.03,-339.48 719.18,-347.2"/>
+</g>
+<!-- kullanici&#45;&gt;kontrol -->
+<g id="edge26" class="edge">
+<title>kullanici&#45;&gt;kontrol</title>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" stroke-dasharray="5,2" d="M750.29,-320C778.52,-320 811.45,-320 838.73,-320"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="739.46,-324 739.46,-316 741.06,-316 741.06,-324 739.46,-324"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="738.66,-320 742.66,-320"/>
+<ellipse fill="none" stroke="#c2551f" stroke-width="1.3" cx="746.51" cy="-320" rx="3.2" ry="3.2"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="838.57,-320 846.57,-323.6 843.01,-320 846.14,-320 846.14,-320 846.14,-320 843.01,-320 846.57,-316.4 838.57,-320"/>
+</g>
+<!-- aktarim_kaydi -->
+<g id="node21" class="node">
+<title>aktarim_kaydi</title>
+<path fill="#e4ebf4" stroke="#3b5a82" stroke-width="1.6" d="M955.74,-108.04C955.74,-108.04 835.77,-108.04 835.77,-108.04 829.77,-108.04 823.77,-102.04 823.77,-96.04 823.77,-96.04 823.77,-83.96 823.77,-83.96 823.77,-77.96 829.77,-71.96 835.77,-71.96 835.77,-71.96 955.74,-71.96 955.74,-71.96 961.74,-71.96 967.74,-77.96 967.74,-83.96 967.74,-83.96 967.74,-96.04 967.74,-96.04 967.74,-102.04 961.74,-108.04 955.74,-108.04"/>
+<text xml:space="preserve" text-anchor="start" x="848.25" y="-90.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#3b5a82">aktarim_kaydi</text>
+<text xml:space="preserve" text-anchor="start" x="879.71" y="-79.1" font-family="Onest" font-size="11.00" fill="#3b5a82">4 sütun</text>
+</g>
+<!-- kullanici&#45;&gt;aktarim_kaydi -->
+<g id="edge1" class="edge">
+<title>kullanici&#45;&gt;aktarim_kaydi</title>
+<path fill="none" stroke="#3b5a82" stroke-width="1.3" d="M744.82,-299.26C745.25,-298.85 745.68,-298.43 746.1,-298 805.49,-237.53 748.55,-177.31 809.1,-118 811.3,-115.85 813.66,-113.86 816.16,-112.03"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="741.84,-306.77 736.84,-300.53 738.08,-299.53 743.09,-305.77 741.84,-306.77"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="738.72,-304.15 741.84,-301.65"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="744.96,-304.27 739.96,-298.03 741.21,-297.03 746.21,-303.27 744.96,-304.27"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="741.84,-301.65 744.96,-299.14"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="815.98,-112.15 824.64,-110.77 819.69,-109.71 822.3,-108 822.3,-108 822.3,-108 819.69,-109.71 820.69,-104.75 815.98,-112.15"/>
+</g>
+<!-- ek_dosya -->
+<g id="node23" class="node">
+<title>ek_dosya</title>
+<path fill="#e4ebf4" stroke="#3b5a82" stroke-width="1.6" d="M1195.39,-164.04C1195.39,-164.04 1111.25,-164.04 1111.25,-164.04 1105.25,-164.04 1099.25,-158.04 1099.25,-152.04 1099.25,-152.04 1099.25,-139.96 1099.25,-139.96 1099.25,-133.96 1105.25,-127.96 1111.25,-127.96 1111.25,-127.96 1195.39,-127.96 1195.39,-127.96 1201.39,-127.96 1207.39,-133.96 1207.39,-139.96 1207.39,-139.96 1207.39,-152.04 1207.39,-152.04 1207.39,-158.04 1201.39,-164.04 1195.39,-164.04"/>
+<text xml:space="preserve" text-anchor="start" x="1123.73" y="-146.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#3b5a82">ek_dosya</text>
+<text xml:space="preserve" text-anchor="start" x="1137.28" y="-135.1" font-family="Onest" font-size="11.00" fill="#3b5a82">9 sütun</text>
+</g>
+<!-- kullanici&#45;&gt;ek_dosya -->
+<g id="edge16" class="edge">
+<title>kullanici&#45;&gt;ek_dosya</title>
+<path fill="none" stroke="#3b5a82" stroke-width="1.3" d="M745.65,-298.24C745.8,-298.16 745.95,-298.08 746.1,-298 776.65,-281.6 777.69,-266.67 809.1,-252 877.69,-219.97 902.02,-233.13 974.41,-211 1016.22,-198.22 1062.58,-181.18 1097.5,-167.76"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="741.1,-304.99 737.52,-297.83 738.95,-297.11 742.53,-304.27 741.1,-304.99"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="738.6,-301.77 742.17,-299.98"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="744.68,-303.2 741.1,-296.04 742.53,-295.33 746.11,-302.48 744.68,-303.2"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="742.17,-299.98 745.75,-298.19"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="1097.35,-167.82 1106.11,-168.29 1101.48,-166.22 1104.4,-165.09 1104.4,-165.09 1104.4,-165.09 1101.48,-166.22 1103.51,-161.58 1097.35,-167.82"/>
+</g>
+<!-- islem_logu -->
+<g id="node24" class="node">
+<title>islem_logu</title>
+<path fill="#e4ebf4" stroke="#3b5a82" stroke-width="1.6" d="M942.4,-52.04C942.4,-52.04 849.11,-52.04 849.11,-52.04 843.11,-52.04 837.11,-46.04 837.11,-40.04 837.11,-40.04 837.11,-27.96 837.11,-27.96 837.11,-21.96 843.11,-15.96 849.11,-15.96 849.11,-15.96 942.4,-15.96 942.4,-15.96 948.4,-15.96 954.4,-21.96 954.4,-27.96 954.4,-27.96 954.4,-40.04 954.4,-40.04 954.4,-46.04 948.4,-52.04 942.4,-52.04"/>
+<text xml:space="preserve" text-anchor="start" x="861.59" y="-34.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#3b5a82">islem_logu</text>
+<text xml:space="preserve" text-anchor="start" x="879.71" y="-23.1" font-family="Onest" font-size="11.00" fill="#3b5a82">8 sütun</text>
+</g>
+<!-- kullanici&#45;&gt;islem_logu -->
+<g id="edge23" class="edge">
+<title>kullanici&#45;&gt;islem_logu</title>
+<path fill="none" stroke="#3b5a82" stroke-width="1.3" stroke-dasharray="5,2" d="M746.14,-295.92C813.73,-212.61 736.96,-138.23 809.1,-62 814.75,-56.03 821.68,-51.34 829.13,-47.64"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="742.2,-306.56 736.16,-301.31 737.21,-300.1 743.25,-305.35 742.2,-306.56"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="738.65,-304.54 741.28,-301.52"/>
+<ellipse fill="none" stroke="#3b5a82" stroke-width="1.3" cx="743.8" cy="-298.61" rx="3.2" ry="3.2"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="829.02,-47.69 837.8,-47.73 833.08,-45.89 835.94,-44.62 835.94,-44.62 835.94,-44.62 833.08,-45.89 834.88,-41.15 829.02,-47.69"/>
+</g>
+<!-- esitleme_kaydi -->
+<g id="node31" class="node">
+<title>esitleme_kaydi</title>
+<path fill="#e2eeeb" stroke="#1e5e5a" stroke-width="1.6" d="M1213.29,-588.04C1213.29,-588.04 1093.35,-588.04 1093.35,-588.04 1087.35,-588.04 1081.35,-582.04 1081.35,-576.04 1081.35,-576.04 1081.35,-563.96 1081.35,-563.96 1081.35,-557.96 1087.35,-551.96 1093.35,-551.96 1093.35,-551.96 1213.29,-551.96 1213.29,-551.96 1219.29,-551.96 1225.29,-557.96 1225.29,-563.96 1225.29,-563.96 1225.29,-576.04 1225.29,-576.04 1225.29,-582.04 1219.29,-588.04 1213.29,-588.04"/>
+<text xml:space="preserve" text-anchor="start" x="1105.83" y="-570.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#1e5e5a">esitleme_kaydi</text>
+<text xml:space="preserve" text-anchor="start" x="1137.28" y="-559.1" font-family="Onest" font-size="11.00" fill="#1e5e5a">9 sütun</text>
+</g>
+<!-- kullanici&#45;&gt;esitleme_kaydi -->
+<g id="edge20" class="edge">
+<title>kullanici&#45;&gt;esitleme_kaydi</title>
+<path fill="none" stroke="#1e5e5a" stroke-width="1.3" d="M696.08,-346.12C712.3,-387.25 749.67,-466.5 809.1,-506 820.08,-513.29 974.57,-540.22 1072.5,-556.73"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="689.76,-340.84 697.23,-337.97 697.8,-339.46 690.34,-342.34 689.76,-340.84"/>
+<polyline fill="none" stroke="#1e5e5a" stroke-width="1.3" points="693.21,-338.66 694.64,-342.39"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="691.2,-344.58 698.66,-341.7 699.24,-343.19 691.77,-346.07 691.2,-344.58"/>
+<polyline fill="none" stroke="#1e5e5a" stroke-width="1.3" points="694.64,-342.39 696.08,-346.12"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="1072.6,-556.75 1079.89,-561.63 1076.97,-557.49 1080.06,-558.01 1080.06,-558.01 1080.06,-558.01 1076.97,-557.49 1081.08,-554.53 1072.6,-556.75"/>
+</g>
+<!-- musteri -->
+<g id="node7" class="node">
+<title>musteri</title>
+<path fill="#f1e7f1" stroke="#7b4f7d" stroke-width="1.6" d="M722.75,-412.04C722.75,-412.04 648.64,-412.04 648.64,-412.04 642.64,-412.04 636.64,-406.04 636.64,-400.04 636.64,-400.04 636.64,-387.96 636.64,-387.96 636.64,-381.96 642.64,-375.96 648.64,-375.96 648.64,-375.96 722.75,-375.96 722.75,-375.96 728.75,-375.96 734.75,-381.96 734.75,-387.96 734.75,-387.96 734.75,-400.04 734.75,-400.04 734.75,-406.04 728.75,-412.04 722.75,-412.04"/>
+<text xml:space="preserve" text-anchor="start" x="661.12" y="-394.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#7b4f7d">musteri</text>
+<text xml:space="preserve" text-anchor="start" x="669.65" y="-383.1" font-family="Onest" font-size="11.00" fill="#7b4f7d">9 sütun</text>
+</g>
+<!-- musteri&#45;&gt;kontrol -->
+<g id="edge25" class="edge">
+<title>musteri&#45;&gt;kontrol</title>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" d="M742.72,-374.07C772.63,-363.43 809.33,-350.38 839.17,-339.77"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="737.57,-380.15 734.89,-372.61 736.4,-372.08 739.08,-379.61 737.57,-380.15"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="735.48,-376.65 739.24,-375.31"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="741.34,-378.81 738.66,-371.27 740.17,-370.74 742.85,-378.27 741.34,-378.81"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="739.24,-375.31 743.01,-373.97"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="839.05,-339.81 847.79,-340.52 843.23,-338.33 846.18,-337.28 846.18,-337.28 846.18,-337.28 843.23,-338.33 845.38,-333.74 839.05,-339.81"/>
+</g>
+<!-- personel&#45;&gt;kullanici -->
+<g id="edge38" class="edge">
+<title>personel&#45;&gt;kullanici</title>
+<path fill="none" stroke="#7b4f7d" stroke-width="1.3" stroke-dasharray="5,2" d="M559.95,-371.01C582.79,-361.67 609.05,-350.93 631.56,-341.73"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="551.65,-378.73 548.62,-371.32 550.1,-370.72 553.13,-378.12 551.65,-378.73"/>
+<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="549.39,-375.33 553.09,-373.81"/>
+<ellipse fill="none" stroke="#7b4f7d" stroke-width="1.3" cx="556.66" cy="-372.36" rx="3.2" ry="3.2"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="636.47,-335.4 639.5,-342.8 638.02,-343.41 634.99,-336 636.47,-335.4"/>
+<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="638.73,-338.8 635.03,-340.31"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="632.77,-336.91 635.8,-344.32 634.32,-344.92 631.29,-337.52 632.77,-336.91"/>
+<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="635.03,-340.31 631.32,-341.82"/>
+</g>
+<!-- personel&#45;&gt;baca -->
+<g id="edge8" class="edge">
+<title>personel&#45;&gt;baca</title>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" stroke-dasharray="5,2" d="M514.65,-423.43C532,-471.56 570.46,-566.63 633.29,-624 637.19,-627.57 641.76,-630.61 646.54,-633.29"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="507.29,-414.62 514.83,-411.95 515.36,-413.46 507.82,-416.13 507.29,-414.62"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="510.79,-412.53 512.13,-416.3"/>
+<ellipse fill="none" stroke="#687a2b" stroke-width="1.3" cx="513.41" cy="-419.93" rx="3.2" ry="3.2"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="646.65,-633.35 652.11,-640.22 650.59,-635.39 653.37,-636.82 653.37,-636.82 653.37,-636.82 650.59,-635.39 655.41,-633.83 646.65,-633.35"/>
+</g>
+<!-- personel&#45;&gt;baca -->
+<g id="edge9" class="edge">
+<title>personel&#45;&gt;baca</title>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" stroke-dasharray="5,2" d="M510.82,-423.87C525.88,-475.77 565.33,-581.94 633.29,-644 633.85,-644.52 634.43,-645.02 635.02,-645.51"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="504.11,-414.62 511.82,-412.48 512.24,-414.02 504.53,-416.16 504.11,-414.62"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="507.75,-412.78 508.82,-416.63"/>
+<ellipse fill="none" stroke="#687a2b" stroke-width="1.3" cx="509.84" cy="-420.34" rx="3.2" ry="3.2"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="634.93,-645.44 639.31,-653.04 638.52,-648.04 641.06,-649.87 641.06,-649.87 641.06,-649.87 638.52,-648.04 643.52,-647.2 634.93,-645.44"/>
+</g>
+<!-- personel&#45;&gt;kontrol -->
+<g id="edge27" class="edge">
+<title>personel&#45;&gt;kontrol</title>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" stroke-dasharray="5,2" d="M565.85,-411.76C616.16,-426.78 687.98,-441.8 746.1,-418 782.46,-403.11 777.48,-379.31 809.1,-356 818.5,-349.07 829.08,-342.53 839.51,-336.86"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="554.41,-412.43 556.76,-404.78 558.29,-405.25 555.94,-412.9 554.41,-412.43"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="554.82,-408.37 558.64,-409.54"/>
+<ellipse fill="none" stroke="#c2551f" stroke-width="1.3" cx="562.32" cy="-410.68" rx="3.2" ry="3.2"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="839.6,-336.82 848.35,-336.29 843.52,-334.76 846.3,-333.3 846.3,-333.3 846.3,-333.3 843.52,-334.76 845.01,-329.91 839.6,-336.82"/>
+</g>
+<!-- personel&#45;&gt;kontrol -->
+<g id="edge30" class="edge">
+<title>personel&#45;&gt;kontrol</title>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" d="M538.13,-416.22C586.4,-439.07 676.16,-466.64 746.1,-438 782.46,-423.11 777.48,-399.31 809.1,-376 826.07,-363.5 846.86,-352.24 863.72,-342.84"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="529.99,-416.69 533.51,-409.5 534.95,-410.21 531.43,-417.39 529.99,-416.69"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="531.03,-412.74 534.63,-414.5"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="533.59,-418.45 537.1,-411.26 538.54,-411.96 535.02,-419.15 533.59,-418.45"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="534.63,-414.5 538.22,-416.26"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="863.8,-342.79 872.54,-342 867.67,-340.61 870.39,-339.08 870.39,-339.08 870.39,-339.08 867.67,-340.61 869.01,-335.73 863.8,-342.79"/>
+</g>
+<!-- eposta_kaydi -->
+<g id="node30" class="node">
+<title>eposta_kaydi</title>
+<path fill="#e2eeeb" stroke="#1e5e5a" stroke-width="1.6" d="M950.33,-588.04C950.33,-588.04 841.18,-588.04 841.18,-588.04 835.18,-588.04 829.18,-582.04 829.18,-576.04 829.18,-576.04 829.18,-563.96 829.18,-563.96 829.18,-557.96 835.18,-551.96 841.18,-551.96 841.18,-551.96 950.33,-551.96 950.33,-551.96 956.33,-551.96 962.33,-557.96 962.33,-563.96 962.33,-563.96 962.33,-576.04 962.33,-576.04 962.33,-582.04 956.33,-588.04 950.33,-588.04"/>
+<text xml:space="preserve" text-anchor="start" x="853.66" y="-570.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#1e5e5a">eposta_kaydi</text>
+<text xml:space="preserve" text-anchor="start" x="876.96" y="-559.1" font-family="Onest" font-size="11.00" fill="#1e5e5a">12 sütun</text>
+</g>
+<!-- personel&#45;&gt;eposta_kaydi -->
+<g id="edge18" class="edge">
+<title>personel&#45;&gt;eposta_kaydi</title>
+<path fill="none" stroke="#1e5e5a" stroke-width="1.3" stroke-dasharray="5,2" d="M532.88,-420.18C557.95,-441.52 595.89,-471.13 633.29,-490 693.15,-520.21 766.55,-541.43 820.33,-554.4"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="522.23,-416.27 527.46,-410.22 528.68,-411.26 523.45,-417.32 522.23,-416.27"/>
+<polyline fill="none" stroke="#1e5e5a" stroke-width="1.3" points="524.24,-412.72 527.27,-415.34"/>
+<ellipse fill="none" stroke="#1e5e5a" stroke-width="1.3" cx="530.18" cy="-417.85" rx="3.2" ry="3.2"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="820.25,-554.38 827.2,-559.73 824.56,-555.4 827.61,-556.13 827.61,-556.13 827.61,-556.13 824.56,-555.4 828.86,-552.72 820.25,-554.38"/>
+</g>
+<!-- baca&#45;&gt;baca_hatti -->
+<g id="edge10" class="edge">
+<title>baca&#45;&gt;baca_hatti</title>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" d="M737.03,-669.55C764.57,-676.96 799.04,-686.24 828.72,-694.23"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="729.29,-671.61 731.36,-663.88 732.91,-664.3 730.83,-672.02 729.29,-671.61"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="729.55,-667.54 733.42,-668.57"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="733.15,-672.65 735.23,-664.92 736.77,-665.34 734.69,-673.06 733.15,-672.65"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="733.42,-668.57 737.28,-669.61"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="828.81,-694.25 835.6,-699.81 833.1,-695.4 836.12,-696.22 836.12,-696.22 836.12,-696.22 833.1,-695.4 837.47,-692.85 828.81,-694.25"/>
+</g>
+<!-- yakici_cihaz -->
+<g id="node12" class="node">
+<title>yakici_cihaz</title>
+<path fill="#edf0dd" stroke="#687a2b" stroke-width="1.6" d="M947.82,-674.04C947.82,-674.04 843.7,-674.04 843.7,-674.04 837.7,-674.04 831.7,-668.04 831.7,-662.04 831.7,-662.04 831.7,-649.96 831.7,-649.96 831.7,-643.96 837.7,-637.96 843.7,-637.96 843.7,-637.96 947.82,-637.96 947.82,-637.96 953.82,-637.96 959.82,-643.96 959.82,-649.96 959.82,-649.96 959.82,-662.04 959.82,-662.04 959.82,-668.04 953.82,-674.04 947.82,-674.04"/>
+<text xml:space="preserve" text-anchor="start" x="856.18" y="-656.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#687a2b">yakici_cihaz</text>
+<text xml:space="preserve" text-anchor="start" x="876.96" y="-645.1" font-family="Onest" font-size="11.00" fill="#687a2b">18 sütun</text>
+</g>
+<!-- baca&#45;&gt;yakici_cihaz -->
+<g id="edge44" class="edge">
+<title>baca&#45;&gt;yakici_cihaz</title>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" d="M737.31,-656C762.99,-656 794.62,-656 822.78,-656"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="730.35,-660 730.35,-652 731.95,-652 731.95,-660 730.35,-660"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="729.55,-656 733.55,-656"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="734.35,-660 734.35,-652 735.95,-652 735.95,-660 734.35,-660"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="733.55,-656 737.55,-656"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="822.58,-656 830.58,-659.6 827.01,-656 830.14,-656 830.14,-656 830.14,-656 827.01,-656 830.58,-652.4 822.58,-656"/>
+</g>
+<!-- baca&#45;&gt;kontrol -->
+<g id="edge24" class="edge">
+<title>baca&#45;&gt;kontrol</title>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" d="M736.33,-642.26C739.95,-639.93 743.28,-637.19 746.1,-634 827.1,-542.29 734.62,-463.08 809.1,-366 817.02,-355.67 827.95,-347.39 839.34,-340.87"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="732.21,-649.15 728.3,-642.17 729.7,-641.39 733.61,-648.37 732.21,-649.15"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="729.56,-646.05 733.05,-644.1"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="735.7,-647.2 731.8,-640.22 733.19,-639.44 737.1,-646.42 735.7,-647.2"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="733.05,-644.1 736.54,-642.15"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="839.44,-340.81 848.19,-340.2 843.34,-338.72 846.1,-337.24 846.1,-337.24 846.1,-337.24 843.34,-338.72 844.78,-333.86 839.44,-340.81"/>
+</g>
+<!-- baca&#45;&gt;eposta_kaydi -->
+<g id="edge17" class="edge">
+<title>baca&#45;&gt;eposta_kaydi</title>
+<path fill="none" stroke="#1e5e5a" stroke-width="1.3" stroke-dasharray="5,2" d="M740.54,-636.2C742.42,-635.47 744.28,-634.73 746.1,-634 779.39,-620.68 816.42,-604.74 845.2,-592.1"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="731.81,-643.85 728.94,-636.38 730.43,-635.81 733.31,-643.27 731.81,-643.85"/>
+<polyline fill="none" stroke="#1e5e5a" stroke-width="1.3" points="729.63,-640.4 733.36,-638.96"/>
+<ellipse fill="none" stroke="#1e5e5a" stroke-width="1.3" cx="736.95" cy="-637.58" rx="3.2" ry="3.2"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="844.99,-592.19 853.76,-592.26 849.05,-590.41 851.91,-589.14 851.91,-589.14 851.91,-589.14 849.05,-590.41 850.86,-585.67 844.99,-592.19"/>
+</g>
+<!-- hat_direnc_unsuru -->
+<g id="node11" class="node">
+<title>hat_direnc_unsuru</title>
+<path fill="#edf0dd" stroke="#687a2b" stroke-width="1.6" d="M1227.06,-730.04C1227.06,-730.04 1079.58,-730.04 1079.58,-730.04 1073.58,-730.04 1067.58,-724.04 1067.58,-718.04 1067.58,-718.04 1067.58,-705.96 1067.58,-705.96 1067.58,-699.96 1073.58,-693.96 1079.58,-693.96 1079.58,-693.96 1227.06,-693.96 1227.06,-693.96 1233.06,-693.96 1239.06,-699.96 1239.06,-705.96 1239.06,-705.96 1239.06,-718.04 1239.06,-718.04 1239.06,-724.04 1233.06,-730.04 1227.06,-730.04"/>
+<text xml:space="preserve" text-anchor="start" x="1092.06" y="-712.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#687a2b">hat_direnc_unsuru</text>
+<text xml:space="preserve" text-anchor="start" x="1137.28" y="-701.1" font-family="Onest" font-size="11.00" fill="#687a2b">5 sütun</text>
+</g>
+<!-- baca_hatti&#45;&gt;hat_direnc_unsuru -->
+<g id="edge21" class="edge">
+<title>baca_hatti&#45;&gt;hat_direnc_unsuru</title>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" d="M962.67,-712C991.83,-712 1026.66,-712 1058.47,-712"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="955.55,-716 955.55,-708 957.15,-708 957.15,-716 955.55,-716"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="954.75,-712 958.75,-712"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="959.55,-716 959.55,-708 961.15,-708 961.15,-716 959.55,-716"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="958.75,-712 962.75,-712"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="1058.48,-712 1066.48,-715.6 1062.91,-712 1066.04,-712 1066.04,-712 1066.04,-712 1062.91,-712 1066.48,-708.4 1058.48,-712"/>
+</g>
+<!-- cekis_hesabi -->
+<g id="node13" class="node">
+<title>cekis_hesabi</title>
+<path fill="#fbe8dc" stroke="#c2551f" stroke-width="1.6" d="M1205.81,-300.04C1205.81,-300.04 1100.84,-300.04 1100.84,-300.04 1094.84,-300.04 1088.84,-294.04 1088.84,-288.04 1088.84,-288.04 1088.84,-275.96 1088.84,-275.96 1088.84,-269.96 1094.84,-263.96 1100.84,-263.96 1100.84,-263.96 1205.81,-263.96 1205.81,-263.96 1211.81,-263.96 1217.81,-269.96 1217.81,-275.96 1217.81,-275.96 1217.81,-288.04 1217.81,-288.04 1217.81,-294.04 1211.81,-300.04 1205.81,-300.04"/>
+<text xml:space="preserve" text-anchor="start" x="1113.32" y="-282.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#c2551f">cekis_hesabi</text>
+<text xml:space="preserve" text-anchor="start" x="1134.53" y="-271.1" font-family="Onest" font-size="11.00" fill="#c2551f">24 sütun</text>
+</g>
+<!-- cekis_yuk_degeri -->
+<g id="node14" class="node">
+<title>cekis_yuk_degeri</title>
+<path fill="#fbe8dc" stroke="#c2551f" stroke-width="1.6" d="M1480.02,-300.04C1480.02,-300.04 1344.23,-300.04 1344.23,-300.04 1338.23,-300.04 1332.23,-294.04 1332.23,-288.04 1332.23,-288.04 1332.23,-275.96 1332.23,-275.96 1332.23,-269.96 1338.23,-263.96 1344.23,-263.96 1344.23,-263.96 1480.02,-263.96 1480.02,-263.96 1486.02,-263.96 1492.02,-269.96 1492.02,-275.96 1492.02,-275.96 1492.02,-288.04 1492.02,-288.04 1492.02,-294.04 1486.02,-300.04 1480.02,-300.04"/>
+<text xml:space="preserve" text-anchor="start" x="1356.71" y="-282.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#c2551f">cekis_yuk_degeri</text>
+<text xml:space="preserve" text-anchor="start" x="1393.33" y="-271.1" font-family="Onest" font-size="11.00" fill="#c2551f">19 sütun</text>
+</g>
+<!-- cekis_hesabi&#45;&gt;cekis_yuk_degeri -->
+<g id="edge14" class="edge">
+<title>cekis_hesabi&#45;&gt;cekis_yuk_degeri</title>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" d="M1226.23,-282C1256.37,-282 1291.7,-282 1323.35,-282"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="1219.26,-286 1219.26,-278 1220.86,-278 1220.86,-286 1219.26,-286"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="1218.46,-282 1222.46,-282"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="1223.26,-286 1223.26,-278 1224.86,-278 1224.86,-286 1223.26,-286"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="1222.46,-282 1226.46,-282"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="1323.3,-282 1331.3,-285.6 1327.74,-282 1330.87,-282 1330.87,-282 1330.87,-282 1327.74,-282 1331.3,-278.4 1323.3,-282"/>
+</g>
+<!-- kontrol&#45;&gt;cekis_hesabi -->
+<g id="edge13" class="edge">
+<title>kontrol&#45;&gt;cekis_hesabi</title>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" d="M952.34,-311.74C989.97,-306.14 1040.03,-298.7 1080.65,-292.66"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="945.91,-316.74 944.73,-308.82 946.31,-308.59 947.49,-316.5 945.91,-316.74"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="944.53,-312.9 948.48,-312.31"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="949.86,-316.15 948.68,-308.23 950.27,-308 951.44,-315.91 949.86,-316.15"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="948.48,-312.31 952.44,-311.72"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="1087.01,-287.67 1088.18,-295.58 1086.6,-295.82 1085.42,-287.9 1087.01,-287.67"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="1088.39,-291.51 1084.43,-292.09"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="1083.05,-288.26 1084.23,-296.17 1082.64,-296.4 1081.47,-288.49 1083.05,-288.26"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="1084.43,-292.09 1080.47,-292.68"/>
+</g>
+<!-- kontrol&#45;&gt;kontrol -->
+<g id="edge28" class="edge">
+<title>kontrol&#45;&gt;kontrol</title>
+<path fill="none" stroke="#9aa1ab" stroke-width="1.3" stroke-dasharray="5,2" d="M859.58,-350.07C864.94,-354.8 877,-358.04 895.76,-358.04 917.97,-358.04 930.79,-353.5 934.21,-347.31"/>
+<polygon fill="#9aa1ab" stroke="#9aa1ab" stroke-width="1.3" points="854.14,-340.14 862.07,-339.02 862.29,-340.61 854.37,-341.72 854.14,-340.14"/>
+<polyline fill="none" stroke="#9aa1ab" stroke-width="1.3" points="857.99,-338.79 858.55,-342.75"/>
+<ellipse fill="none" stroke="#9aa1ab" stroke-width="1.3" cx="859.09" cy="-346.56" rx="3.2" ry="3.2"/>
+<polygon fill="#9aa1ab" stroke="#9aa1ab" stroke-width="1.3" points="934.2,-347.2 937.14,-338.93 933.84,-342.78 933.59,-339.66 933.59,-339.66 933.59,-339.66 933.84,-342.78 929.96,-339.51 934.2,-347.2"/>
+</g>
+<!-- kontrol_madde_sonucu -->
+<g id="node16" class="node">
+<title>kontrol_madde_sonucu</title>
+<path fill="#fbe8dc" stroke="#c2551f" stroke-width="1.6" d="M1241.23,-412.04C1241.23,-412.04 1065.41,-412.04 1065.41,-412.04 1059.41,-412.04 1053.41,-406.04 1053.41,-400.04 1053.41,-400.04 1053.41,-387.96 1053.41,-387.96 1053.41,-381.96 1059.41,-375.96 1065.41,-375.96 1065.41,-375.96 1241.23,-375.96 1241.23,-375.96 1247.23,-375.96 1253.23,-381.96 1253.23,-387.96 1253.23,-387.96 1253.23,-400.04 1253.23,-400.04 1253.23,-406.04 1247.23,-412.04 1241.23,-412.04"/>
+<text xml:space="preserve" text-anchor="start" x="1077.89" y="-394.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#c2551f">kontrol_madde_sonucu</text>
+<text xml:space="preserve" text-anchor="start" x="1137.28" y="-383.1" font-family="Onest" font-size="11.00" fill="#c2551f">4 sütun</text>
+</g>
+<!-- kontrol&#45;&gt;kontrol_madde_sonucu -->
+<g id="edge31" class="edge">
+<title>kontrol&#45;&gt;kontrol_madde_sonucu</title>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" d="M952.16,-336.41C982.11,-345.25 1019.76,-356.3 1053.41,-366 1061.19,-368.24 1069.32,-370.57 1077.43,-372.88"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="944.35,-338.28 946.61,-330.6 948.15,-331.06 945.88,-338.73 944.35,-338.28"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="944.71,-334.21 948.55,-335.35"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="948.18,-339.41 950.45,-331.74 951.98,-332.19 949.72,-339.86 948.18,-339.41"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="948.55,-335.35 952.39,-336.48"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="1077.41,-372.88 1084.12,-378.53 1081.68,-374.09 1084.69,-374.95 1084.69,-374.95 1084.69,-374.95 1081.68,-374.09 1086.09,-371.6 1077.41,-372.88"/>
+</g>
+<!-- kontrol_standart -->
+<g id="node18" class="node">
+<title>kontrol_standart</title>
+<path fill="#fbe8dc" stroke="#c2551f" stroke-width="1.6" d="M1220.39,-468.04C1220.39,-468.04 1086.25,-468.04 1086.25,-468.04 1080.25,-468.04 1074.25,-462.04 1074.25,-456.04 1074.25,-456.04 1074.25,-443.96 1074.25,-443.96 1074.25,-437.96 1080.25,-431.96 1086.25,-431.96 1086.25,-431.96 1220.39,-431.96 1220.39,-431.96 1226.39,-431.96 1232.39,-437.96 1232.39,-443.96 1232.39,-443.96 1232.39,-456.04 1232.39,-456.04 1232.39,-462.04 1226.39,-468.04 1220.39,-468.04"/>
+<text xml:space="preserve" text-anchor="start" x="1098.73" y="-450.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#c2551f">kontrol_standart</text>
+<text xml:space="preserve" text-anchor="start" x="1137.28" y="-439.1" font-family="Onest" font-size="11.00" fill="#c2551f">2 sütun</text>
+</g>
+<!-- kontrol&#45;&gt;kontrol_standart -->
+<g id="edge35" class="edge">
+<title>kontrol&#45;&gt;kontrol_standart</title>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" d="M936.32,-342.59C948.65,-349.86 962.21,-358.08 974.41,-366 1010.51,-389.43 1014.59,-403.43 1053.41,-422 1058.06,-424.22 1062.92,-426.3 1067.88,-428.24"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="928.28,-342.52 932.32,-335.62 933.7,-336.42 929.66,-343.33 928.28,-342.52"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="929.61,-338.66 933.06,-340.69"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="931.73,-344.54 935.77,-337.64 937.15,-338.45 933.11,-345.35 931.73,-344.54"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="933.06,-340.69 936.51,-342.71"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="1067.84,-428.23 1074.08,-434.39 1072,-429.77 1074.93,-430.87 1074.93,-430.87 1074.93,-430.87 1072,-429.77 1076.59,-427.64 1067.84,-428.23"/>
+</g>
+<!-- sizdirmazlik_testi -->
+<g id="node19" class="node">
+<title>sizdirmazlik_testi</title>
+<path fill="#fbe8dc" stroke="#c2551f" stroke-width="1.6" d="M1222.46,-356.04C1222.46,-356.04 1084.18,-356.04 1084.18,-356.04 1078.18,-356.04 1072.18,-350.04 1072.18,-344.04 1072.18,-344.04 1072.18,-331.96 1072.18,-331.96 1072.18,-325.96 1078.18,-319.96 1084.18,-319.96 1084.18,-319.96 1222.46,-319.96 1222.46,-319.96 1228.46,-319.96 1234.46,-325.96 1234.46,-331.96 1234.46,-331.96 1234.46,-344.04 1234.46,-344.04 1234.46,-350.04 1228.46,-356.04 1222.46,-356.04"/>
+<text xml:space="preserve" text-anchor="start" x="1096.66" y="-338.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#c2551f">sizdirmazlik_testi</text>
+<text xml:space="preserve" text-anchor="start" x="1134.53" y="-327.1" font-family="Onest" font-size="11.00" fill="#c2551f">14 sütun</text>
+</g>
+<!-- kontrol&#45;&gt;sizdirmazlik_testi -->
+<g id="edge43" class="edge">
+<title>kontrol&#45;&gt;sizdirmazlik_testi</title>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" d="M952.25,-323.91C984.83,-326.2 1026.75,-329.16 1063.8,-331.77"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="945.04,-327.41 945.6,-319.43 947.2,-319.54 946.64,-327.52 945.04,-327.41"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="944.53,-323.36 948.52,-323.65"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="949.03,-327.69 949.59,-319.71 951.19,-319.82 950.63,-327.8 949.03,-327.69"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="948.52,-323.65 952.51,-323.93"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="1071.11,-328.27 1070.55,-336.25 1068.95,-336.14 1069.51,-328.16 1071.11,-328.27"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="1071.62,-332.32 1067.63,-332.04"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="1067.12,-327.99 1066.56,-335.97 1064.96,-335.86 1065.52,-327.88 1067.12,-327.99"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="1067.63,-332.04 1063.64,-331.75"/>
+</g>
+<!-- kontrol&#45;&gt;aktarim_satiri -->
+<g id="edge4" class="edge">
+<title>kontrol&#45;&gt;aktarim_satiri</title>
+<path fill="none" stroke="#3b5a82" stroke-width="1.3" stroke-dasharray="5,2" d="M916.27,-291.9C932.35,-268.43 955.51,-233.95 974.41,-203 1011.85,-141.7 997.01,-106.49 1053.41,-62 1059.71,-57.03 1066.86,-52.93 1074.35,-49.57"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="913.59,-302.84 907,-298.31 907.91,-296.99 914.5,-301.52 913.59,-302.84"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="909.84,-301.23 912.11,-297.94"/>
+<ellipse fill="none" stroke="#3b5a82" stroke-width="1.3" cx="914.29" cy="-294.77" rx="3.2" ry="3.2"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="1074.15,-49.66 1082.92,-49.94 1078.25,-47.97 1081.14,-46.77 1081.14,-46.77 1081.14,-46.77 1078.25,-47.97 1080.17,-43.28 1074.15,-49.66"/>
+</g>
+<!-- kontrol&#45;&gt;ek_dosya -->
+<g id="edge15" class="edge">
+<title>kontrol&#45;&gt;ek_dosya</title>
+<path fill="none" stroke="#3b5a82" stroke-width="1.3" d="M923.95,-296.4C954.35,-270.6 1005.61,-228.83 1053.41,-198 1069.81,-187.42 1088.59,-177.13 1105.36,-168.53"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="921.36,-303.86 916.17,-297.77 917.38,-296.74 922.57,-302.83 921.36,-303.86"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="918.15,-301.34 921.2,-298.74"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="924.4,-301.27 919.21,-295.18 920.43,-294.14 925.62,-300.23 924.4,-301.27"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="921.2,-298.74 924.24,-296.15"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="1105.38,-168.52 1114.14,-168.11 1109.33,-166.51 1112.12,-165.09 1112.12,-165.09 1112.12,-165.09 1109.33,-166.51 1110.88,-161.69 1105.38,-168.52"/>
+</g>
+<!-- kontrol_notu -->
+<g id="node25" class="node">
+<title>kontrol_notu</title>
+<path fill="#e4ebf4" stroke="#3b5a82" stroke-width="1.6" d="M1207.89,-108.04C1207.89,-108.04 1098.75,-108.04 1098.75,-108.04 1092.75,-108.04 1086.75,-102.04 1086.75,-96.04 1086.75,-96.04 1086.75,-83.96 1086.75,-83.96 1086.75,-77.96 1092.75,-71.96 1098.75,-71.96 1098.75,-71.96 1207.89,-71.96 1207.89,-71.96 1213.89,-71.96 1219.89,-77.96 1219.89,-83.96 1219.89,-83.96 1219.89,-96.04 1219.89,-96.04 1219.89,-102.04 1213.89,-108.04 1207.89,-108.04"/>
+<text xml:space="preserve" text-anchor="start" x="1111.23" y="-90.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#3b5a82">kontrol_notu</text>
+<text xml:space="preserve" text-anchor="start" x="1137.28" y="-79.1" font-family="Onest" font-size="11.00" fill="#3b5a82">5 sütun</text>
+</g>
+<!-- kontrol&#45;&gt;kontrol_notu -->
+<g id="edge33" class="edge">
+<title>kontrol&#45;&gt;kontrol_notu</title>
+<path fill="none" stroke="#3b5a82" stroke-width="1.3" d="M913.41,-294.7C945.9,-246.05 1017.66,-142.12 1053.41,-118 1060.94,-112.92 1069.39,-108.75 1078.09,-105.33"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="912.87,-302.73 906.21,-298.3 907.09,-296.97 913.75,-301.4 912.87,-302.73"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="909.1,-301.18 911.31,-297.85"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="915.08,-299.4 908.42,-294.97 909.31,-293.64 915.97,-298.07 915.08,-299.4"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="911.31,-297.85 913.53,-294.52"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="1078.21,-105.29 1086.96,-105.93 1082.38,-103.77 1085.32,-102.7 1085.32,-102.7 1085.32,-102.7 1082.38,-103.77 1084.5,-99.17 1078.21,-105.29"/>
+</g>
+<!-- rapor -->
+<g id="node27" class="node">
+<title>rapor</title>
+<path fill="#e4ebf4" stroke="#3b5a82" stroke-width="1.6" d="M1443.4,-146.04C1443.4,-146.04 1380.85,-146.04 1380.85,-146.04 1374.85,-146.04 1368.85,-140.04 1368.85,-134.04 1368.85,-134.04 1368.85,-121.96 1368.85,-121.96 1368.85,-115.96 1374.85,-109.96 1380.85,-109.96 1380.85,-109.96 1443.4,-109.96 1443.4,-109.96 1449.4,-109.96 1455.4,-115.96 1455.4,-121.96 1455.4,-121.96 1455.4,-134.04 1455.4,-134.04 1455.4,-140.04 1449.4,-146.04 1443.4,-146.04"/>
+<text xml:space="preserve" text-anchor="start" x="1393.8" y="-128.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#3b5a82">rapor</text>
+<text xml:space="preserve" text-anchor="start" x="1393.33" y="-117.1" font-family="Onest" font-size="11.00" fill="#3b5a82">16 sütun</text>
+</g>
+<!-- kontrol&#45;&gt;rapor -->
+<g id="edge41" class="edge">
+<title>kontrol&#45;&gt;rapor</title>
+<path fill="none" stroke="#3b5a82" stroke-width="1.3" d="M946.54,-298.13C977.17,-284.89 1017.35,-267.93 1053.41,-254 1162,-212.04 1291.23,-167.94 1360.79,-144.67"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="941.68,-304.59 938.5,-297.25 939.97,-296.61 943.15,-303.95 941.68,-304.59"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="939.36,-301.23 943.03,-299.64"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="945.35,-303 942.17,-295.66 943.64,-295.02 946.82,-302.36 945.35,-303"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="943.03,-299.64 946.7,-298.05"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="1366.12,-138.67 1368.66,-146.26 1367.14,-146.76 1364.61,-139.17 1366.12,-138.67"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="1368.15,-142.21 1364.36,-143.48"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="1362.33,-139.93 1364.86,-147.52 1363.35,-148.03 1360.81,-140.44 1362.33,-139.93"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="1364.36,-143.48 1360.56,-144.74"/>
+</g>
+<!-- kontrol&#45;&gt;esitleme_kaydi -->
+<g id="edge19" class="edge">
+<title>kontrol&#45;&gt;esitleme_kaydi</title>
+<path fill="none" stroke="#1e5e5a" stroke-width="1.3" stroke-dasharray="5,2" d="M947.53,-344.81C957.14,-350.91 966.61,-358.01 974.41,-366 1024.59,-417.4 1004.07,-454.79 1053.41,-507 1068.59,-523.07 1088.69,-536.84 1106.81,-547.37"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="936.16,-342.67 940.26,-335.81 941.64,-336.63 937.53,-343.5 936.16,-342.67"/>
+<polyline fill="none" stroke="#1e5e5a" stroke-width="1.3" points="937.52,-338.83 940.96,-340.88"/>
+<ellipse fill="none" stroke="#1e5e5a" stroke-width="1.3" cx="944.26" cy="-342.86" rx="3.2" ry="3.2"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="1106.56,-547.23 1111.74,-554.31 1110.42,-549.42 1113.14,-550.96 1113.14,-550.96 1113.14,-550.96 1110.42,-549.42 1115.29,-548.05 1106.56,-547.23"/>
+</g>
+<!-- kontrol_maddesi -->
+<g id="node17" class="node">
+<title>kontrol_maddesi</title>
+<path fill="#ececea" stroke="#6f757e" stroke-width="1.6" d="M962.41,-412.04C962.41,-412.04 829.1,-412.04 829.1,-412.04 823.1,-412.04 817.1,-406.04 817.1,-400.04 817.1,-400.04 817.1,-387.96 817.1,-387.96 817.1,-381.96 823.1,-375.96 829.1,-375.96 829.1,-375.96 962.41,-375.96 962.41,-375.96 968.41,-375.96 974.41,-381.96 974.41,-387.96 974.41,-387.96 974.41,-400.04 974.41,-400.04 974.41,-406.04 968.41,-412.04 962.41,-412.04"/>
+<text xml:space="preserve" text-anchor="start" x="841.58" y="-394.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#6f757e">kontrol_maddesi</text>
+<text xml:space="preserve" text-anchor="start" x="879.71" y="-383.1" font-family="Onest" font-size="11.00" fill="#6f757e">6 sütun</text>
+</g>
+<!-- kontrol_maddesi&#45;&gt;kontrol_madde_sonucu -->
+<g id="edge32" class="edge">
+<title>kontrol_maddesi&#45;&gt;kontrol_madde_sonucu</title>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" d="M983.01,-394C1002.71,-394 1023.89,-394 1044.37,-394"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="975.97,-398 975.97,-390 977.57,-390 977.57,-398 975.97,-398"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="975.17,-394 979.17,-394"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="979.97,-398 979.97,-390 981.57,-390 981.57,-398 979.97,-398"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="979.17,-394 983.17,-394"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="1044.36,-394 1052.36,-397.6 1048.79,-394 1051.92,-394 1051.92,-394 1051.92,-394 1048.79,-394 1052.36,-390.4 1044.36,-394"/>
+</g>
+<!-- standart -->
+<g id="node20" class="node">
+<title>standart</title>
+<path fill="#ececea" stroke="#6f757e" stroke-width="1.6" d="M935.32,-468.04C935.32,-468.04 856.19,-468.04 856.19,-468.04 850.19,-468.04 844.19,-462.04 844.19,-456.04 844.19,-456.04 844.19,-443.96 844.19,-443.96 844.19,-437.96 850.19,-431.96 856.19,-431.96 856.19,-431.96 935.32,-431.96 935.32,-431.96 941.32,-431.96 947.32,-437.96 947.32,-443.96 947.32,-443.96 947.32,-456.04 947.32,-456.04 947.32,-462.04 941.32,-468.04 935.32,-468.04"/>
+<text xml:space="preserve" text-anchor="start" x="868.67" y="-450.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#6f757e">standart</text>
+<text xml:space="preserve" text-anchor="start" x="879.71" y="-439.1" font-family="Onest" font-size="11.00" fill="#6f757e">8 sütun</text>
+</g>
+<!-- standart&#45;&gt;kontrol_standart -->
+<g id="edge36" class="edge">
+<title>standart&#45;&gt;kontrol_standart</title>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" d="M955.63,-450C988.2,-450 1029.3,-450 1065.49,-450"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="948.66,-454 948.66,-446 950.26,-446 950.26,-454 948.66,-454"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="947.86,-450 951.86,-450"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="952.66,-454 952.66,-446 954.26,-446 954.26,-454 952.66,-454"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="951.86,-450 955.86,-450"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="1065.18,-450 1073.18,-453.6 1069.62,-450 1072.75,-450 1072.75,-450 1072.75,-450 1069.62,-450 1073.18,-446.4 1065.18,-450"/>
+</g>
+<!-- aktarim_kaydi&#45;&gt;aktarim_satiri -->
+<g id="edge2" class="edge">
+<title>aktarim_kaydi&#45;&gt;aktarim_satiri</title>
+<path fill="none" stroke="#3b5a82" stroke-width="1.3" d="M975.89,-72.66C1007.08,-65.83 1042.8,-58 1073.91,-51.18"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="969.92,-78.06 968.21,-70.25 969.77,-69.91 971.49,-77.72 969.92,-78.06"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="968.28,-74.33 972.19,-73.47"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="973.83,-77.21 972.12,-69.39 973.68,-69.05 975.39,-76.86 973.83,-77.21"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="972.19,-73.47 976.1,-72.61"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="1073.9,-51.18 1082.48,-52.99 1078.23,-50.24 1081.29,-49.57 1081.29,-49.57 1081.29,-49.57 1078.23,-50.24 1080.94,-45.96 1073.9,-51.18"/>
+</g>
+<!-- ek_dosya&#45;&gt;rapor -->
+<g id="edge40" class="edge">
+<title>ek_dosya&#45;&gt;rapor</title>
+<path fill="none" stroke="#3b5a82" stroke-width="1.3" stroke-dasharray="5,2" d="M1219.69,-141.42C1263.28,-138.36 1319.77,-134.4 1360.06,-131.58"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="1209.23,-146.16 1208.67,-138.18 1210.27,-138.07 1210.83,-146.05 1209.23,-146.16"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="1208.16,-142.23 1212.15,-141.95"/>
+<ellipse fill="none" stroke="#3b5a82" stroke-width="1.3" cx="1215.99" cy="-141.68" rx="3.2" ry="3.2"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="1359.99,-131.58 1368.22,-134.62 1364.41,-131.27 1367.53,-131.06 1367.53,-131.06 1367.53,-131.06 1364.41,-131.27 1367.72,-127.43 1359.99,-131.58"/>
+</g>
+<!-- not_sablonu -->
+<g id="node26" class="node">
+<title>not_sablonu</title>
+<path fill="#ececea" stroke="#6f757e" stroke-width="1.6" d="M947.42,-164.04C947.42,-164.04 844.09,-164.04 844.09,-164.04 838.09,-164.04 832.09,-158.04 832.09,-152.04 832.09,-152.04 832.09,-139.96 832.09,-139.96 832.09,-133.96 838.09,-127.96 844.09,-127.96 844.09,-127.96 947.42,-127.96 947.42,-127.96 953.42,-127.96 959.42,-133.96 959.42,-139.96 959.42,-139.96 959.42,-152.04 959.42,-152.04 959.42,-158.04 953.42,-164.04 947.42,-164.04"/>
+<text xml:space="preserve" text-anchor="start" x="856.57" y="-146.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#6f757e">not_sablonu</text>
+<text xml:space="preserve" text-anchor="start" x="879.71" y="-135.1" font-family="Onest" font-size="11.00" fill="#6f757e">4 sütun</text>
+</g>
+<!-- not_sablonu&#45;&gt;kontrol_notu -->
+<g id="edge34" class="edge">
+<title>not_sablonu&#45;&gt;kontrol_notu</title>
+<path fill="none" stroke="#3b5a82" stroke-width="1.3" stroke-dasharray="5,2" d="M971,-129.73C1004.76,-122.33 1044.6,-113.6 1078.32,-106.21"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="961.57,-135.89 959.85,-128.08 961.42,-127.74 963.13,-135.55 961.57,-135.89"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="959.93,-132.16 963.84,-131.3"/>
+<ellipse fill="none" stroke="#3b5a82" stroke-width="1.3" cx="967.6" cy="-130.48" rx="3.2" ry="3.2"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="1078.07,-106.27 1086.66,-108.07 1082.4,-105.32 1085.46,-104.65 1085.46,-104.65 1085.46,-104.65 1082.4,-105.32 1085.11,-101.04 1078.07,-106.27"/>
+</g>
+<!-- rapor&#45;&gt;rapor -->
+<g id="edge42" class="edge">
+<title>rapor&#45;&gt;rapor</title>
+<path fill="none" stroke="#9aa1ab" stroke-width="1.3" stroke-dasharray="5,2" d="M1364.53,-154.97C1368.4,-161.34 1384.26,-166.04 1412.13,-166.04 1445.3,-166.04 1461.47,-159.37 1460.62,-151.17"/>
+<polygon fill="#9aa1ab" stroke="#9aa1ab" stroke-width="1.3" points="1364.3,-143.47 1371.86,-146.1 1371.33,-147.61 1363.77,-144.98 1364.3,-143.47"/>
+<polyline fill="none" stroke="#9aa1ab" stroke-width="1.3" points="1368.34,-144.03 1367.03,-147.8"/>
+<ellipse fill="none" stroke="#9aa1ab" stroke-width="1.3" cx="1365.76" cy="-151.44" rx="3.2" ry="3.2"/>
+<polygon fill="#9aa1ab" stroke="#9aa1ab" stroke-width="1.3" points="1460.56,-151.07 1459.16,-142.41 1458.12,-147.37 1456.39,-144.75 1456.39,-144.75 1456.39,-144.75 1458.12,-147.37 1453.15,-146.37 1460.56,-151.07"/>
+</g>
+<!-- rapor_numara_sayaci -->
+<g id="node28" class="node">
+<title>rapor_numara_sayaci</title>
+<path fill="#ececea" stroke="#6f757e" stroke-width="1.6" d="M194.62,-80.04C194.62,-80.04 28,-80.04 28,-80.04 22,-80.04 16,-74.04 16,-68.04 16,-68.04 16,-55.96 16,-55.96 16,-49.96 22,-43.96 28,-43.96 28,-43.96 194.62,-43.96 194.62,-43.96 200.62,-43.96 206.62,-49.96 206.62,-55.96 206.62,-55.96 206.62,-68.04 206.62,-68.04 206.62,-74.04 200.62,-80.04 194.62,-80.04"/>
+<text xml:space="preserve" text-anchor="start" x="40.48" y="-62.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#6f757e">rapor_numara_sayaci</text>
+<text xml:space="preserve" text-anchor="start" x="95.27" y="-51.1" font-family="Onest" font-size="11.00" fill="#6f757e">3 sütun</text>
+</g>
+<!-- sistem_parametresi -->
+<g id="node29" class="node">
+<title>sistem_parametresi</title>
+<path fill="#ececea" stroke="#6f757e" stroke-width="1.6" d="M186.27,-150.04C186.27,-150.04 36.35,-150.04 36.35,-150.04 30.35,-150.04 24.35,-144.04 24.35,-138.04 24.35,-138.04 24.35,-125.96 24.35,-125.96 24.35,-119.96 30.35,-113.96 36.35,-113.96 36.35,-113.96 186.27,-113.96 186.27,-113.96 192.27,-113.96 198.27,-119.96 198.27,-125.96 198.27,-125.96 198.27,-138.04 198.27,-138.04 198.27,-144.04 192.27,-150.04 186.27,-150.04"/>
+<text xml:space="preserve" text-anchor="start" x="48.83" y="-132.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#6f757e">sistem_parametresi</text>
+<text xml:space="preserve" text-anchor="start" x="95.27" y="-121.1" font-family="Onest" font-size="11.00" fill="#6f757e">5 sütun</text>
+</g>
+</g>
+</svg>
+</div>
+  <div class="lejant"><span>31 tablo · 44 ilişki · kesik çizgi: isteğe bağlı (boş olabilir) yabancı anahtar · uçlar: ─┼┼ bir · ─o┼ sıfır ya da bir · ─&lt; çok · ayrıntılar Şekil A–E'de</span></div></section>
+<script>
+const ILISKI = [{"ad":"aktarim_kaydi_kullanici_id_fkey","cocuk":"aktarim_kaydi","kolon":"kullanici_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"aktarim_satiri_aktarim_id_fkey","cocuk":"aktarim_satiri","kolon":"aktarim_id","ebeveyn":"aktarim_kaydi","hedef_kolon":"aktarim_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"aktarim_satiri_bina_id_fkey","cocuk":"aktarim_satiri","kolon":"bina_id","ebeveyn":"bina","hedef_kolon":"bina_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"aktarim_satiri_olusturulan_kontrol_id_fkey","cocuk":"aktarim_satiri","kolon":"olusturulan_kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_bina_id_fkey","cocuk":"baca","kolon":"bina_id","ebeveyn":"bina","hedef_kolon":"bina_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_imalatci_firma_id_fkey","cocuk":"baca","kolon":"imalatci_firma_id","ebeveyn":"firma","hedef_kolon":"firma_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_montajci_firma_id_fkey","cocuk":"baca","kolon":"montajci_firma_id","ebeveyn":"firma","hedef_kolon":"firma_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_myk3_personel_id_fkey","cocuk":"baca","kolon":"myk3_personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_myk4_personel_id_fkey","cocuk":"baca","kolon":"myk4_personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_hatti_baca_id_fkey","cocuk":"baca_hatti","kolon":"baca_id","ebeveyn":"baca","hedef_kolon":"baca_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_hatti_uretici_firma_id_fkey","cocuk":"baca_hatti","kolon":"uretici_firma_id","ebeveyn":"firma","hedef_kolon":"firma_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"bina_ilce_id_fkey","cocuk":"bina","kolon":"ilce_id","ebeveyn":"ilce","hedef_kolon":"ilce_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"cekis_hesabi_kontrol_id_fkey","cocuk":"cekis_hesabi","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":true,"silme":"RESTRICT"},{"ad":"cekis_yuk_degeri_hesap_id_fkey","cocuk":"cekis_yuk_degeri","kolon":"hesap_id","ebeveyn":"cekis_hesabi","hedef_kolon":"hesap_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"ek_dosya_kontrol_id_fkey","cocuk":"ek_dosya","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"ek_dosya_yukleyen_id_fkey","cocuk":"ek_dosya","kolon":"yukleyen_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"eposta_kaydi_baca_id_fkey","cocuk":"eposta_kaydi","kolon":"baca_id","ebeveyn":"baca","hedef_kolon":"baca_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"eposta_kaydi_personel_id_fkey","cocuk":"eposta_kaydi","kolon":"personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"esitleme_kaydi_kontrol_id_fkey","cocuk":"esitleme_kaydi","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"esitleme_kaydi_kullanici_id_fkey","cocuk":"esitleme_kaydi","kolon":"kullanici_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"hat_direnc_unsuru_hat_id_fkey","cocuk":"hat_direnc_unsuru","kolon":"hat_id","ebeveyn":"baca_hatti","hedef_kolon":"hat_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"ilce_il_id_fkey","cocuk":"ilce","kolon":"il_id","ebeveyn":"il","hedef_kolon":"il_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"islem_logu_kullanici_id_fkey","cocuk":"islem_logu","kolon":"kullanici_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":false,"tekil":false,"silme":"SET NULL"},{"ad":"kontrol_baca_id_fkey","cocuk":"kontrol","kolon":"baca_id","ebeveyn":"baca","hedef_kolon":"baca_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_musteri_id_fkey","cocuk":"kontrol","kolon":"musteri_id","ebeveyn":"musteri","hedef_kolon":"musteri_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_olusturan_kullanici_id_fkey","cocuk":"kontrol","kolon":"olusturan_kullanici_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_onaylayan_personel_id_fkey","cocuk":"kontrol","kolon":"onaylayan_personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_onceki_kontrol_id_fkey","cocuk":"kontrol","kolon":"onceki_kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_talep_eden_firma_id_fkey","cocuk":"kontrol","kolon":"talep_eden_firma_id","ebeveyn":"firma","hedef_kolon":"firma_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_yapan_personel_id_fkey","cocuk":"kontrol","kolon":"yapan_personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_madde_sonucu_kontrol_id_fkey","cocuk":"kontrol_madde_sonucu","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_madde_sonucu_madde_id_fkey","cocuk":"kontrol_madde_sonucu","kolon":"madde_id","ebeveyn":"kontrol_maddesi","hedef_kolon":"madde_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_notu_kontrol_id_fkey","cocuk":"kontrol_notu","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_notu_not_id_fkey","cocuk":"kontrol_notu","kolon":"not_id","ebeveyn":"not_sablonu","hedef_kolon":"not_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_standart_kontrol_id_fkey","cocuk":"kontrol_standart","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_standart_standart_id_fkey","cocuk":"kontrol_standart","kolon":"standart_id","ebeveyn":"standart","hedef_kolon":"standart_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kullanici_onaylayan_id_fkey","cocuk":"kullanici","kolon":"onaylayan_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kullanici_personel_id_fkey","cocuk":"kullanici","kolon":"personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":false,"tekil":true,"silme":"RESTRICT"},{"ad":"personel_firma_id_fkey","cocuk":"personel","kolon":"firma_id","ebeveyn":"firma","hedef_kolon":"firma_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"rapor_imzali_pdf_dosya_id_fkey","cocuk":"rapor","kolon":"imzali_pdf_dosya_id","ebeveyn":"ek_dosya","hedef_kolon":"dosya_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"rapor_kontrol_id_fkey","cocuk":"rapor","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":true,"silme":"RESTRICT"},{"ad":"rapor_onceki_rapor_id_fkey","cocuk":"rapor","kolon":"onceki_rapor_id","ebeveyn":"rapor","hedef_kolon":"rapor_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"sizdirmazlik_testi_kontrol_id_fkey","cocuk":"sizdirmazlik_testi","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":true,"silme":"RESTRICT"},{"ad":"yakici_cihaz_baca_id_fkey","cocuk":"yakici_cihaz","kolon":"baca_id","ebeveyn":"baca","hedef_kolon":"baca_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"}];
+function ciz(sec, genel) {
+  const svg = sec.querySelector('svg.cizgi'), o = sec.getBoundingClientRect();
+  svg.setAttribute('width', o.width); svg.setAttribute('height', o.height);
+  const R = el => { const r = el.getBoundingClientRect(); return { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, cx: (r.left + r.right) / 2 - o.left, cy: (r.top + r.bottom) / 2 - o.top }; };
+  const kutular = [...sec.querySelectorAll('.kutu')];
+  const bul = (t, yakin) => { const a = kutular.filter(k => k.dataset.t === t); if (!a.length) return null; if (!yakin) return a.find(k => !k.classList.contains('taslak')) || a[0];
+    const gercek = a.find(k => !k.classList.contains('taslak')); if (gercek) return gercek;
+    return a.sort((x, y) => Math.abs(R(x).cx - yakin.cx) + Math.abs(R(x).cy - yakin.cy) * .3 - Math.abs(R(y).cx - yakin.cx) - Math.abs(R(y).cy - yakin.cy) * .3)[0]; };
+  let p = '', serit = {};
+  const yol = (d, renk, kesik) => { p += '<path d="' + d + '" fill="none" stroke="' + renk + '" stroke-width="' + (genel ? 1.3 : 1.7) + '"' + (kesik ? ' stroke-dasharray="7 5"' : '') + '/>'; };
+  // uç işareti: (x,y) noktasında, yön: +1 sağa (kutudan dışarı doğru) / -1 sola
+  const uc = (x, y, yon, cok, opsiyonel, renk) => {
+    const a = x + yon * 16, b = x + yon * 26;
+    if (cok) { yol('M' + x + ',' + (y - 8) + ' L' + a + ',' + y + ' L' + x + ',' + (y + 8), renk); yol('M' + (x + yon * 20) + ',' + (y - 7) + ' v14', renk); }
+    else { yol('M' + (x + yon * 10) + ',' + (y - 7) + ' v14', renk); yol('M' + (x + yon * 15) + ',' + (y - 7) + ' v14', renk); }
+    if (opsiyonel) p += '<circle cx="' + b + '" cy="' + y + '" r="4.2" fill="#fff" stroke="' + renk + '" stroke-width="1.6"/>';
+  };
+  ILISKI.forEach((f, i) => {
+    const ck = bul(f.cocuk); if (!ck || ck.classList.contains('taslak')) return;
+    const satir = genel ? ck : (ck.querySelector('[data-k="' + f.kolon + '"]') || ck);
+    const rs = R(satir), rc = R(ck);
+    const ek = bul(f.ebeveyn, rc); if (!ek) return;
+    const re = R(ek); const hedefSat = genel || ek.classList.contains('taslak') ? ek.querySelector('.bas') : (ek.querySelector('[data-k="' + f.hedef_kolon + '"]') || ek.querySelector('.bas'));
+    const rh = R(hedefSat); const ys = genel ? rc.cy : rs.cy, ye = rh.cy;
+    const renk = getComputedStyle(ck).getPropertyValue('--r').trim() || '#555', kesik = !f.zorunlu;
+    if (ek === ck) {               // kendine bağlı (revizyon / onaylayan)
+      const x = rc.r, ya = R(ck.querySelector('[data-k="' + f.hedef_kolon + '"]') || ck.querySelector('.bas')).cy;
+      yol('M' + x + ',' + ys + ' H' + (x + 34) + ' V' + ya + ' H' + x, renk, kesik); uc(x, ys, 1, !f.tekil, false, renk); uc(x, ya, 1, false, !f.zorunlu, renk); return;
+    }
+    let xs, xe, ds, de, mx;
+    const ayniKolon = !(rc.r < re.l || re.r < rc.l);
+    if (ayniKolon) { xs = rc.r; xe = re.r; ds = 1; de = 1; const k = Math.round(Math.max(xs, xe)); serit[k] = (serit[k] || 0) + 1; mx = Math.max(xs, xe) + 22 + serit[k] * 9; }
+    else if (rc.cx < re.cx) { xs = rc.r; xe = re.l; ds = 1; de = -1; const k = Math.round(xs); serit[k] = (serit[k] || 0) + 1; mx = xs + 30 + (serit[k] % 5) * 7; }
+    else { xs = rc.l; xe = re.r; ds = -1; de = 1; const k = Math.round(xe); serit[k] = (serit[k] || 0) + 1; mx = xe + 30 + (serit[k] % 5) * 7; }
+    yol('M' + xs + ',' + ys + ' H' + mx + ' V' + ye + ' H' + xe, renk, kesik);
+    uc(xs, ys, ds, !f.tekil, false, renk);
+    uc(xe, ye, de, false, !f.zorunlu, renk);
+  });
+  svg.innerHTML = p;
+}
+document.fonts.ready.then(() => { document.querySelectorAll('.sekil:not(.genel)').forEach(s => ciz(s, false)); document.body.dataset.hazir = '1'; });
+</script></body></html>

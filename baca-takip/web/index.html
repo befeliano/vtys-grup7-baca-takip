@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Baca Takip ve Kontrol Sistemi</title>
+  <meta name="description" content="Adil Muayene — baca kontrol, rapor ve takip sistemi">
+  <meta name="theme-color" content="#1F2B45">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="yukleme" class="yukleme" role="status" aria-live="polite">
+    <div class="yukleme-kutu">
+      <svg class="yukleme-logo" viewBox="0 0 48 48" aria-hidden="true"><use href="assets/icon.svg#logo"/></svg>
+      <div class="yukleme-baslik">Baca Takip</div>
+      <div class="yukleme-metin" id="yukleme-metin">Başlatılıyor…</div>
+      <div class="yukleme-cubuk"><span id="yukleme-ilerleme"></span></div>
+    </div>
+  </div>
+  <div id="uygulama" hidden></div>
+  <div id="bildirimler" class="bildirimler" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="vendor/supabase.js"></script>
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

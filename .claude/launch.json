@@ -1,0 +1,1 @@
+﻿{ "version": "0.0.1", "configurations": [ { "name": "baca-takip", "runtimeExecutable": "node", "runtimeArgs": ["baca-takip/tools/serve.mjs"], "port": 5173 } ] }

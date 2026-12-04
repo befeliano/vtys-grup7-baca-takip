@@ -1,0 +1,1169 @@
+{
+ "tetik": [
+  {
+   "tablo": "users",
+   "ad": "tg_auth_yeni_kullanici",
+   "fonk": "tg_auth_yeni_kullanici",
+   "zaman": "AFTER",
+   "olay": "INSERT"
+  },
+  {
+   "tablo": "baca",
+   "ad": "tg_03_denetim",
+   "fonk": "tg_baca_denetim",
+   "zaman": "BEFORE",
+   "olay": "INSERT/UPDATE"
+  },
+  {
+   "tablo": "bina",
+   "ad": "tg_04_normalize",
+   "fonk": "tg_bina_normalize",
+   "zaman": "BEFORE",
+   "olay": "INSERT/UPDATE"
+  },
+  {
+   "tablo": "cekis_yuk_degeri",
+   "ad": "tg_93_genel_sonuc",
+   "fonk": "tg_cekis_genel_sonuc",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "cekis_hesabi",
+   "ad": "tg_01_kilit",
+   "fonk": "tg_detay_kilit",
+   "zaman": "BEFORE",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "cekis_yuk_degeri",
+   "ad": "tg_01_kilit",
+   "fonk": "tg_detay_kilit",
+   "zaman": "BEFORE",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "kontrol_madde_sonucu",
+   "ad": "tg_01_kilit",
+   "fonk": "tg_detay_kilit",
+   "zaman": "BEFORE",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "kontrol_notu",
+   "ad": "tg_01_kilit",
+   "fonk": "tg_detay_kilit",
+   "zaman": "BEFORE",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "kontrol_standart",
+   "ad": "tg_01_kilit",
+   "fonk": "tg_detay_kilit",
+   "zaman": "BEFORE",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "sizdirmazlik_testi",
+   "ad": "tg_01_kilit",
+   "fonk": "tg_detay_kilit",
+   "zaman": "BEFORE",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "cekis_hesabi",
+   "ad": "tg_03_tur_uyumu",
+   "fonk": "tg_detay_tur_denetim",
+   "zaman": "BEFORE",
+   "olay": "INSERT/UPDATE"
+  },
+  {
+   "tablo": "kontrol_madde_sonucu",
+   "ad": "tg_03_tur_uyumu",
+   "fonk": "tg_detay_tur_denetim",
+   "zaman": "BEFORE",
+   "olay": "INSERT/UPDATE"
+  },
+  {
+   "tablo": "sizdirmazlik_testi",
+   "ad": "tg_03_tur_uyumu",
+   "fonk": "tg_detay_tur_denetim",
+   "zaman": "BEFORE",
+   "olay": "INSERT/UPDATE"
+  },
+  {
+   "tablo": "firma",
+   "ad": "tg_04_normalize",
+   "fonk": "tg_firma_normalize",
+   "zaman": "BEFORE",
+   "olay": "INSERT/UPDATE"
+  },
+  {
+   "tablo": "baca",
+   "ad": "tg_05_guncelleme",
+   "fonk": "tg_guncelleme_zamani",
+   "zaman": "BEFORE",
+   "olay": "UPDATE"
+  },
+  {
+   "tablo": "baca_hatti",
+   "ad": "tg_05_guncelleme",
+   "fonk": "tg_guncelleme_zamani",
+   "zaman": "BEFORE",
+   "olay": "UPDATE"
+  },
+  {
+   "tablo": "bina",
+   "ad": "tg_05_guncelleme",
+   "fonk": "tg_guncelleme_zamani",
+   "zaman": "BEFORE",
+   "olay": "UPDATE"
+  },
+  {
+   "tablo": "firma",
+   "ad": "tg_05_guncelleme",
+   "fonk": "tg_guncelleme_zamani",
+   "zaman": "BEFORE",
+   "olay": "UPDATE"
+  },
+  {
+   "tablo": "kontrol",
+   "ad": "tg_05_guncelleme",
+   "fonk": "tg_guncelleme_zamani",
+   "zaman": "BEFORE",
+   "olay": "UPDATE"
+  },
+  {
+   "tablo": "kullanici",
+   "ad": "tg_05_guncelleme",
+   "fonk": "tg_guncelleme_zamani",
+   "zaman": "BEFORE",
+   "olay": "UPDATE"
+  },
+  {
+   "tablo": "musteri",
+   "ad": "tg_05_guncelleme",
+   "fonk": "tg_guncelleme_zamani",
+   "zaman": "BEFORE",
+   "olay": "UPDATE"
+  },
+  {
+   "tablo": "personel",
+   "ad": "tg_05_guncelleme",
+   "fonk": "tg_guncelleme_zamani",
+   "zaman": "BEFORE",
+   "olay": "UPDATE"
+  },
+  {
+   "tablo": "rapor",
+   "ad": "tg_05_guncelleme",
+   "fonk": "tg_guncelleme_zamani",
+   "zaman": "BEFORE",
+   "olay": "UPDATE"
+  },
+  {
+   "tablo": "sistem_parametresi",
+   "ad": "tg_05_guncelleme",
+   "fonk": "tg_guncelleme_zamani",
+   "zaman": "BEFORE",
+   "olay": "UPDATE"
+  },
+  {
+   "tablo": "yakici_cihaz",
+   "ad": "tg_05_guncelleme",
+   "fonk": "tg_guncelleme_zamani",
+   "zaman": "BEFORE",
+   "olay": "UPDATE"
+  },
+  {
+   "tablo": "baca",
+   "ad": "tg_99_log",
+   "fonk": "tg_islem_logu",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "baca_hatti",
+   "ad": "tg_99_log",
+   "fonk": "tg_islem_logu",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "bina",
+   "ad": "tg_99_log",
+   "fonk": "tg_islem_logu",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "ek_dosya",
+   "ad": "tg_99_log",
+   "fonk": "tg_islem_logu",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "firma",
+   "ad": "tg_99_log",
+   "fonk": "tg_islem_logu",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "hat_direnc_unsuru",
+   "ad": "tg_99_log",
+   "fonk": "tg_islem_logu",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "kontrol",
+   "ad": "tg_99_log",
+   "fonk": "tg_islem_logu",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "kontrol_maddesi",
+   "ad": "tg_99_log",
+   "fonk": "tg_islem_logu",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "kullanici",
+   "ad": "tg_99_log",
+   "fonk": "tg_islem_logu",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "musteri",
+   "ad": "tg_99_log",
+   "fonk": "tg_islem_logu",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "not_sablonu",
+   "ad": "tg_99_log",
+   "fonk": "tg_islem_logu",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "personel",
+   "ad": "tg_99_log",
+   "fonk": "tg_islem_logu",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "rapor",
+   "ad": "tg_99_log",
+   "fonk": "tg_islem_logu",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "sistem_parametresi",
+   "ad": "tg_99_log",
+   "fonk": "tg_islem_logu",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "standart",
+   "ad": "tg_99_log",
+   "fonk": "tg_islem_logu",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "yakici_cihaz",
+   "ad": "tg_99_log",
+   "fonk": "tg_islem_logu",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE/DELETE"
+  },
+  {
+   "tablo": "kontrol",
+   "ad": "tg_03_denetim",
+   "fonk": "tg_kontrol_denetim",
+   "zaman": "BEFORE",
+   "olay": "INSERT/UPDATE"
+  },
+  {
+   "tablo": "kontrol",
+   "ad": "tg_01_kilit",
+   "fonk": "tg_kontrol_kilit",
+   "zaman": "BEFORE",
+   "olay": "UPDATE/DELETE"
+  },
+  {
+   "tablo": "kullanici",
+   "ad": "tg_03_denetim",
+   "fonk": "tg_kullanici_denetim",
+   "zaman": "BEFORE",
+   "olay": "UPDATE"
+  },
+  {
+   "tablo": "islem_logu",
+   "ad": "tg_01_degistirilemez",
+   "fonk": "tg_log_degistirilemez",
+   "zaman": "BEFORE",
+   "olay": "UPDATE/DELETE"
+  },
+  {
+   "tablo": "kontrol_madde_sonucu",
+   "ad": "tg_03_madde_aktif",
+   "fonk": "tg_madde_aktif_denetim",
+   "zaman": "BEFORE",
+   "olay": "INSERT/UPDATE"
+  },
+  {
+   "tablo": "musteri",
+   "ad": "tg_04_normalize",
+   "fonk": "tg_musteri_normalize",
+   "zaman": "BEFORE",
+   "olay": "INSERT/UPDATE"
+  },
+  {
+   "tablo": "personel",
+   "ad": "tg_04_normalize",
+   "fonk": "tg_personel_normalize",
+   "zaman": "BEFORE",
+   "olay": "INSERT/UPDATE"
+  },
+  {
+   "tablo": "rapor",
+   "ad": "tg_03_denetim",
+   "fonk": "tg_rapor_denetim",
+   "zaman": "BEFORE",
+   "olay": "INSERT/UPDATE"
+  },
+  {
+   "tablo": "rapor",
+   "ad": "tg_01_kilit",
+   "fonk": "tg_rapor_kilit",
+   "zaman": "BEFORE",
+   "olay": "UPDATE/DELETE"
+  },
+  {
+   "tablo": "rapor",
+   "ad": "tg_92_onay_sonrasi",
+   "fonk": "tg_rapor_onay_sonrasi",
+   "zaman": "AFTER",
+   "olay": "INSERT/UPDATE"
+  },
+  {
+   "tablo": "kontrol",
+   "ad": "tg_02_surum",
+   "fonk": "tg_surum_denetimi",
+   "zaman": "BEFORE",
+   "olay": "UPDATE"
+  },
+  {
+   "tablo": "rapor",
+   "ad": "tg_02_surum",
+   "fonk": "tg_surum_denetimi",
+   "zaman": "BEFORE",
+   "olay": "UPDATE"
+  }
+ ],
+ "fonk": [
+  {
+   "ad": "fn_ad_normalize",
+   "arg": "p text",
+   "don": "text",
+   "definer": false,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_adres_normalize",
+   "arg": "p text",
+   "don": "text",
+   "definer": false,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_aktif_mi",
+   "arg": "",
+   "don": "boolean",
+   "definer": true,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_benzer_bina_bul",
+   "arg": "p_ilce_id integer, p_mahalle text, p_cadde text, p_dis text, p_ic text",
+   "don": "record",
+   "definer": false,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "fn_bina_anahtar",
+   "arg": "p_mahalle text, p_cadde text, p_dis text, p_ic text",
+   "don": "text",
+   "definer": false,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_bina_gecmisi",
+   "arg": "p_bina_id bigint",
+   "don": "record",
+   "definer": false,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_dogrulama_kodu",
+   "arg": "",
+   "don": "character varying",
+   "definer": false,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_istatistik",
+   "arg": "p_baslangic date, p_bitis date",
+   "don": "jsonb",
+   "definer": false,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_kcal_kw",
+   "arg": "p numeric",
+   "don": "numeric",
+   "definer": false,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_kontrol_sonuc_hesapla",
+   "arg": "p_kontrol_id bigint",
+   "don": "kontrol_sonucu",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "fn_kullanici_id",
+   "arg": "",
+   "don": "bigint",
+   "definer": true,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_kw_kcal",
+   "arg": "p numeric",
+   "don": "numeric",
+   "definer": false,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_panel_ozeti",
+   "arg": "",
+   "don": "jsonb",
+   "definer": false,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "fn_param",
+   "arg": "p_ad text",
+   "don": "text",
+   "definer": false,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_param_sayi",
+   "arg": "p_ad text, p_varsayilan numeric",
+   "don": "numeric",
+   "definer": false,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_personel_id",
+   "arg": "",
+   "don": "bigint",
+   "definer": true,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_rapor_dogrula",
+   "arg": "p_kod text",
+   "don": "jsonb",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "fn_rapor_goruntusu",
+   "arg": "p_kontrol_id bigint",
+   "don": "jsonb",
+   "definer": true,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_rapor_onizleme",
+   "arg": "p_kontrol_id bigint",
+   "don": "jsonb",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "fn_rapor_tipi_of",
+   "arg": "p_tur kontrol_turu",
+   "don": "rapor_tipi",
+   "definer": false,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_rol",
+   "arg": "",
+   "don": "kullanici_rol",
+   "definer": true,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_rol_var",
+   "arg": "VARIADIC p_roller kullanici_rol[]",
+   "don": "boolean",
+   "definer": false,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_sayilar",
+   "arg": "p text",
+   "don": "text",
+   "definer": false,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_telefon_duzelt",
+   "arg": "p text",
+   "don": "text",
+   "definer": false,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "fn_tr_sade",
+   "arg": "p text",
+   "don": "text",
+   "definer": false,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_yaklasan_periyodik",
+   "arg": "p_gun integer",
+   "don": "record",
+   "definer": false,
+   "dil": "sql"
+  },
+  {
+   "ad": "fn_yetki_zorunlu",
+   "arg": "VARIADIC p_roller kullanici_rol[]",
+   "don": "bigint",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "fn_yonetici_mi",
+   "arg": "",
+   "don": "boolean",
+   "definer": false,
+   "dil": "sql"
+  },
+  {
+   "ad": "sp_arsiv_elle_esle",
+   "arg": "p_satir_id bigint, p_bina_id bigint",
+   "don": "aktarim_durumu",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "sp_arsiv_satiri_aktar",
+   "arg": "p_aktarim_id bigint, p_satir_no integer, p_ham jsonb, p_bina_id bigint, p_yeni_bina boolean",
+   "don": "aktarim_durumu",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "sp_bina_birlestir",
+   "arg": "p_kaynak bigint, p_hedef bigint",
+   "don": "void",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "sp_giris",
+   "arg": "",
+   "don": "jsonb",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "sp_hatirlatma_planla",
+   "arg": "p_gun integer",
+   "don": "integer",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "sp_ilk_yonetici_ata",
+   "arg": "p_eposta text, p_ad text, p_soyad text, p_firma_id bigint",
+   "don": "bigint",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "sp_kontrol_iptal",
+   "arg": "p_kontrol_id bigint, p_gerekce text",
+   "don": "void",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "sp_kontrol_kaydet",
+   "arg": "p_payload jsonb",
+   "don": "jsonb",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "sp_kullanici_durum_ayarla",
+   "arg": "p_kullanici_id bigint, p_aktif boolean",
+   "don": "void",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "sp_kullanici_onayla",
+   "arg": "p_kullanici_id bigint, p_personel_id bigint, p_rol kullanici_rol",
+   "don": "void",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "sp_kullanici_reddet",
+   "arg": "p_kullanici_id bigint",
+   "don": "void",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "sp_kullanici_rol_degistir",
+   "arg": "p_kullanici_id bigint, p_rol kullanici_rol",
+   "don": "void",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "sp_rapor_no_uret",
+   "arg": "p_tip rapor_tipi, p_yil integer",
+   "don": "character varying",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "sp_rapor_olustur",
+   "arg": "p_kontrol_id bigint",
+   "don": "bigint",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "sp_raporu_onayla",
+   "arg": "p_rapor_id bigint",
+   "don": "jsonb",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "sp_revizyon_ac",
+   "arg": "p_rapor_id bigint, p_gerekce text",
+   "don": "bigint",
+   "definer": true,
+   "dil": "plpgsql"
+  },
+  {
+   "ad": "sp_taslak_esitle",
+   "arg": "p_payload jsonb, p_cihaz text, p_istemci_zamani timestamp with time zone",
+   "don": "jsonb",
+   "definer": true,
+   "dil": "plpgsql"
+  }
+ ],
+ "dizin": [
+  {
+   "tablo": "adres_kisaltma",
+   "ad": "adres_kisaltma_kisaltma_key",
+   "tanim": "CREATE UNIQUE INDEX adres_kisaltma_kisaltma_key ON public.adres_kisaltma USING btree (kisaltma)"
+  },
+  {
+   "tablo": "adres_kisaltma",
+   "ad": "adres_kisaltma_pkey",
+   "tanim": "CREATE UNIQUE INDEX adres_kisaltma_pkey ON public.adres_kisaltma USING btree (kisaltma_id)"
+  },
+  {
+   "tablo": "aktarim_kaydi",
+   "ad": "aktarim_kaydi_pkey",
+   "tanim": "CREATE UNIQUE INDEX aktarim_kaydi_pkey ON public.aktarim_kaydi USING btree (aktarim_id)"
+  },
+  {
+   "tablo": "aktarim_kaydi",
+   "ad": "ix_aktarim_kullanici",
+   "tanim": "CREATE INDEX ix_aktarim_kullanici ON public.aktarim_kaydi USING btree (kullanici_id)"
+  },
+  {
+   "tablo": "aktarim_satiri",
+   "ad": "aktarim_satiri_pkey",
+   "tanim": "CREATE UNIQUE INDEX aktarim_satiri_pkey ON public.aktarim_satiri USING btree (satir_id)"
+  },
+  {
+   "tablo": "aktarim_satiri",
+   "ad": "ix_aktarim_satir_bina",
+   "tanim": "CREATE INDEX ix_aktarim_satir_bina ON public.aktarim_satiri USING btree (bina_id) WHERE (bina_id IS NOT NULL)"
+  },
+  {
+   "tablo": "aktarim_satiri",
+   "ad": "ix_aktarim_satir_durum",
+   "tanim": "CREATE INDEX ix_aktarim_satir_durum ON public.aktarim_satiri USING btree (aktarim_id, durum)"
+  },
+  {
+   "tablo": "aktarim_satiri",
+   "ad": "uq_aktarim_satir",
+   "tanim": "CREATE UNIQUE INDEX uq_aktarim_satir ON public.aktarim_satiri USING btree (aktarim_id, satir_no)"
+  },
+  {
+   "tablo": "baca",
+   "ad": "baca_pkey",
+   "tanim": "CREATE UNIQUE INDEX baca_pkey ON public.baca USING btree (baca_id)"
+  },
+  {
+   "tablo": "baca",
+   "ad": "ix_baca_abone",
+   "tanim": "CREATE INDEX ix_baca_abone ON public.baca USING btree (abone_no) WHERE (abone_no IS NOT NULL)"
+  },
+  {
+   "tablo": "baca",
+   "ad": "ix_baca_bina",
+   "tanim": "CREATE INDEX ix_baca_bina ON public.baca USING btree (bina_id)"
+  },
+  {
+   "tablo": "baca",
+   "ad": "ix_baca_imalatci",
+   "tanim": "CREATE INDEX ix_baca_imalatci ON public.baca USING btree (imalatci_firma_id) WHERE (imalatci_firma_id IS NOT NULL)"
+  },
+  {
+   "tablo": "baca",
+   "ad": "ix_baca_montajci",
+   "tanim": "CREATE INDEX ix_baca_montajci ON public.baca USING btree (montajci_firma_id) WHERE (montajci_firma_id IS NOT NULL)"
+  },
+  {
+   "tablo": "baca",
+   "ad": "ix_baca_tesisat",
+   "tanim": "CREATE INDEX ix_baca_tesisat ON public.baca USING btree (tesisat_no) WHERE (tesisat_no IS NOT NULL)"
+  },
+  {
+   "tablo": "baca_hatti",
+   "ad": "baca_hatti_pkey",
+   "tanim": "CREATE UNIQUE INDEX baca_hatti_pkey ON public.baca_hatti USING btree (hat_id)"
+  },
+  {
+   "tablo": "baca_hatti",
+   "ad": "ix_hat_baca",
+   "tanim": "CREATE INDEX ix_hat_baca ON public.baca_hatti USING btree (baca_id)"
+  },
+  {
+   "tablo": "bina",
+   "ad": "bina_pkey",
+   "tanim": "CREATE UNIQUE INDEX bina_pkey ON public.bina USING btree (bina_id)"
+  },
+  {
+   "tablo": "bina",
+   "ad": "ix_bina_adres_trgm",
+   "tanim": "CREATE INDEX ix_bina_adres_trgm ON public.bina USING gin (adres_normalize extensions.gin_trgm_ops)"
+  },
+  {
+   "tablo": "bina",
+   "ad": "ix_bina_ilce_mahalle",
+   "tanim": "CREATE INDEX ix_bina_ilce_mahalle ON public.bina USING btree (ilce_id, mahalle) WHERE aktif_mi"
+  },
+  {
+   "tablo": "bina",
+   "ad": "uq_bina_ilce_adres",
+   "tanim": "CREATE UNIQUE INDEX uq_bina_ilce_adres ON public.bina USING btree (ilce_id, adres_normalize)"
+  },
+  {
+   "tablo": "cekis_hesabi",
+   "ad": "cekis_hesabi_pkey",
+   "tanim": "CREATE UNIQUE INDEX cekis_hesabi_pkey ON public.cekis_hesabi USING btree (hesap_id)"
+  },
+  {
+   "tablo": "cekis_hesabi",
+   "ad": "uq_cekis_kontrol",
+   "tanim": "CREATE UNIQUE INDEX uq_cekis_kontrol ON public.cekis_hesabi USING btree (kontrol_id)"
+  },
+  {
+   "tablo": "cekis_yuk_degeri",
+   "ad": "cekis_yuk_degeri_pkey",
+   "tanim": "CREATE UNIQUE INDEX cekis_yuk_degeri_pkey ON public.cekis_yuk_degeri USING btree (hesap_id, yuk_durumu)"
+  },
+  {
+   "tablo": "ek_dosya",
+   "ad": "ek_dosya_pkey",
+   "tanim": "CREATE UNIQUE INDEX ek_dosya_pkey ON public.ek_dosya USING btree (dosya_id)"
+  },
+  {
+   "tablo": "ek_dosya",
+   "ad": "ix_ek_dosya_kontrol",
+   "tanim": "CREATE INDEX ix_ek_dosya_kontrol ON public.ek_dosya USING btree (kontrol_id)"
+  },
+  {
+   "tablo": "ek_dosya",
+   "ad": "uq_ek_dosya_yol",
+   "tanim": "CREATE UNIQUE INDEX uq_ek_dosya_yol ON public.ek_dosya USING btree (dosya_yolu)"
+  },
+  {
+   "tablo": "eposta_kaydi",
+   "ad": "eposta_kaydi_pkey",
+   "tanim": "CREATE UNIQUE INDEX eposta_kaydi_pkey ON public.eposta_kaydi USING btree (eposta_id)"
+  },
+  {
+   "tablo": "eposta_kaydi",
+   "ad": "ix_eposta_baca",
+   "tanim": "CREATE INDEX ix_eposta_baca ON public.eposta_kaydi USING btree (baca_id) WHERE (baca_id IS NOT NULL)"
+  },
+  {
+   "tablo": "eposta_kaydi",
+   "ad": "ix_eposta_durum_vade",
+   "tanim": "CREATE INDEX ix_eposta_durum_vade ON public.eposta_kaydi USING btree (durum, planlanan_vade)"
+  },
+  {
+   "tablo": "eposta_kaydi",
+   "ad": "uq_eposta_vade",
+   "tanim": "CREATE UNIQUE INDEX uq_eposta_vade ON public.eposta_kaydi USING btree (baca_id, personel_id, planlanan_vade) NULLS NOT DISTINCT"
+  },
+  {
+   "tablo": "esitleme_kaydi",
+   "ad": "esitleme_kaydi_pkey",
+   "tanim": "CREATE UNIQUE INDEX esitleme_kaydi_pkey ON public.esitleme_kaydi USING btree (esitleme_id)"
+  },
+  {
+   "tablo": "esitleme_kaydi",
+   "ad": "ix_esitleme_kullanici",
+   "tanim": "CREATE INDEX ix_esitleme_kullanici ON public.esitleme_kaydi USING btree (kullanici_id, sunucu_zamani DESC)"
+  },
+  {
+   "tablo": "esitleme_kaydi",
+   "ad": "uq_esitleme_istemci",
+   "tanim": "CREATE UNIQUE INDEX uq_esitleme_istemci ON public.esitleme_kaydi USING btree (istemci_kimligi)"
+  },
+  {
+   "tablo": "firma",
+   "ad": "firma_pkey",
+   "tanim": "CREATE UNIQUE INDEX firma_pkey ON public.firma USING btree (firma_id)"
+  },
+  {
+   "tablo": "firma",
+   "ad": "ix_firma_unvan_trgm",
+   "tanim": "CREATE INDEX ix_firma_unvan_trgm ON public.firma USING gin (unvan_normalize extensions.gin_trgm_ops)"
+  },
+  {
+   "tablo": "firma",
+   "ad": "uq_firma_unvan_normalize",
+   "tanim": "CREATE UNIQUE INDEX uq_firma_unvan_normalize ON public.firma USING btree (unvan_normalize)"
+  },
+  {
+   "tablo": "firma",
+   "ad": "uq_firma_vergi_no",
+   "tanim": "CREATE UNIQUE INDEX uq_firma_vergi_no ON public.firma USING btree (vergi_no)"
+  },
+  {
+   "tablo": "hat_direnc_unsuru",
+   "ad": "hat_direnc_unsuru_pkey",
+   "tanim": "CREATE UNIQUE INDEX hat_direnc_unsuru_pkey ON public.hat_direnc_unsuru USING btree (direnc_id)"
+  },
+  {
+   "tablo": "hat_direnc_unsuru",
+   "ad": "ix_direnc_hat",
+   "tanim": "CREATE INDEX ix_direnc_hat ON public.hat_direnc_unsuru USING btree (hat_id)"
+  },
+  {
+   "tablo": "hat_direnc_unsuru",
+   "ad": "uq_direnc_hat_tip",
+   "tanim": "CREATE UNIQUE INDEX uq_direnc_hat_tip ON public.hat_direnc_unsuru USING btree (hat_id, unsur_tipi)"
+  },
+  {
+   "tablo": "il",
+   "ad": "il_il_adi_key",
+   "tanim": "CREATE UNIQUE INDEX il_il_adi_key ON public.il USING btree (il_adi)"
+  },
+  {
+   "tablo": "il",
+   "ad": "il_pkey",
+   "tanim": "CREATE UNIQUE INDEX il_pkey ON public.il USING btree (il_id)"
+  },
+  {
+   "tablo": "ilce",
+   "ad": "ilce_il_id_ilce_adi_key",
+   "tanim": "CREATE UNIQUE INDEX ilce_il_id_ilce_adi_key ON public.ilce USING btree (il_id, ilce_adi)"
+  },
+  {
+   "tablo": "ilce",
+   "ad": "ilce_pkey",
+   "tanim": "CREATE UNIQUE INDEX ilce_pkey ON public.ilce USING btree (ilce_id)"
+  },
+  {
+   "tablo": "ilce",
+   "ad": "ix_ilce_il",
+   "tanim": "CREATE INDEX ix_ilce_il ON public.ilce USING btree (il_id)"
+  },
+  {
+   "tablo": "islem_logu",
+   "ad": "islem_logu_pkey",
+   "tanim": "CREATE UNIQUE INDEX islem_logu_pkey ON public.islem_logu USING btree (log_id)"
+  },
+  {
+   "tablo": "islem_logu",
+   "ad": "ix_log_kayit",
+   "tanim": "CREATE INDEX ix_log_kayit ON public.islem_logu USING btree (tablo_adi, kayit_anahtari, islem_zamani DESC)"
+  },
+  {
+   "tablo": "islem_logu",
+   "ad": "ix_log_kullanici",
+   "tanim": "CREATE INDEX ix_log_kullanici ON public.islem_logu USING btree (kullanici_id) WHERE (kullanici_id IS NOT NULL)"
+  },
+  {
+   "tablo": "islem_logu",
+   "ad": "ix_log_zaman",
+   "tanim": "CREATE INDEX ix_log_zaman ON public.islem_logu USING btree (islem_zamani DESC)"
+  },
+  {
+   "tablo": "kontrol",
+   "ad": "ix_kontrol_acik",
+   "tanim": "CREATE INDEX ix_kontrol_acik ON public.kontrol USING btree (kontrol_turu, muayene_tarihi) WHERE (durum = 'ACIK'::kontrol_durumu)"
+  },
+  {
+   "tablo": "kontrol",
+   "ad": "ix_kontrol_baca_tarih",
+   "tanim": "CREATE INDEX ix_kontrol_baca_tarih ON public.kontrol USING btree (baca_id, muayene_tarihi DESC)"
+  },
+  {
+   "tablo": "kontrol",
+   "ad": "ix_kontrol_musteri",
+   "tanim": "CREATE INDEX ix_kontrol_musteri ON public.kontrol USING btree (musteri_id)"
+  },
+  {
+   "tablo": "kontrol",
+   "ad": "ix_kontrol_onceki",
+   "tanim": "CREATE INDEX ix_kontrol_onceki ON public.kontrol USING btree (onceki_kontrol_id) WHERE (onceki_kontrol_id IS NOT NULL)"
+  },
+  {
+   "tablo": "kontrol",
+   "ad": "ix_kontrol_yapan",
+   "tanim": "CREATE INDEX ix_kontrol_yapan ON public.kontrol USING btree (yapan_personel_id)"
+  },
+  {
+   "tablo": "kontrol",
+   "ad": "kontrol_pkey",
+   "tanim": "CREATE UNIQUE INDEX kontrol_pkey ON public.kontrol USING btree (kontrol_id)"
+  },
+  {
+   "tablo": "kontrol",
+   "ad": "uq_kontrol_istemci",
+   "tanim": "CREATE UNIQUE INDEX uq_kontrol_istemci ON public.kontrol USING btree (istemci_kimligi)"
+  },
+  {
+   "tablo": "kontrol",
+   "ad": "ux_kontrol_tek_acik",
+   "tanim": "CREATE UNIQUE INDEX ux_kontrol_tek_acik ON public.kontrol USING btree (baca_id, kontrol_turu) WHERE (durum = 'ACIK'::kontrol_durumu)"
+  },
+  {
+   "tablo": "kontrol_madde_sonucu",
+   "ad": "ix_madde_sonuc_madde",
+   "tanim": "CREATE INDEX ix_madde_sonuc_madde ON public.kontrol_madde_sonucu USING btree (madde_id)"
+  },
+  {
+   "tablo": "kontrol_madde_sonucu",
+   "ad": "kontrol_madde_sonucu_pkey",
+   "tanim": "CREATE UNIQUE INDEX kontrol_madde_sonucu_pkey ON public.kontrol_madde_sonucu USING btree (kontrol_id, madde_id)"
+  },
+  {
+   "tablo": "kontrol_maddesi",
+   "ad": "kontrol_maddesi_pkey",
+   "tanim": "CREATE UNIQUE INDEX kontrol_maddesi_pkey ON public.kontrol_maddesi USING btree (madde_id)"
+  },
+  {
+   "tablo": "kontrol_notu",
+   "ad": "ix_kontrol_not_kontrol",
+   "tanim": "CREATE INDEX ix_kontrol_not_kontrol ON public.kontrol_notu USING btree (kontrol_id)"
+  },
+  {
+   "tablo": "kontrol_notu",
+   "ad": "kontrol_notu_pkey",
+   "tanim": "CREATE UNIQUE INDEX kontrol_notu_pkey ON public.kontrol_notu USING btree (kayit_id)"
+  },
+  {
+   "tablo": "kontrol_notu",
+   "ad": "uq_not_sira",
+   "tanim": "CREATE UNIQUE INDEX uq_not_sira ON public.kontrol_notu USING btree (kontrol_id, sira_no)"
+  },
+  {
+   "tablo": "kontrol_standart",
+   "ad": "kontrol_standart_pkey",
+   "tanim": "CREATE UNIQUE INDEX kontrol_standart_pkey ON public.kontrol_standart USING btree (kontrol_id, standart_id)"
+  },
+  {
+   "tablo": "kullanici",
+   "ad": "ix_kullanici_bekleyen",
+   "tanim": "CREATE INDEX ix_kullanici_bekleyen ON public.kullanici USING btree (olusturma_zamani) WHERE (durum = 'BEKLIYOR'::kullanici_durum)"
+  },
+  {
+   "tablo": "kullanici",
+   "ad": "ix_kullanici_onaylayan",
+   "tanim": "CREATE INDEX ix_kullanici_onaylayan ON public.kullanici USING btree (onaylayan_id) WHERE (onaylayan_id IS NOT NULL)"
+  },
+  {
+   "tablo": "kullanici",
+   "ad": "kullanici_pkey",
+   "tanim": "CREATE UNIQUE INDEX kullanici_pkey ON public.kullanici USING btree (kullanici_id)"
+  },
+  {
+   "tablo": "kullanici",
+   "ad": "uq_kullanici_auth",
+   "tanim": "CREATE UNIQUE INDEX uq_kullanici_auth ON public.kullanici USING btree (auth_kullanici_id)"
+  },
+  {
+   "tablo": "kullanici",
+   "ad": "uq_kullanici_eposta",
+   "tanim": "CREATE UNIQUE INDEX uq_kullanici_eposta ON public.kullanici USING btree (eposta)"
+  },
+  {
+   "tablo": "kullanici",
+   "ad": "uq_kullanici_personel",
+   "tanim": "CREATE UNIQUE INDEX uq_kullanici_personel ON public.kullanici USING btree (personel_id)"
+  },
+  {
+   "tablo": "musteri",
+   "ad": "ix_musteri_ad_trgm",
+   "tanim": "CREATE INDEX ix_musteri_ad_trgm ON public.musteri USING gin (ad_normalize extensions.gin_trgm_ops)"
+  },
+  {
+   "tablo": "musteri",
+   "ad": "musteri_pkey",
+   "tanim": "CREATE UNIQUE INDEX musteri_pkey ON public.musteri USING btree (musteri_id)"
+  },
+  {
+   "tablo": "musteri",
+   "ad": "ux_musteri_ad_tel",
+   "tanim": "CREATE UNIQUE INDEX ux_musteri_ad_tel ON public.musteri USING btree (ad_normalize, COALESCE(telefon, ''::character varying))"
+  },
+  {
+   "tablo": "not_sablonu",
+   "ad": "not_sablonu_not_metni_key",
+   "tanim": "CREATE UNIQUE INDEX not_sablonu_not_metni_key ON public.not_sablonu USING btree (not_metni)"
+  },
+  {
+   "tablo": "not_sablonu",
+   "ad": "not_sablonu_pkey",
+   "tanim": "CREATE UNIQUE INDEX not_sablonu_pkey ON public.not_sablonu USING btree (not_id)"
+  },
+  {
+   "tablo": "personel",
+   "ad": "ix_personel_firma",
+   "tanim": "CREATE INDEX ix_personel_firma ON public.personel USING btree (firma_id)"
+  },
+  {
+   "tablo": "personel",
+   "ad": "personel_pkey",
+   "tanim": "CREATE UNIQUE INDEX personel_pkey ON public.personel USING btree (personel_id)"
+  },
+  {
+   "tablo": "rapor",
+   "ad": "ix_rapor_durum",
+   "tanim": "CREATE INDEX ix_rapor_durum ON public.rapor USING btree (durum, rapor_tipi)"
+  },
+  {
+   "tablo": "rapor",
+   "ad": "ix_rapor_onceki",
+   "tanim": "CREATE INDEX ix_rapor_onceki ON public.rapor USING btree (onceki_rapor_id) WHERE (onceki_rapor_id IS NOT NULL)"
+  },
+  {
+   "tablo": "rapor",
+   "ad": "ix_rapor_tarih",
+   "tanim": "CREATE INDEX ix_rapor_tarih ON public.rapor USING btree (rapor_tarihi DESC)"
+  },
+  {
+   "tablo": "rapor",
+   "ad": "ix_rapor_tipi_tarih",
+   "tanim": "CREATE INDEX ix_rapor_tipi_tarih ON public.rapor USING btree (rapor_tipi, rapor_tarihi DESC)"
+  },
+  {
+   "tablo": "rapor",
+   "ad": "rapor_pkey",
+   "tanim": "CREATE UNIQUE INDEX rapor_pkey ON public.rapor USING btree (rapor_id)"
+  },
+  {
+   "tablo": "rapor",
+   "ad": "uq_rapor_dogrulama",
+   "tanim": "CREATE UNIQUE INDEX uq_rapor_dogrulama ON public.rapor USING btree (dogrulama_kodu)"
+  },
+  {
+   "tablo": "rapor",
+   "ad": "uq_rapor_kontrol",
+   "tanim": "CREATE UNIQUE INDEX uq_rapor_kontrol ON public.rapor USING btree (kontrol_id)"
+  },
+  {
+   "tablo": "rapor",
+   "ad": "uq_rapor_no_rev",
+   "tanim": "CREATE UNIQUE INDEX uq_rapor_no_rev ON public.rapor USING btree (rapor_no, revizyon_no)"
+  },
+  {
+   "tablo": "rapor",
+   "ad": "ux_rapor_gecerli_no",
+   "tanim": "CREATE UNIQUE INDEX ux_rapor_gecerli_no ON public.rapor USING btree (rapor_no) WHERE (durum = 'ONAYLANDI'::rapor_durumu)"
+  },
+  {
+   "tablo": "rapor",
+   "ad": "ux_rapor_tek_revizyon",
+   "tanim": "CREATE UNIQUE INDEX ux_rapor_tek_revizyon ON public.rapor USING btree (onceki_rapor_id) WHERE ((onceki_rapor_id IS NOT NULL) AND (durum <> 'GECERSIZ'::rapor_durumu))"
+  },
+  {
+   "tablo": "rapor_numara_sayaci",
+   "ad": "rapor_numara_sayaci_pkey",
+   "tanim": "CREATE UNIQUE INDEX rapor_numara_sayaci_pkey ON public.rapor_numara_sayaci USING btree (rapor_tipi, yil)"
+  },
+  {
+   "tablo": "sistem_parametresi",
+   "ad": "sistem_parametresi_pkey",
+   "tanim": "CREATE UNIQUE INDEX sistem_parametresi_pkey ON public.sistem_parametresi USING btree (parametre_adi)"
+  },
+  {
+   "tablo": "sizdirmazlik_testi",
+   "ad": "sizdirmazlik_testi_pkey",
+   "tanim": "CREATE UNIQUE INDEX sizdirmazlik_testi_pkey ON public.sizdirmazlik_testi USING btree (test_id)"
+  },
+  {
+   "tablo": "sizdirmazlik_testi",
+   "ad": "uq_sizdirmazlik_kontrol",
+   "tanim": "CREATE UNIQUE INDEX uq_sizdirmazlik_kontrol ON public.sizdirmazlik_testi USING btree (kontrol_id)"
+  },
+  {
+   "tablo": "standart",
+   "ad": "standart_pkey",
+   "tanim": "CREATE UNIQUE INDEX standart_pkey ON public.standart USING btree (standart_id)"
+  },
+  {
+   "tablo": "standart",
+   "ad": "standart_standart_kodu_key",
+   "tanim": "CREATE UNIQUE INDEX standart_standart_kodu_key ON public.standart USING btree (standart_kodu)"
+  },
+  {
+   "tablo": "yakici_cihaz",
+   "ad": "ix_cihaz_baca",
+   "tanim": "CREATE INDEX ix_cihaz_baca ON public.yakici_cihaz USING btree (baca_id)"
+  },
+  {
+   "tablo": "yakici_cihaz",
+   "ad": "yakici_cihaz_pkey",
+   "tanim": "CREATE UNIQUE INDEX yakici_cihaz_pkey ON public.yakici_cihaz USING btree (cihaz_id)"
+  }
+ ]
+}

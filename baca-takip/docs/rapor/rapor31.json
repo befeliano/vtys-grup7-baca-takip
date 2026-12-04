@@ -1,0 +1,349 @@
+{
+  "bolum17": "Belge on bölümden oluşmaktadır. Birinci Bölüm'de projenin amacı, kapsamı, kullanılan araçlar ve sunumdan sonra eklenenler, İkinci Bölüm'de firmanın iş süreçleri, sistemin genel tanımı ve kısıtlar, Üçüncü Bölüm'de fonksiyonel gereksinimler, Dördüncü Bölüm'de fonksiyonel olmayan gereksinimler, Beşinci Bölüm'de veri tabanına ilişkin tüm gereksinimler, Altıncı Bölüm'de çalışan şemadan üretilen final veri tabanı tasarımı (E/R diyagramı ve normalizasyon), Yedinci Bölüm'de sistem tasarımı, Sekizinci Bölüm'de geliştirmeler (kullanıcı arayüzü, sorgular, tetikleyiciler, saklı yordamlar, dizinler, güvenlik ve testler), Dokuzuncu Bölüm'de diğer entegrasyonlar ve veri tabanı hata yönetimi, Onuncu Bölüm'de görev paylaşımı, adam-saat ve sonraki süreç verilmiştir.",
+  "v31cumle_bul": "bu rapor v3.0 olarak hazırlanmıştır.",
+  "v31cumle": "bu rapor v3.0 olarak hazırlanmıştır. Sistem geliştirildikten sonra rapor v3.1 olarak güncellenmiştir.",
+  "maddeler": [
+    [
+      "Geliştirme (v3.1):",
+      " Sistem demo ortamında (tarayıcı içi PostgreSQL) çalışır hâle getirilmiştir. Final E/R diyagramı çalışan şemadan üretilmiş (31 tablo, 44 ilişki) ve normalizasyon değerlendirmesi eklenmiş (Bölüm 6.12); Sistem Tasarımı (Yedinci Bölüm) ve Geliştirmeler (Sekizinci Bölüm) bölümleri eklenmiş, entegrasyonlar yapılan hâliyle güncellenmiştir (Dokuzuncu Bölüm)."
+    ],
+    [
+      "Gereksinim–uygulama karşılaştırması (v3.1):",
+      " Gereksinimler uygulamayla madde madde karşılaştırılmış; 12 başlık altında toplanan 15 gereksinimdeki sapmalar (FR-14, FR-22, FR-23, FR-25, FR-27, FR-29, FR-52, FR-53, FR-54, FR-55, FR-56, FR-58, FR-65, VG-111, NFR-13) düzeltilmiş ve rol–erişim tablosu (VG-99) veri tabanında birebir uygulanmıştır. Örneğin periyodik kontrolde çekiş hesabı zorunlu hâle getirilmiş ve kontrol sonucu çekiş hesabının sonucunu da kapsamaktadır (FR-29); arşivden aktarılan geçmiş raporlar bu kuraldan muaftır."
+    ],
+    [
+      "Giriş (v3.1):",
+      " FR-19, NFR-08 ve VG-102, Google ile giriş kararıyla uyumlu hâle getirilmiştir; sistem parola veya parola özeti saklamaz."
+    ],
+    [
+      "Hata kodları (v3.1):",
+      " Kullanıcı tanımlı hata kodları geliştirilen kurallara göre yeniden düzenlenmiş; geçerli liste Tablo 9.3'te verilmiştir."
+    ],
+    [
+      "Yedekleme ve geçmiş raporlar (v3.1):",
+      " Günlük yedek gpg (AES-256) ile şifrelenecek ve aylık geri yükleme denemesiyle doğrulanacak biçimde iş akışı hazırlanmıştır (Bölüm 9.7). Firmanın Word ile hazırladığı eski raporları aktarım Excel'ine dönüştüren bir araç geliştirilmiş, gerçek bir eski raporla denenmiştir (Bölüm 9.3)."
+    ],
+    [
+      "Kontrol listesi (v3.1):",
+      " Kontrol listesi, firmanın formuna göre 19 montaj uygunluk maddesi ve 1 test ve ölçüm maddesinden (sızdırmazlık testi) oluşan 20 madde olarak uygulanmıştır (Tablo 3.7)."
+    ]
+  ],
+  "duzeltmeler": [
+    [
+      "Sisteme erişen her kullanıcı bir personel kaydına bağlı olmalı; kullanıcı adı, parola özeti, rol ve aktiflik durumu saklanmalıdır.",
+      "Kullanıcı kimliği Google hesabı ile Supabase Auth üzerinden doğrulanmalı; sistem parola veya parola özeti saklamamalıdır. Kullanıcının ad, e-posta, rol, onay ve aktiflik durumu kullanıcı tablosunda tutulmalı, onaylanan kullanıcı bir personel kaydına bağlanmalıdır."
+    ],
+    [
+      "Veri tabanı bağlantıları şifreli olmalı; parolalar geri döndürülemez biçimde saklanmalıdır.",
+      "Veri tabanı bağlantıları ve yedekler şifreli olmalı; uygulama veri tabanında parola veya parola özeti saklanmamalı, kimlik doğrulama Google hesabı ile Supabase Auth üzerinden yapılmalıdır."
+    ],
+    [
+      "Açık metin olarak saklanan parola sayısı 0",
+      "Uygulama veri tabanında saklanan parola sayısı 0; şifresiz yedek sayısı 0"
+    ],
+    [
+      "ekran düzeyindeki taslağı Yedinci Bölüm'de verilmiş",
+      "ekran düzeyindeki hâli Sekizinci Bölüm'de verilmiş"
+    ],
+    [
+      "Parola uygulama veri tabanında tutulmamalı, kimlik doğrulama hizmetinde geri döndürülemez biçimde saklanmalı; veri tabanı bağlantıları şifreli olmalıdır.",
+      "Kimlik doğrulama Google hesabı ile Supabase Auth üzerinden yapılmalı; ne uygulama veri tabanında ne de kimlik doğrulama hizmetinde parola veya parola özeti saklanmamalı; veri tabanı bağlantıları ve yedekler şifreli olmalıdır."
+    ],
+    [
+      "parolanın uygulama veri tabanında değil kimlik doğrulama hizmetinde tutulacak olması nedeniyle güncellenmiştir.",
+      "Google ile giriş kullanılacağı ve sistemde parola tutulmayacağı için güncellenmiştir."
+    ],
+    [
+      "VG-102'de parola saklama sorumluluğu kimlik doğrulama hizmetine devredilmiştir.",
+      "VG-102, parola saklanmamasını ve kimlik doğrulamanın Google hesabıyla yapılmasını öngörür."
+    ],
+    [
+      "B-PE-202610055 raporu",
+      "Örnek periyodik kontrol raporu"
+    ],
+    [
+      "Örneğin incelenen periyodik kontrol raporunun numarası B-PE-202610055 biçimindedir",
+      "Örneğin periyodik kontrol raporu numaraları B-PE-202699001 biçimindedir"
+    ],
+    [
+      "incelenen B-PE-202610055 numaralı raporun",
+      "incelenen örnek periyodik kontrol raporunun"
+    ],
+    [
+      "Saklanacak bilgiler B-PE-202610055 numaralı raporun",
+      "Saklanacak bilgiler incelenen örnek periyodik kontrol raporunun"
+    ],
+    [
+      "Ayrıca proje grubu ile paydaş kuruluşa ilişkin bilgiler, belgede kullanılan tanımlar",
+      "Ayrıca belgede kullanılan tanımlar"
+    ],
+    [
+      "Bölümün sonunda belgenin düzeni ve gereksinimlerin nasıl numaralandırıldığı açıklanacaktır.",
+      "Bölümün sonunda belgenin düzeni, gereksinimlerin numaralandırılması, kullanılan araçlar ve sunumdan sonra yapılan eklemeler verilmiştir."
+    ],
+    [
+      "Bu belge, Gereksinim Analizi sürüm 3.0 (Rapor 1) olarak veri tabanı gereksinimlerinin yanı sıra veri tabanı tasarımını (E/R diyagramı), kullanıcı arayüzü taslağını ve diğer entegrasyonları kapsamaktadır.",
+      "Bu belge, Gereksinim Analizi Raporu sürüm 3.1 olarak gereksinimleri, final veri tabanı tasarımını (E/R diyagramı ve normalizasyon), sistem tasarımını, geliştirilen uygulamayı ve entegrasyonları kapsamaktadır."
+    ],
+    [
+      "Kullanıcı arayüzünün ayrıntılı görsel tasarımı ve uygulama kodu bu belgenin konusu değildir.",
+      "Uygulamanın kaynak kodu belgeye eklenmemiş; yapısı ve önemli parçaları Yedinci ve Sekizinci Bölüm'de özetlenmiştir."
+    ],
+    [
+      "Arayüzün ayrıntılı görsel tasarımı uygulama aşamasında ele alınacaktır.",
+      "Geliştirilen arayüzün ekranları Sekizinci Bölüm'de verilmiştir."
+    ],
+    [
+      "Kısaltmalar metinde açıklanmadan kullanılmıştır.",
+      "Bu kısaltmalar metinde ayrıca açılmadan kullanılmıştır."
+    ],
+    [
+      "U.D:",
+      "U.D.:"
+    ],
+    [
+      "Numuneye Uygulanmaz",
+      "Uygulanamaz"
+    ],
+    [
+      "Proje, ders kapsamında ücretsiz ya da ücretsiz katmanı bulunan araçlarla gerçekleştirilecektir.",
+      "Proje, ders kapsamında ücretsiz ya da ücretsiz katmanı bulunan araçlarla gerçekleştirilmiştir."
+    ],
+    [
+      "Veri tabanı olarak ilişkisel PostgreSQL kullanılacak ve bu veri tabanı Supabase hizmeti üzerinde barındırılacaktır; böylece tetikleyici, saklı yordam, satır düzeyi güvenlik ve eklenti desteği (pg_trgm, unaccent) doğrudan kullanılabilecektir.",
+      "Veri tabanı olarak ilişkisel PostgreSQL kullanılmış ve Supabase hizmetinde barındırılacak biçimde geliştirilmiştir; böylece tetikleyici, saklı yordam, satır düzeyi güvenlik ve eklenti desteği (pg_trgm, unaccent) doğrudan kullanılmıştır. Geliştirme ve testlerde aynı migrasyonlar PGlite üzerinde çalıştırılmıştır."
+    ],
+    [
+      "Sunumdaki 29 tablo, yeni gereksinimlerle 31 tabloya ve 41 ilişkiye ulaşmıştır.",
+      "Sunumdaki 29 tablo, yeni gereksinimlerle 31 tabloya ve v3.0 taslağında 41 ilişkiye ulaşmıştır (final tasarımda 44 ilişki; Bölüm 6.8)."
+    ],
+    [
+      "Bölüm, gereksinimlerin dayandığı varsayımlar ve bağımlılıklarla sona ermektedir.",
+      "Bölüm, gereksinimlerin dayandığı varsayımlar, bağımlılıklar ve kısıtlarla sona ermektedir."
+    ],
+    [
+      "hesap dökümü PDF olarak kontrole eklenir.",
+      "hesap dökümü PDF olarak kontrole eklenir. Çekiş hesabı girilmeden periyodik kontrol raporu üretilemez."
+    ],
+    [
+      "PostgreSQL kullanılması planlanmaktadır.",
+      "PostgreSQL kullanılmıştır."
+    ],
+    [
+      "Kullanılacak VTYS'nin Beşinci Bölüm'deki",
+      "Kullanılan VTYS'nin Beşinci Bölüm'deki"
+    ],
+    [
+      "ondalık ayraç olarak firmanın raporlarındaki gibi nokta kullanılır.",
+      "ondalık ayraç olarak Türkçe yazım kuralına uygun biçimde virgül kullanılır."
+    ],
+    [
+      "Karşılığı: kalibrasyon tarihi muayene tarihinden önceyse test kaydı reddedilir.",
+      "Karşılığı: kalibrasyon tarihi muayene tarihinden sonra olamaz ve muayene tarihinde kalibrasyonun yaşı sistem parametresiyle belirlenen süreyi (varsayılan 365 gün) aşamaz; aksi hâlde test kaydı reddedilir."
+    ],
+    [
+      "kontrol kaydına bağlı olarak saklanmalıdır; sistem hesabı kendisi yapmamalıdır.",
+      "kontrol kaydına bağlı olarak saklanmalıdır; sistem hesabı kendisi yapmamalıdır. Periyodik kontrolde çekiş hesabı zorunludur ve kontrol sonucu çekiş hesabının sonucunu da kapsar; arşivden aktarılan geçmiş raporlar bu kuraldan muaftır."
+    ],
+    [
+      "U.D (uygun değil) veya NU (numuneye uygulanmaz)",
+      "U.D. (uygun değil) veya NU (uygulanamaz)"
+    ],
+    [
+      "ondalık sayılarda ayraç olarak nokta kullanılmalıdır.",
+      "ondalık sayılarda ayraç olarak virgül kullanılmalıdır."
+    ],
+    [
+      "en fazla 0.5 saniye",
+      "en fazla 0,5 saniye"
+    ],
+    [
+      "ve adres eşleştirme benzerlik eşikleri (varsayılan %85 ve %60).",
+      "adres eşleştirme benzerlik eşikleri (varsayılan %85 ve %60) ve kalibrasyon geçerlilik süresi (varsayılan 365 gün)."
+    ],
+    [
+      "Kalibrasyon süresi muayene tarihinden önce dolmuş bir test cihazıyla yapılan sızdırmazlık testi kaydedilememelidir.",
+      "Kalibrasyon tarihi muayene tarihinden sonra olan veya muayene tarihinde kalibrasyonunun yaşı sistem parametresindeki süreyi (varsayılan 365 gün) aşan bir test cihazıyla yapılan sızdırmazlık testi kaydedilememelidir."
+    ],
+    [
+      "en az bir standart ve kontrol türüne göre çekiş hesabı",
+      "en az bir standart, proje ve periyodik kontrollerde çekiş hesabı"
+    ],
+    [
+      "Bu tablo, Sunum 1'de hazırlanacak veri tabanı tasarımının gereksinimlerle karşılaştırılmasında da kullanılacaktır.",
+      "Final veri tabanı tasarımının tablo düzeyindeki gereksinim eşleşmesi ayrıca Tablo 6.4'te verilmiştir."
+    ]
+  ],
+  "tumunu_degistir": [
+    [
+      "B-PE-202610055",
+      "B-PE-202699001"
+    ],
+    [
+      "19 maddelik",
+      "20 maddelik"
+    ],
+    [
+      "Kullanılacak Araç ve Teknolojiler",
+      "Kullanılan Araç ve Teknolojiler"
+    ],
+    [
+      "Planlanan Araç ve Teknolojiler",
+      "Kullanılan Araç ve Teknolojiler"
+    ],
+    [
+      "Onaylayan mühendis",
+      "Onay mühendisi"
+    ],
+    [
+      "numuneye uygulanmaz",
+      "uygulanamaz"
+    ],
+    [
+      "U.D veya NU",
+      "U.D. veya NU"
+    ],
+    [
+      "U.D olarak",
+      "U.D. olarak"
+    ],
+    [
+      "(U, U.D, NU)",
+      "(U, U.D., NU)"
+    ],
+    [
+      "(U.D)",
+      "(U.D.)"
+    ],
+    [
+      "U.D: uygun değil",
+      "U.D.: uygun değil"
+    ],
+    [
+      "kalibrasyon geçerlilik tarihi",
+      "kalibrasyon tarihi"
+    ],
+    [
+      "859.845",
+      "859,845"
+    ],
+    [
+      "işlem kaydı (log)",
+      "işlem günlüğü (log)"
+    ],
+    [
+      "işlem kayıtlarını (log)",
+      "işlem günlüğünü (log)"
+    ],
+    [
+      "işlem kaydında",
+      "işlem günlüğünde"
+    ]
+  ],
+  "tablo_hucre": [
+    [
+      "Kullanılan Araç ve Teknolojiler",
+      "E-posta",
+      2,
+      "Brevo (API), Mailtrap (test), Supabase Edge Function"
+    ],
+    [
+      "Kullanılan Araç ve Teknolojiler",
+      "Yedekleme, sürüm",
+      2,
+      "pg_dump, gpg (AES-256), GitHub Actions, Git"
+    ],
+    [
+      "Kullanılan Araç ve Teknolojiler",
+      "Yedekleme, sürüm",
+      3,
+      "Günlük şifreli yedek, aylık geri yükleme denemesi; kod ve SQL betiklerinin sürümlenmesi"
+    ],
+    [
+      "Kullanıcı Rolleri ve Veri Üzerindeki Sorumlulukları",
+      "Muayene mühendisi",
+      3,
+      "Kontrol verilerinde ekleme ve güncelleme (yalnızca taslak kayıtlarda); revizyon açma; rapor onayı yok"
+    ],
+    [
+      "Kullanıcı Rolleri ve Veri Üzerindeki Sorumlulukları",
+      "Onay mühendisi",
+      2,
+      "Raporu onaylama; revizyon açma"
+    ],
+    [
+      "Fonksiyonel Gereksinimlerin Veri Tabanı Gereksinimleriyle Eşleşmesi",
+      "FR-01, FR-02",
+      2,
+      "VG-01, VG-02, VG-68, VG-73, VG-76"
+    ],
+    [
+      "Fonksiyonel Gereksinimlerin Veri Tabanı Gereksinimleriyle Eşleşmesi",
+      "FR-53 – FR-55",
+      2,
+      "VG-36, VG-82 – VG-90"
+    ],
+    [
+      "Fonksiyonel Gereksinimlerin Veri Tabanı Gereksinimleriyle Eşleşmesi",
+      "NFR-06 – NFR-11",
+      2,
+      "VG-38, VG-70, VG-77, VG-80, VG-81, VG-99 – VG-103"
+    ]
+  ],
+  "tablo_satir": [
+    [
+      "Kullanılan Araç ve Teknolojiler",
+      "Barındırma",
+      [
+        "Test ve demo",
+        "PGlite (Node.js ve tarayıcı içinde PostgreSQL)",
+        "Otomatik testler ve hesap gerektirmeyen demo modu"
+      ]
+    ],
+    [
+      "Kullanılan Araç ve Teknolojiler",
+      "Barındırma",
+      [
+        "Geçmiş rapor dönüştürme",
+        "Python (python-docx, openpyxl)",
+        "Eski Word raporlarının aktarım Excel'ine dönüştürülmesi"
+      ]
+    ],
+    [
+      "Fonksiyonel Gereksinimlerin Veri Tabanı Gereksinimleriyle Eşleşmesi",
+      "",
+      [
+        "NFR-12, NFR-13",
+        "VG-104"
+      ]
+    ]
+  ],
+  "kisaltmalar": [
+    "API: Uygulama Programlama Arayüzü (Application Programming Interface)",
+    "GIN: Genelleştirilmiş Ters Dizin (Generalized Inverted Index)",
+    "JSONB: İkili JSON Veri Tipi (Binary JSON)",
+    "JWT: JSON Web Belirteci (JSON Web Token)",
+    "KC, KD, KI, KP, KT, KV, KY: Kısıt kimlik kodları (kullanıcı ve çevresel, başlangıçta düşünülmeyen, iş, proje, teknik, veri ve yasal kısıtlar)",
+    "OAuth: Açık Yetkilendirme Protokolü (Open Authorization)",
+    "OLTP: Çevrimiçi İşlem İşleme (Online Transaction Processing)",
+    "PDF: Taşınabilir Belge Biçimi (Portable Document Format)",
+    "PWA: Aşamalı Web Uygulaması (Progressive Web App)",
+    "RLS: Satır Düzeyi Güvenlik (Row Level Security)",
+    "SMTP: Basit Posta Aktarım Protokolü (Simple Mail Transfer Protocol)",
+    "SQL: Yapılandırılmış Sorgu Dili (Structured Query Language)",
+    "TSİ: Türkiye Saati (UTC+3)",
+    "UTC: Eş Güdümlü Evrensel Zaman (Coordinated Universal Time)",
+    "UTF-8: 8 Bitlik Unicode Dönüşüm Biçimi (Unicode Transformation Format)"
+  ],
+  "kaynakca": [
+    "Esgaz. (2017, 22 Mart). Baca kontrollerinde esas alınan teknik doküman (ST.12.04). Esgaz.",
+    "PostgreSQL Global Development Group. (2024). PostgreSQL 17 documentation. https://www.postgresql.org/docs/17/",
+    "Supabase. (2026). Supabase documentation. https://supabase.com/docs",
+    "Türk Standardları Enstitüsü. (t.y.-a). TS EN 13384-1+A1 Bacalar – Isıl ve akışkanlar dinamiği hesaplama metotları – Bölüm 1: Tek cihaz bağlı bacalar. TSE.",
+    "Türk Standardları Enstitüsü. (t.y.-b). TS EN 13384-2+A1 Bacalar – Isıl ve akışkanlar dinamiği hesaplama metotları – Bölüm 2: Birden fazla cihaz bağlı bacalar. TSE.",
+    "Türk Standardları Enstitüsü. (t.y.-c). TS EN 15287-1+A1 Bacalar – Tasarım, montaj ve devreye alma – Bölüm 1: Bacalı (oda havası kullanan) cihazlar için bacalar. TSE.",
+    "Türk Standardları Enstitüsü. (t.y.-d). TS EN 15287-2 Bacalar – Tasarım, montaj ve devreye alma – Bölüm 2: Oda havasından bağımsız (hermetik) cihazlar için bacalar. TSE.",
+    "Türk Standardları Enstitüsü. (t.y.-e). TS 7363. TSE."
+  ],
+  "baslik": "Baca Takip ve Kontrol Sistemi — Gereksinim Analizi Raporu v3.1"
+}

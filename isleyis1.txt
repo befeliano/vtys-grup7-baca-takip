@@ -1,0 +1,8 @@
+işleyişi şu şekilde aktarayım. bizim mevcutta yaptığımız 2 adet iş var. birincisi şuan mevcut olan bacaların Esgaz(dağıtıcı firma) veya kişisel talep doğrultusunda standartlara uygunluğunu denetlemek. Aslında baca çekiyor mu çekmiyor mu ona bakıyoruz. bunu da sahadan elde ettiğimiz verileri bir simülasyon uygulamasına yazarak (pdf dosyasında 2. sayfa sonrasında bu uygulamanın çıktısını görebilirsiniz) simülasyon uygulamasının baca çekiyor veya çekmiyor demesine bakarak yapıyoruz ve word kısmında gördüğünüz gibi bir rapor çıkartıyoruz.
+
+2. kısım da yeni bacalar kısmı. yeni bacalarda da baca montajı yapan firmalar bizden projeleri için uygunluk alıyor. bu bacayı bu şekilde yaparsak uygun olur mu gibi. onlara da aynı şekilde 2 sayfalık bir word belgesi teslim ediyoruz. ardından sahada montajı yaptıklarında gidip montajı projeye uygun yapmışlar mı ona bakıyoruz. ve montaj uygunluğu belgesi veriyoruz. Ayrıca yeni bacalarsa zorunlu olarak bir sızdırmazlık testi uyguluyoruz. onun çıktısı da 1 sayfa. yani yeni bacalarda toplamda 3 adet belgemiz var. belgelerdeki müşteri bilgileri vb her şey aynı doğal olarak
+
+Hata ayıklama dışında aklıma gelen bir şeyi söyleyeyim. Mühendislik hesaplarında genelde kcal kullanılır. Biz bazen kw bazen kcal kullanıyoruz raporlarda. Veri çıktısında hepsini kcal'e dönüştürebiliriz
+
+evet ama geçmişe dönük yükleyeceğimiz raporlar kısmı bizi yorabilir. daha doğrusu zaman alabilir. aynı adrese 4 defa kontrole gidilmiş örnek olarak. her seferinde adres kısaltmaları farklı yazılmış. eğer bunu sistemde gösterebilirsek( aynı adres olduğunu) artı puan alırız mesela.
+Cad. Cadde sok. Sokak seklinde mi - Evet

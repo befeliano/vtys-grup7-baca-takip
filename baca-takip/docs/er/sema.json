@@ -1,0 +1,4016 @@
+{
+ "uretim": "2026-11-29T08:47:07.032Z",
+ "tablolar": {
+  "adres_kisaltma": {
+   "ad": "adres_kisaltma",
+   "kolonlar": [
+    {
+     "ad": "kisaltma_id",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "kisaltma",
+     "tip": "varchar(15)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": true
+    },
+    {
+     "ad": "acik_hali",
+     "tip": "varchar(30)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "aktif_mi",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "aktarim_kaydi": {
+   "ad": "aktarim_kaydi",
+   "kolonlar": [
+    {
+     "ad": "aktarim_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "kullanici_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "kaynak_dosya_adi",
+     "tip": "varchar(255)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "aktarim_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "aktarim_satiri": {
+   "ad": "aktarim_satiri",
+   "kolonlar": [
+    {
+     "ad": "satir_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "aktarim_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "satir_no",
+     "tip": "integer",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "ham_veri",
+     "tip": "jsonb",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "durum",
+     "tip": "aktarim_durumu",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "hata_mesaji",
+     "tip": "text",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "bina_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "benzerlik_skoru",
+     "tip": "numeric(4,3)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "olusturulan_kontrol_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    }
+   ]
+  },
+  "baca": {
+   "ad": "baca",
+   "kolonlar": [
+    {
+     "ad": "baca_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "bina_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "baca_tanimi",
+     "tip": "varchar(100)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "tesisat_no",
+     "tip": "varchar(20)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "abone_no",
+     "tip": "varchar(20)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "yakma_tertibati",
+     "tip": "yakma_tertibati",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "baca_konumu",
+     "tip": "baca_konumu",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "baca_statusu",
+     "tip": "baca_statusu",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "imalatci_firma_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "montajci_firma_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "myk3_personel_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "myk4_personel_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "montaj_tarihi",
+     "tip": "date",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "ek_bilgi",
+     "tip": "text",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "aktif_mi",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "olusturma_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "guncelleme_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "baca_hatti": {
+   "ad": "baca_hatti",
+   "kolonlar": [
+    {
+     "ad": "hat_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "baca_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "hat_tipi",
+     "tip": "hat_tipi",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "uretici_firma_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "model",
+     "tip": "varchar(80)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "bolum_sayisi",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "cap",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "etkili_yukseklik",
+     "tip": "numeric(6,2)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "toplam_uzunluk",
+     "tip": "numeric(6,2)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "sistem_tanimi",
+     "tip": "varchar(100)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "malzeme",
+     "tip": "varchar(80)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "et_kalinligi",
+     "tip": "numeric(4,2)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "puruzluluk",
+     "tip": "numeric(4,2)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "aktif_mi",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "olusturma_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "guncelleme_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "bina": {
+   "ad": "bina",
+   "kolonlar": [
+    {
+     "ad": "bina_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "ilce_id",
+     "tip": "integer",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "mahalle",
+     "tip": "varchar(100)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "cadde_sokak",
+     "tip": "varchar(150)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "dis_kapi_no",
+     "tip": "varchar(10)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "ic_kapi_no",
+     "tip": "varchar(10)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "bina_adi",
+     "tip": "varchar(150)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "adres_ham",
+     "tip": "text",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "adres_normalize",
+     "tip": "text",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "rakim",
+     "tip": "numeric(6,1)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "aktif_mi",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "olusturma_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "guncelleme_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "cekis_hesabi": {
+   "ad": "cekis_hesabi",
+   "kolonlar": [
+    {
+     "ad": "hesap_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "kontrol_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": true
+    },
+    {
+     "ad": "hesap_yazilimi",
+     "tip": "varchar(50)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "yazilim_surumu",
+     "tip": "varchar(20)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "hesap_standardi",
+     "tip": "hesap_standardi",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "hesap_tarihi",
+     "tip": "date",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "atik_gaz_tesisati_turu",
+     "tip": "varchar(80)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "guzergah",
+     "tip": "guzergah",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "hava_temini",
+     "tip": "varchar(100)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "kurulum_odasi",
+     "tip": "varchar(100)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "agiz_tipi",
+     "tip": "varchar(80)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "agiz_zeta",
+     "tip": "numeric(5,2)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "mekan",
+     "tip": "varchar(50)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "rakim",
+     "tip": "numeric(6,1)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "guvenlik_se",
+     "tip": "numeric(3,2)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "duzeltme_sh",
+     "tip": "numeric(3,2)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "t_baca_agzi",
+     "tip": "numeric(4,1)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "t_disarida",
+     "tip": "numeric(4,1)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "t_isitilmayan",
+     "tip": "numeric(4,1)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "t_sicak_alan",
+     "tip": "numeric(4,1)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "t_cevre_havasi",
+     "tip": "numeric(4,1)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "isletme_turu",
+     "tip": "varchar(80)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "genel_sonuc",
+     "tip": "kontrol_sonucu",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "uyarilar",
+     "tip": "text",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "cekis_yuk_degeri": {
+   "ad": "cekis_yuk_degeri",
+   "kolonlar": [
+    {
+     "ad": "hesap_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": true,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "yuk_durumu",
+     "tip": "yuk_durumu",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "nominal_guc_kw",
+     "tip": "numeric(8,2)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "nominal_guc_kcal_h",
+     "tip": "numeric(12,2)",
+     "bos": true,
+     "hesaplanan": true,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "atesleme_guc_kw",
+     "tip": "numeric(8,2)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "co2_orani",
+     "tip": "numeric(4,2)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "atik_gaz_debisi",
+     "tip": "numeric(8,2)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "yanma_havasi_debisi",
+     "tip": "numeric(8,2)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "hava_ihtiyaci",
+     "tip": "numeric(8,2)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "atik_gaz_sicakligi",
+     "tip": "numeric(5,1)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "azami_sevk_basinci",
+     "tip": "numeric(6,1)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "gercek_sevk_basinci",
+     "tip": "numeric(6,1)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "basinc_sarti",
+     "tip": "numeric(6,2)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "basinc_uygun",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "negatif_basinc",
+     "tip": "numeric(6,2)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "negatif_basinc_uygun",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "sicaklik_farki",
+     "tip": "numeric(5,1)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "sicaklik_uygun",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "atik_gaz_hizi",
+     "tip": "numeric(5,2)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "ek_dosya": {
+   "ad": "ek_dosya",
+   "kolonlar": [
+    {
+     "ad": "dosya_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "kontrol_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "dosya_turu",
+     "tip": "dosya_turu",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "dosya_adi",
+     "tip": "varchar(255)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "dosya_yolu",
+     "tip": "varchar(500)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": true
+    },
+    {
+     "ad": "boyut_bayt",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "sha256_ozeti",
+     "tip": "char(64)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "yukleyen_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "yuklenme_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "eposta_kaydi": {
+   "ad": "eposta_kaydi",
+   "kolonlar": [
+    {
+     "ad": "eposta_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "baca_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "personel_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "alici_adresi",
+     "tip": "varchar(120)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "konu",
+     "tip": "varchar(200)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "tur",
+     "tip": "varchar(20)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "planlanan_vade",
+     "tip": "date",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "durum",
+     "tip": "eposta_durumu",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "deneme_sayisi",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "hata_mesaji",
+     "tip": "text",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "gonderim_zamani",
+     "tip": "timestamptz",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "olusturma_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "esitleme_kaydi": {
+   "ad": "esitleme_kaydi",
+   "kolonlar": [
+    {
+     "ad": "esitleme_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "kullanici_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "kontrol_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "istemci_kimligi",
+     "tip": "uuid",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": true
+    },
+    {
+     "ad": "sonuc",
+     "tip": "esitleme_sonucu",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "mesaj",
+     "tip": "text",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "cihaz_bilgisi",
+     "tip": "varchar(100)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "istemci_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "sunucu_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "firma": {
+   "ad": "firma",
+   "kolonlar": [
+    {
+     "ad": "firma_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "unvan",
+     "tip": "varchar(200)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "unvan_normalize",
+     "tip": "varchar(200)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": true
+    },
+    {
+     "ad": "firma_turu",
+     "tip": "firma_turu",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "vergi_no",
+     "tip": "varchar(10)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": true
+    },
+    {
+     "ad": "telefon",
+     "tip": "varchar(20)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "eposta",
+     "tip": "varchar(120)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "adres",
+     "tip": "text",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "aktif_mi",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "olusturma_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "guncelleme_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "hat_direnc_unsuru": {
+   "ad": "hat_direnc_unsuru",
+   "kolonlar": [
+    {
+     "ad": "direnc_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "hat_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "unsur_tipi",
+     "tip": "direnc_tipi",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "adet",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "aciklama",
+     "tip": "varchar(100)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "il": {
+   "ad": "il",
+   "kolonlar": [
+    {
+     "ad": "il_id",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "il_adi",
+     "tip": "varchar(30)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": true
+    }
+   ]
+  },
+  "ilce": {
+   "ad": "ilce",
+   "kolonlar": [
+    {
+     "ad": "ilce_id",
+     "tip": "integer",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "il_id",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "ilce_adi",
+     "tip": "varchar(50)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "islem_logu": {
+   "ad": "islem_logu",
+   "kolonlar": [
+    {
+     "ad": "log_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "tablo_adi",
+     "tip": "varchar(63)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "kayit_anahtari",
+     "tip": "varchar(100)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "islem_turu",
+     "tip": "islem_turu",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "eski_deger",
+     "tip": "jsonb",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "yeni_deger",
+     "tip": "jsonb",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "kullanici_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "islem_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "kontrol": {
+   "ad": "kontrol",
+   "kolonlar": [
+    {
+     "ad": "kontrol_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "baca_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "musteri_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "kontrol_turu",
+     "tip": "kontrol_turu",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "onceki_kontrol_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "talep_kaynagi",
+     "tip": "talep_kaynagi",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "talep_eden_firma_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "talep_tarihi",
+     "tip": "date",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "muayene_tarihi",
+     "tip": "date",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "yapan_personel_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "onaylayan_personel_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "sonuc",
+     "tip": "kontrol_sonucu",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "sonuc_aciklamasi",
+     "tip": "text",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "durum",
+     "tip": "kontrol_durumu",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "revizyon_mu",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "istemci_kimligi",
+     "tip": "uuid",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": true
+    },
+    {
+     "ad": "surum",
+     "tip": "integer",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "olusturan_kullanici_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "olusturma_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "guncelleme_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "kontrol_madde_sonucu": {
+   "ad": "kontrol_madde_sonucu",
+   "kolonlar": [
+    {
+     "ad": "kontrol_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": true,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "madde_id",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": true,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "sonuc",
+     "tip": "madde_sonucu",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "aciklama",
+     "tip": "varchar(250)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "kontrol_maddesi": {
+   "ad": "kontrol_maddesi",
+   "kolonlar": [
+    {
+     "ad": "madde_id",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "sira_no",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "madde_metni",
+     "tip": "varchar(250)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "madde_grubu",
+     "tip": "madde_grubu",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "gecerlilik_baslangic",
+     "tip": "date",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "aktif_mi",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "kontrol_notu": {
+   "ad": "kontrol_notu",
+   "kolonlar": [
+    {
+     "ad": "kayit_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "kontrol_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "not_id",
+     "tip": "smallint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "serbest_metin",
+     "tip": "text",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "sira_no",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "kontrol_standart": {
+   "ad": "kontrol_standart",
+   "kolonlar": [
+    {
+     "ad": "kontrol_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": true,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "standart_id",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": true,
+     "fk": true,
+     "tekil": false
+    }
+   ]
+  },
+  "kullanici": {
+   "ad": "kullanici",
+   "kolonlar": [
+    {
+     "ad": "kullanici_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "auth_kullanici_id",
+     "tip": "uuid",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": true
+    },
+    {
+     "ad": "eposta",
+     "tip": "varchar(120)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": true
+    },
+    {
+     "ad": "personel_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": true
+    },
+    {
+     "ad": "rol",
+     "tip": "kullanici_rol",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "durum",
+     "tip": "kullanici_durum",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "onaylayan_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "onay_zamani",
+     "tip": "timestamptz",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "son_giris_zamani",
+     "tip": "timestamptz",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "aktif_mi",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "olusturma_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "guncelleme_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "musteri": {
+   "ad": "musteri",
+   "kolonlar": [
+    {
+     "ad": "musteri_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "musteri_tipi",
+     "tip": "musteri_tipi",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "ad_unvan",
+     "tip": "varchar(200)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "ad_normalize",
+     "tip": "varchar(200)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "telefon",
+     "tip": "varchar(20)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "eposta",
+     "tip": "varchar(120)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "aktif_mi",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "olusturma_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "guncelleme_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "not_sablonu": {
+   "ad": "not_sablonu",
+   "kolonlar": [
+    {
+     "ad": "not_id",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "not_metni",
+     "tip": "text",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": true
+    },
+    {
+     "ad": "varsayilan_mi",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "aktif_mi",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "personel": {
+   "ad": "personel",
+   "kolonlar": [
+    {
+     "ad": "personel_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "firma_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "ad",
+     "tip": "varchar(50)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "soyad",
+     "tip": "varchar(50)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "unvan",
+     "tip": "varchar(80)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "telefon",
+     "tip": "varchar(20)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "eposta",
+     "tip": "varchar(120)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "myk_seviye",
+     "tip": "myk_seviye",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "myk_belge_no",
+     "tip": "varchar(30)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "myk_belge_gecerlilik",
+     "tip": "date",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "onay_yetkisi",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "aktif_mi",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "olusturma_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "guncelleme_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "rapor": {
+   "ad": "rapor",
+   "kolonlar": [
+    {
+     "ad": "rapor_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "kontrol_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": true
+    },
+    {
+     "ad": "rapor_no",
+     "tip": "varchar(20)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "rapor_tipi",
+     "tip": "rapor_tipi",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "rapor_tarihi",
+     "tip": "date",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "revizyon_no",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "onceki_rapor_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "durum",
+     "tip": "rapor_durumu",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "onay_zamani",
+     "tip": "timestamptz",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "veri_goruntusu",
+     "tip": "jsonb",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "dogrulama_kodu",
+     "tip": "varchar(64)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": true
+    },
+    {
+     "ad": "kaynak",
+     "tip": "rapor_kaynagi",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "imzali_pdf_dosya_id",
+     "tip": "bigint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "surum",
+     "tip": "integer",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "olusturma_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "guncelleme_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "rapor_numara_sayaci": {
+   "ad": "rapor_numara_sayaci",
+   "kolonlar": [
+    {
+     "ad": "rapor_tipi",
+     "tip": "rapor_tipi",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "yil",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "son_sira",
+     "tip": "integer",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "sistem_parametresi": {
+   "ad": "sistem_parametresi",
+   "kolonlar": [
+    {
+     "ad": "parametre_adi",
+     "tip": "varchar(50)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "deger",
+     "tip": "varchar(100)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "veri_tipi",
+     "tip": "parametre_tipi",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "aciklama",
+     "tip": "varchar(250)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "guncelleme_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "sizdirmazlik_testi": {
+   "ad": "sizdirmazlik_testi",
+   "kolonlar": [
+    {
+     "ad": "test_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "kontrol_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": true
+    },
+    {
+     "ad": "cihaz_marka",
+     "tip": "varchar(80)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "cihaz_model",
+     "tip": "varchar(80)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "cihaz_seri_no",
+     "tip": "varchar(50)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "kalibrasyon_tarihi",
+     "tip": "date",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "test_yontemi",
+     "tip": "varchar(80)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "test_basinci",
+     "tip": "numeric(7,1)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "baca_capi",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "test_uzunlugu",
+     "tip": "numeric(6,2)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "kacak_birimi",
+     "tip": "kacak_birimi",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "izin_verilen_kacak",
+     "tip": "numeric(8,3)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "olculen_kacak",
+     "tip": "numeric(8,3)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "sonuc",
+     "tip": "varchar(10)",
+     "bos": true,
+     "hesaplanan": true,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "standart": {
+   "ad": "standart",
+   "kolonlar": [
+    {
+     "ad": "standart_id",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "standart_kodu",
+     "tip": "varchar(40)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": true
+    },
+    {
+     "ad": "standart_adi",
+     "tip": "varchar(250)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "proje_varsayilan",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "montaj_varsayilan",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "periyodik_varsayilan",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "sizdirmazlik_varsayilan",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "aktif_mi",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
+  "yakici_cihaz": {
+   "ad": "yakici_cihaz",
+   "kolonlar": [
+    {
+     "ad": "cihaz_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "baca_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "marka",
+     "tip": "varchar(80)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "model",
+     "tip": "varchar(80)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "yakit_turu",
+     "tip": "yakit_turu",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "isil_guc_deger",
+     "tip": "numeric(10,2)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "isil_guc_birim",
+     "tip": "isil_guc_birim",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "isil_guc_kcal_h",
+     "tip": "numeric(12,2)",
+     "bos": true,
+     "hesaplanan": true,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "atik_gaz_sicakligi",
+     "tip": "numeric(5,1)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "cikis_capi",
+     "tip": "smallint",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "cihaz_sayisi",
+     "tip": "smallint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "brulor_tipi",
+     "tip": "brulor_tipi",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": true,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "seri_no",
+     "tip": "varchar(50)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "ilave_bilgi",
+     "tip": "text",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "saft_olculeri",
+     "tip": "varchar(50)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "aktif_mi",
+     "tip": "boolean",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "olusturma_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "guncelleme_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  }
+ },
+ "iliskiler": [
+  {
+   "ad": "aktarim_kaydi_kullanici_id_fkey",
+   "cocuk": "aktarim_kaydi",
+   "kolon": "kullanici_id",
+   "ebeveyn": "kullanici",
+   "hedef_kolon": "kullanici_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "aktarim_satiri_aktarim_id_fkey",
+   "cocuk": "aktarim_satiri",
+   "kolon": "aktarim_id",
+   "ebeveyn": "aktarim_kaydi",
+   "hedef_kolon": "aktarim_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "aktarim_satiri_bina_id_fkey",
+   "cocuk": "aktarim_satiri",
+   "kolon": "bina_id",
+   "ebeveyn": "bina",
+   "hedef_kolon": "bina_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "aktarim_satiri_olusturulan_kontrol_id_fkey",
+   "cocuk": "aktarim_satiri",
+   "kolon": "olusturulan_kontrol_id",
+   "ebeveyn": "kontrol",
+   "hedef_kolon": "kontrol_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "baca_bina_id_fkey",
+   "cocuk": "baca",
+   "kolon": "bina_id",
+   "ebeveyn": "bina",
+   "hedef_kolon": "bina_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "baca_imalatci_firma_id_fkey",
+   "cocuk": "baca",
+   "kolon": "imalatci_firma_id",
+   "ebeveyn": "firma",
+   "hedef_kolon": "firma_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "baca_montajci_firma_id_fkey",
+   "cocuk": "baca",
+   "kolon": "montajci_firma_id",
+   "ebeveyn": "firma",
+   "hedef_kolon": "firma_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "baca_myk3_personel_id_fkey",
+   "cocuk": "baca",
+   "kolon": "myk3_personel_id",
+   "ebeveyn": "personel",
+   "hedef_kolon": "personel_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "baca_myk4_personel_id_fkey",
+   "cocuk": "baca",
+   "kolon": "myk4_personel_id",
+   "ebeveyn": "personel",
+   "hedef_kolon": "personel_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "baca_hatti_baca_id_fkey",
+   "cocuk": "baca_hatti",
+   "kolon": "baca_id",
+   "ebeveyn": "baca",
+   "hedef_kolon": "baca_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "baca_hatti_uretici_firma_id_fkey",
+   "cocuk": "baca_hatti",
+   "kolon": "uretici_firma_id",
+   "ebeveyn": "firma",
+   "hedef_kolon": "firma_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "bina_ilce_id_fkey",
+   "cocuk": "bina",
+   "kolon": "ilce_id",
+   "ebeveyn": "ilce",
+   "hedef_kolon": "ilce_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "cekis_hesabi_kontrol_id_fkey",
+   "cocuk": "cekis_hesabi",
+   "kolon": "kontrol_id",
+   "ebeveyn": "kontrol",
+   "hedef_kolon": "kontrol_id",
+   "zorunlu": true,
+   "tekil": true,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "cekis_yuk_degeri_hesap_id_fkey",
+   "cocuk": "cekis_yuk_degeri",
+   "kolon": "hesap_id",
+   "ebeveyn": "cekis_hesabi",
+   "hedef_kolon": "hesap_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "ek_dosya_kontrol_id_fkey",
+   "cocuk": "ek_dosya",
+   "kolon": "kontrol_id",
+   "ebeveyn": "kontrol",
+   "hedef_kolon": "kontrol_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "ek_dosya_yukleyen_id_fkey",
+   "cocuk": "ek_dosya",
+   "kolon": "yukleyen_id",
+   "ebeveyn": "kullanici",
+   "hedef_kolon": "kullanici_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "eposta_kaydi_baca_id_fkey",
+   "cocuk": "eposta_kaydi",
+   "kolon": "baca_id",
+   "ebeveyn": "baca",
+   "hedef_kolon": "baca_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "eposta_kaydi_personel_id_fkey",
+   "cocuk": "eposta_kaydi",
+   "kolon": "personel_id",
+   "ebeveyn": "personel",
+   "hedef_kolon": "personel_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "esitleme_kaydi_kontrol_id_fkey",
+   "cocuk": "esitleme_kaydi",
+   "kolon": "kontrol_id",
+   "ebeveyn": "kontrol",
+   "hedef_kolon": "kontrol_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "esitleme_kaydi_kullanici_id_fkey",
+   "cocuk": "esitleme_kaydi",
+   "kolon": "kullanici_id",
+   "ebeveyn": "kullanici",
+   "hedef_kolon": "kullanici_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "hat_direnc_unsuru_hat_id_fkey",
+   "cocuk": "hat_direnc_unsuru",
+   "kolon": "hat_id",
+   "ebeveyn": "baca_hatti",
+   "hedef_kolon": "hat_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "ilce_il_id_fkey",
+   "cocuk": "ilce",
+   "kolon": "il_id",
+   "ebeveyn": "il",
+   "hedef_kolon": "il_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "islem_logu_kullanici_id_fkey",
+   "cocuk": "islem_logu",
+   "kolon": "kullanici_id",
+   "ebeveyn": "kullanici",
+   "hedef_kolon": "kullanici_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "SET NULL"
+  },
+  {
+   "ad": "kontrol_baca_id_fkey",
+   "cocuk": "kontrol",
+   "kolon": "baca_id",
+   "ebeveyn": "baca",
+   "hedef_kolon": "baca_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "kontrol_musteri_id_fkey",
+   "cocuk": "kontrol",
+   "kolon": "musteri_id",
+   "ebeveyn": "musteri",
+   "hedef_kolon": "musteri_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "kontrol_olusturan_kullanici_id_fkey",
+   "cocuk": "kontrol",
+   "kolon": "olusturan_kullanici_id",
+   "ebeveyn": "kullanici",
+   "hedef_kolon": "kullanici_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "kontrol_onaylayan_personel_id_fkey",
+   "cocuk": "kontrol",
+   "kolon": "onaylayan_personel_id",
+   "ebeveyn": "personel",
+   "hedef_kolon": "personel_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "kontrol_onceki_kontrol_id_fkey",
+   "cocuk": "kontrol",
+   "kolon": "onceki_kontrol_id",
+   "ebeveyn": "kontrol",
+   "hedef_kolon": "kontrol_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "kontrol_talep_eden_firma_id_fkey",
+   "cocuk": "kontrol",
+   "kolon": "talep_eden_firma_id",
+   "ebeveyn": "firma",
+   "hedef_kolon": "firma_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "kontrol_yapan_personel_id_fkey",
+   "cocuk": "kontrol",
+   "kolon": "yapan_personel_id",
+   "ebeveyn": "personel",
+   "hedef_kolon": "personel_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "kontrol_madde_sonucu_kontrol_id_fkey",
+   "cocuk": "kontrol_madde_sonucu",
+   "kolon": "kontrol_id",
+   "ebeveyn": "kontrol",
+   "hedef_kolon": "kontrol_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "kontrol_madde_sonucu_madde_id_fkey",
+   "cocuk": "kontrol_madde_sonucu",
+   "kolon": "madde_id",
+   "ebeveyn": "kontrol_maddesi",
+   "hedef_kolon": "madde_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "kontrol_notu_kontrol_id_fkey",
+   "cocuk": "kontrol_notu",
+   "kolon": "kontrol_id",
+   "ebeveyn": "kontrol",
+   "hedef_kolon": "kontrol_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "kontrol_notu_not_id_fkey",
+   "cocuk": "kontrol_notu",
+   "kolon": "not_id",
+   "ebeveyn": "not_sablonu",
+   "hedef_kolon": "not_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "kontrol_standart_kontrol_id_fkey",
+   "cocuk": "kontrol_standart",
+   "kolon": "kontrol_id",
+   "ebeveyn": "kontrol",
+   "hedef_kolon": "kontrol_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "kontrol_standart_standart_id_fkey",
+   "cocuk": "kontrol_standart",
+   "kolon": "standart_id",
+   "ebeveyn": "standart",
+   "hedef_kolon": "standart_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "kullanici_onaylayan_id_fkey",
+   "cocuk": "kullanici",
+   "kolon": "onaylayan_id",
+   "ebeveyn": "kullanici",
+   "hedef_kolon": "kullanici_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "kullanici_personel_id_fkey",
+   "cocuk": "kullanici",
+   "kolon": "personel_id",
+   "ebeveyn": "personel",
+   "hedef_kolon": "personel_id",
+   "zorunlu": false,
+   "tekil": true,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "personel_firma_id_fkey",
+   "cocuk": "personel",
+   "kolon": "firma_id",
+   "ebeveyn": "firma",
+   "hedef_kolon": "firma_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "rapor_imzali_pdf_dosya_id_fkey",
+   "cocuk": "rapor",
+   "kolon": "imzali_pdf_dosya_id",
+   "ebeveyn": "ek_dosya",
+   "hedef_kolon": "dosya_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "rapor_kontrol_id_fkey",
+   "cocuk": "rapor",
+   "kolon": "kontrol_id",
+   "ebeveyn": "kontrol",
+   "hedef_kolon": "kontrol_id",
+   "zorunlu": true,
+   "tekil": true,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "rapor_onceki_rapor_id_fkey",
+   "cocuk": "rapor",
+   "kolon": "onceki_rapor_id",
+   "ebeveyn": "rapor",
+   "hedef_kolon": "rapor_id",
+   "zorunlu": false,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "sizdirmazlik_testi_kontrol_id_fkey",
+   "cocuk": "sizdirmazlik_testi",
+   "kolon": "kontrol_id",
+   "ebeveyn": "kontrol",
+   "hedef_kolon": "kontrol_id",
+   "zorunlu": true,
+   "tekil": true,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "yakici_cihaz_baca_id_fkey",
+   "cocuk": "yakici_cihaz",
+   "kolon": "baca_id",
+   "ebeveyn": "baca",
+   "hedef_kolon": "baca_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  }
+ ],
+ "bilesikTekil": [
+  {
+   "tablo": "aktarim_satiri",
+   "kolonlar": [
+    "aktarim_id",
+    "satir_no"
+   ],
+   "ad": "uq_aktarim_satir"
+  },
+  {
+   "tablo": "bina",
+   "kolonlar": [
+    "ilce_id",
+    "adres_normalize"
+   ],
+   "ad": "uq_bina_ilce_adres"
+  },
+  {
+   "tablo": "eposta_kaydi",
+   "kolonlar": [
+    "baca_id",
+    "personel_id",
+    "planlanan_vade"
+   ],
+   "ad": "uq_eposta_vade"
+  },
+  {
+   "tablo": "hat_direnc_unsuru",
+   "kolonlar": [
+    "hat_id",
+    "unsur_tipi"
+   ],
+   "ad": "uq_direnc_hat_tip"
+  },
+  {
+   "tablo": "ilce",
+   "kolonlar": [
+    "il_id",
+    "ilce_adi"
+   ],
+   "ad": "ilce_il_id_ilce_adi_key"
+  },
+  {
+   "tablo": "kontrol_notu",
+   "kolonlar": [
+    "kontrol_id",
+    "sira_no"
+   ],
+   "ad": "uq_not_sira"
+  },
+  {
+   "tablo": "rapor",
+   "kolonlar": [
+    "rapor_no",
+    "revizyon_no"
+   ],
+   "ad": "uq_rapor_no_rev"
+  }
+ ]
+}

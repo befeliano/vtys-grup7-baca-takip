@@ -1,0 +1,4 @@
+{
+  "type": "module",
+  "description": "web/js altındaki dosyalar ES modülüdür; node:test bu dosyaları doğrudan içe aktarabilsin diye."
+}
