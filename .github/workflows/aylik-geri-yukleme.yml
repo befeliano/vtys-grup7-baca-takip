@@ -1,0 +1,85 @@
+name: Aylık geri yükleme denemesi
+
+on:
+  schedule:
+    - cron: "17 2 1 * *"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+
+jobs:
+  geri-yukle:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: deneme
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DB_URL: postgresql://postgres:deneme@localhost:5432/postgres
+      YEDEK_PAROLASI: ${{ secrets.YEDEK_PAROLASI }}
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Son yedeği indir
+        run: |
+          RUN_ID=$(gh run list --repo "$GITHUB_REPOSITORY" \
+              --workflow gunluk-yedek-v1.2.yml --status success --limit 1 \
+              --json databaseId --jq '.[0].databaseId')
+          echo "İndirilen çalışma: $RUN_ID"
+          YEDEK_ZAMANI=$(gh run view "$RUN_ID" --repo "$GITHUB_REPOSITORY" --json createdAt --jq '.createdAt')
+          YAS_SAAT=$(( ( $(date +%s) - $(date -d "$YEDEK_ZAMANI" +%s) ) / 3600 ))
+          echo "Yedek $YAS_SAAT saat önce alınmış"
+          if [ "$YAS_SAAT" -gt 48 ]; then
+            echo "::error::Son başarılı yedek 2 günden eski, günlük yedek çalışmıyor olabilir."
+            exit 1
+          fi
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --dir yedek
+          ls -R yedek
+
+      - name: Deşifre et
+        run: |
+          YEDEK_GPG=$(find yedek -name 'yedek-*.dump.gpg')
+          SAYIM_GPG=$(find yedek -name 'sayim-*.txt.gpg')
+          printf '%s' "$YEDEK_PAROLASI" | gpg --batch --yes \
+            --pinentry-mode loopback --passphrase-fd 0 \
+            --output yedek.dump --decrypt "$YEDEK_GPG"
+          printf '%s' "$YEDEK_PAROLASI" | gpg --batch --yes \
+            --pinentry-mode loopback --passphrase-fd 0 \
+            --output sayim.txt --decrypt "$SAYIM_GPG"
+          ls -lh yedek.dump sayim.txt
+          cat sayim.txt
+
+      - name: Yedeği geri yükle
+        run: |
+          docker run --rm -i --network host postgres:17 \
+            pg_restore --dbname "$DB_URL" \
+            --no-owner --no-privileges --exit-on-error \
+            < yedek.dump
+          docker run --rm --network host postgres:17 \
+            psql "$DB_URL" -v ON_ERROR_STOP=1 -c "\dt"
+
+      - name: Say ve karşılaştır
+        run: |
+          docker run --rm --network host postgres:17 psql "$DB_URL" -v ON_ERROR_STOP=1 -At -c "
+          SELECT table_name,
+                  (xpath('/row/n/text()',
+                  query_to_xml(format('SELECT count(*) AS n FROM public.%I',table_name),
+                                false, true, '')))[1]::text
+          FROM information_schema.tables
+          WHERE  table_schema = 'public' AND table_type = 'BASE TABLE'
+          ORDER BY table_name;" > sayim-geri.txt
+          cat sayim-geri.txt
+          test -s sayim.txt
+          diff sayim.txt sayim-geri.txt
+          echo "Sayımlar tutarlı, geri yükleme başarılı."
