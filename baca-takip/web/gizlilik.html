@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gizlilik ve Kişisel Verilerin Korunması – Baca Takip</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Gizlilik ve Kişisel Verilerin Korunması</h1>
+
+    <h2>1. Veri sorumlusu</h2>
+    <p>Bu sistemde işlenen kişisel verilerin sorumlusu Adil Muayene Kontrol ve Eğitim Hizmetleri firmasıdır. Adres: [ADRES – FİRMA ONAYI BEKLENİYOR]. İletişim: [E-POSTA – FİRMA ONAYI BEKLENİYOR].</p>
+
+    <h2>2. İşlenen kişisel veriler</h2>
+    <p>Bu sistemde işlenen kişisel veriler şunlardır:</p>
+    <ul>
+      <li>Sistem kullanıcıları: Google hesabından alınan ad, e-posta adresi ve hesap kimliği</li>
+      <li>Müşteriler: ad/unvan, telefon, e-posta, uygulama adresi</li>
+      <li>Personel: ad, soyad, unvan, iletişim bilgileri, MYK belge bilgileri</li>
+      <li>İşlem kayıtları: kimin, ne zaman, hangi kaydı değiştirdiği</li>
+      <li>Hatırlatma e-postası kayıtları: hatırlatma e-postasının gönderildiği kişi, e-posta adresi, gönderim zamanı ve durumu</li>
+      <li>Çevrimdışı eşitleme kayıtları: çevrimdışı kaydedilen verinin hangi kullanıcı ve cihazdan, ne zaman gönderildiği</li>
+    </ul>
+    <p>TC kimlik numarası, işleme amaçları için gerekli olmadığından toplanmaz.</p>
+
+    <h2>3. İşleme amaçları</h2>
+    <p>Kişisel veriler yalnızca aşağıdaki amaçlarla işlenir:</p>
+    <ul>
+      <li>Baca proje, montaj, periyodik kontrol ve sızdırmazlık test raporlarının hazırlanması, onaylanması ve saklanması</li>
+      <li>Raporların geçerliliğinin doğrulanabilmesi ve geçmiş kontrollerin sorgulanabilmesi</li>
+      <li>Montajı ve muayeneyi yapan personelin mesleki yeterliliğinin (MYK belgesi ve geçerlilik tarihi) doğrulanması</li>
+      <li>Sisteme giriş yapan kullanıcıların kimliğinin doğrulanması ve yetkilerine göre erişimin sınırlandırılması</li>
+      <li>Periyodik kontrol tarihi yaklaşan bacalar için ilgili personele hatırlatma e-postası gönderilmesi</li>
+      <li>İnternet bağlantısı olmadan sahada girilen kayıtların veri kaybı olmadan sisteme aktarılması</li>
+      <li>Verilerde yapılan değişikliklerin kim tarafından ve ne zaman yapıldığının izlenebilmesi, kayıtların güvenliğinin sağlanması</li>
+    </ul>
+
+    <h2>4. Hukuki sebep</h2>
+    <p><strong>[HUKUKİ SEBEPLER FİRMA TARAFINDAN DOĞRULANACAKTIR]</strong></p>
+    <p>Kişisel veriler, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 5. maddesinin 2. fıkrasında sayılan aşağıdaki hukuki sebeplere dayanılarak işlenir:</p>
+    <ul>
+      <li>Bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (md. 5/2-c): baca muayene hizmetinin verilmesi ve raporların düzenlenmesi için müşteri ve bina bilgilerinin işlenmesi</li>
+      <li>Veri sorumlusunun hukuki yükümlülüğünü yerine getirebilmesi için zorunlu olması (md. 5/2-ç): ilgili standartlar ve mevzuat gereği muayene raporlarının düzenlenmesi, saklanması ve muayeneyi yapan personelin mesleki yeterliliğinin belgelenmesi</li>
+      <li>İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla, veri sorumlusunun meşru menfaatleri için zorunlu olması (md. 5/2-f): sisteme erişimin yetkilendirilmesi, işlem kayıtlarının tutulması, veri güvenliğinin sağlanması ve sahada girilen kayıtların kaybolmadan aktarılması</li>
+    </ul>
+
+    <h2>5. Aktarım ve saklama yeri</h2>
+    <p>Kişisel veriler, sistemin çalışması için hizmet alınan aşağıdaki sağlayıcıların sunucularında işlenir ve saklanır:</p>
+    <ul>
+      <li><strong>Supabase:</strong> veri tabanı, kimlik doğrulama, ek dosyaların saklanması ve e-posta gönderen sunucu fonksiyonu için kullanılır. İşlediği veriler: sistemdeki bütün kişisel veriler.</li>
+      <li><strong>GitHub:</strong> kaynak kodun sürümlenmesi ve günlük veri tabanı yedeğinin 30 gün saklanması için kullanılır. İşlediği veriler: yedeklerde veri tabanının tam kopyası.</li>
+      <li><strong>Google:</strong> kullanıcıların Google hesabıyla sisteme giriş yapması için kullanılır. İşlediği veriler: ad, e-posta adresi, hesap kimliği.</li>
+      <li><strong>Cloudflare Pages:</strong> web uygulamasının internette yayınlanması için kullanılır. İşlediği veriler: ziyaretçilerin IP adresi ve tarayıcı bilgisi; veri tabanındaki verilere erişimi yoktur.</li>
+      <li><strong>Brevo:</strong> periyodik kontrol hatırlatma e-postalarının gönderilmesi için kullanılır. İşlediği veriler: alıcının adı ve e-posta adresi, e-postanın içeriği.</li>
+    </ul>
+    <p>Toplanan veriler üçüncü kişilere satılmaz ve reklam ya da pazarlama amacıyla kullanılmaz.</p>
+    <p>Bu sağlayıcıların sunucuları Türkiye dışında bulunduğundan kişisel veriler yurt dışına aktarılmaktadır. Aktarım, 6698 sayılı Kanun'un 9. maddesine uygun olarak yapılır.</p>
+    <p><strong>[YURT DIŞINA AKTARIM DAYANAĞI – FİRMA TARAFINDAN BELİRLENECEKTİR]</strong></p>
+
+
+    <h2>6. Saklama süresi</h2>
+    <p>Kişisel veriler, işleme amacının gerektirdiği süre boyunca saklanır:</p>
+    <ul>
+      <li>Muayene raporları ve bağlı kayıtlar: raporlar resmi belge niteliğinde olduğundan değiştirilmez ve ilgili mevzuatın öngördüğü süre boyunca saklanır. <strong>[SAKLAMA SÜRESİ – FİRMA TARAFINDAN BELİRLENECEKTİR]</strong></li>
+      <li>Kullanıcı hesapları: silinmez, gerektiğinde pasif duruma alınır. Pasif hesap sisteme erişemez.</li>
+      <li>Veri tabanı yedekleri: 30 gün saklanır, ardından silinir.</li>
+      <li>İşlem, e-posta ve eşitleme kayıtları: <strong>[SAKLAMA SÜRESİ – FİRMA TARAFINDAN BELİRLENECEKTİR]</strong></li>
+    </ul>
+    <p>Saklama süresi dolan veriler silinir, yok edilir veya anonim hâle getirilir.</p>
+
+    <h2>7. Güvenlik</h2>
+    <p>Kişisel verilerin korunması için aşağıdaki önlemler alınmıştır:</p>
+    <ul>
+      <li>Sisteme yalnızca yönetici tarafından onaylanmış kullanıcılar erişebilir; her kullanıcı yalnızca rolünün izin verdiği verileri görebilir.</li>
+      <li>Kullanıcı parolaları sistemde tutulmaz; giriş Google hesabıyla yapılır.</li>
+      <li>Sistemle yapılan tüm bağlantılar şifrelidir.</li>
+      <li>Verilerde yapılan her değişiklik, işlemi yapan kişi ve zamanla birlikte kayıt altına alınır; bu kayıtlar değiştirilemez ve yalnızca yöneticiler tarafından görüntülenebilir.</li>
+      <li>Onaylanmış raporlar değiştirilemez ve silinemez.</li>
+      <li>Veri tabanının her gün yedeği alınır.</li>
+      <li>Herkese açık rapor doğrulama sayfası kişisel veri ve açık adres göstermez.</li>
+    </ul>
+
+    <h2>8. Haklarınız</h2>
+    <p>6698 sayılı Kanun'un 11. maddesi uyarınca veri sorumlusuna başvurarak aşağıdaki haklarınızı kullanabilirsiniz:</p>
+    <ol>
+      <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme</li>
+      <li>İşlenmişse buna ilişkin bilgi talep etme</li>
+      <li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme</li>
+      <li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme</li>
+      <li>Eksik veya yanlış işlenmişse düzeltilmesini isteme</li>
+      <li>Kanun'un 7. maddesindeki şartlar çerçevesinde silinmesini veya yok edilmesini isteme</li>
+      <li>Düzeltme, silme veya yok etme işlemlerinin verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme</li>
+      <li>Yalnızca otomatik sistemlerle analiz edilmesi sonucunda aleyhinize bir sonuç çıkmasına itiraz etme</li>
+      <li>Kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme</li>
+    </ol>
+    <p>Mevzuat gereği saklanması zorunlu olan raporlara ilişkin silme talepleri, saklama süresi sona ermeden yerine getirilemeyebilir.</p>
+    <p>Başvurularınızı 1. bölümdeki iletişim bilgileri üzerinden yazılı olarak iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz olarak sonuçlandırılır. <strong>[BAŞVURU YÖNTEMİ – FİRMA TARAFINDAN BELİRLENECEKTİR]</strong></p>
+
+    <h2>9. Tarayıcı depolaması</h2>
+    <p>Uygulama reklam veya izleme amaçlı çerez kullanmaz. Tarayıcıda yalnızca aşağıdaki bilgiler saklanır:</p>
+    <ul>
+      <li>Oturum bilgisi: giriş yapan kullanıcının oturumunu sürdürmek için</li>
+      <li>Uygulama dosyaları: uygulamanın internet bağlantısı olmadan da açılabilmesi için</li>
+      <li>Çevrimdışı taslaklar: internet bağlantısı yokken girilen muayene kayıtları, sunucuya gönderilene kadar cihazda saklanır</li>
+    </ul>
+    <p>Ortak kullanılan cihazlarda işiniz bittiğinde oturumu kapatmanız önerilir.</p>
+
+    <p>Son güncelleme: 03.12.2026</p>
+  </main>
+</body>
+</html>
