@@ -34,7 +34,7 @@ jobs:
       - name: Son yedeği indir
         run: |
           RUN_ID=$(gh run list --repo "$GITHUB_REPOSITORY" \
-              --workflow gunluk-yedek-v1.2.yml --status success --limit 1 \
+              --workflow gunluk-yedek.yml --status success --limit 1 \
               --json databaseId --jq '.[0].databaseId')
           echo "İndirilen çalışma: $RUN_ID"
           YEDEK_ZAMANI=$(gh run view "$RUN_ID" --repo "$GITHUB_REPOSITORY" --json createdAt --jq '.createdAt')
