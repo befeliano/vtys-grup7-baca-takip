@@ -213,3 +213,11 @@ const demoIstendi = new URLSearchParams(location.search).has('demo');
 const gercek = !demoIstendi && (cfg.mod === 'supabase' || (cfg.mod !== 'demo' && cfg.supabaseUrl && cfg.supabaseAnonKey));
 if (!gercek) return (await import('./demo.js')).demoIstemciOlustur(ilerleme);
 ```
+
+### 6.4.6 Canlı Ortamdan Görüntüler
+
+Aşağıdaki görüntüler 17.12.2026'da https://adilmuayeneyonetim.com adresinden, Google ile giriş yapılmış yönetici hesabıyla alınmıştır. Canlı veri tabanına henüz firma verisi girilmediği için sayaçlar sıfırdır; önceki şekillerdeki dolu ekranlar aynı uygulamanın demo verisiyle çalışan hâlidir. Kullanıcılar ekranında e-posta adresi gizlilik nedeniyle maskelenmiştir.
+
+> Şekil 6.22 Canlı ortamda yönetici paneli (ekran_canli_panel.png)
+> Şekil 6.23 Canlı ortamda kullanıcılar ve onay ekranı; Google ile ilk giren yönetici, sp_ilk_yonetici_ata ile atanmıştır (ekran_canli_kullanicilar.png)
+> Şekil 6.24 Canlı ortamda herkese açık rapor doğrulama; kayıtlı olmayan bir kod için kişisel veri göstermeden "bulunamadı" yanıtı (ekran_canli_dogrulama.png)
