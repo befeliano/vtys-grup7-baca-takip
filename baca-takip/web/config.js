@@ -7,5 +7,5 @@ window.APP_CONFIG = {
   // 'otomatik': url ve anahtar doluysa gerçek mod, değilse demo. 'demo' yazarak zorla demo açılabilir.
   mod: 'otomatik',
   // Raporlardaki QR kodunun işaret edeceği adres; boşsa uygulamanın kendi adresi kullanılır
-  dogrulamaTabanUrl: ''
+  dogrulamaTabanUrl: 'https://adilmuayeneyonetim.com/'
 };
