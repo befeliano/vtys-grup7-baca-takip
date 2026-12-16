@@ -15,6 +15,7 @@ const solPanel = `<section class="giris-sol">
 export async function girisSayfasi(kok, durum) {
   const demo = durum.mod === 'demo';
   kok.innerHTML = `<div class="giris-sayfa">${solPanel}<section class="giris-sag"><div class="giris-kutu yigin">
+    <img class="firma-logo giris-logo" src="assets/adil-logo.png" alt="Adil Muayene Kontrol ve Eğitim">
     <div><h1>Giriş yapın</h1><p class="muted" style="margin:6px 0 0">${demo ? 'Demo modundasınız: rolleri denemek için bir kullanıcı seçin.' : 'Kurumsal Google hesabınızla giriş yapın. İlk girişte yönetici onayı gerekir.'}</p></div>
     <button class="google-btn" id="google">${GOOGLE}<span>Google ile giriş yap</span></button>
     ${demo ? `<div class="satir muted kucuk" style="gap:12px"><hr class="ayrac" style="flex:1;margin:0"><span>veya demo kullanıcısı</span><hr class="ayrac" style="flex:1;margin:0"></div><div id="demo-liste" class="yigin" style="--b:10px"><div class="iskelet"></div><div class="iskelet"></div></div>` : ''}

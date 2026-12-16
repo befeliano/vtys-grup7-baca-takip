@@ -1,1 +1,1 @@
-{"migrasyonlar":["0001_temel.sql","0002_tablolar.sql","0003_dizinler.sql","0004_fonksiyonlar.sql","0005_tetikleyiciler.sql","0006_yordamlar.sql","0007_guvenlik.sql","0008_gorunumler.sql","0009_tanimlar.sql","0010_depolama.sql"],"tohum":"seed.sql","uretim":1796354308492}
+{"taklit":"taklit.txt","migrasyonlar":["0001_temel.txt","0002_tablolar.txt","0003_dizinler.txt","0004_fonksiyonlar.txt","0005_tetikleyiciler.txt","0006_yordamlar.txt","0007_guvenlik.txt","0008_gorunumler.txt","0009_tanimlar.txt","0010_depolama.txt"],"tohum":"seed.txt","uretim":1797443587471}

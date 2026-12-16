@@ -18,7 +18,7 @@ function arsivHtml(r, g, k) {
   const h = g?.ham_veri || {};
   const ALAN = [['il', 'İl'], ['ilce', 'İlçe'], ['mahalle', 'Mahalle'], ['cadde_sokak', 'Cadde/Sokak'], ['dis_kapi_no', 'Dış kapı no'], ['ic_kapi_no', 'İç kapı no'],
     ['bina_adi', 'Bina adı'], ['musteri_adi', 'Müşteri'], ['telefon', 'Telefon'], ['tesisat_no', 'Tesisat no'], ['rapor_tipi', 'Rapor türü'], ['rapor_tarihi', 'Rapor tarihi'], ['sonuc', 'Sonuç']];
-  return `<div class="rapor"><div class="rapor-ust"><div class="kurum"><b>Adil Muayene Kontrol ve Eğitim Hizmetleri</b>Arşiv kaydı</div>
+  return `<div class="rapor"><div class="rapor-ust"><img class="rapor-logo" src="assets/adil-logo.png" alt="Adil Muayene"><div class="kurum"><b>Adil Muayene Kontrol ve Eğitim Hizmetleri</b>Arşiv kaydı</div>
     <div style="text-align:right;font-size:9pt"><div><b>Rapor no:</b> ${esc(r.rapor_no)}</div><div><b>Tarih:</b> ${fmtTarih(r.rapor_tarihi)}</div></div></div>
     <h1>${esc(BASLIKLAR[r.rapor_tipi])}</h1><div style="text-align:center;margin-bottom:3mm">Geçmişte düzenlenmiş raporun sisteme aktarılan özetidir.</div>
     <h2>Aktarılan bilgiler</h2><table>${ALAN.filter(([a]) => h[a] != null && h[a] !== '').map(([a, et]) => satir(et, v(h[a]))).join('')}
@@ -55,7 +55,7 @@ function raporHtml(r, g, taslak) {
   const hatlar = (g.hatlar || []).map(h => `<tr><td>${esc(etiket('hat_tipi', h.hat_tipi))}</td><td>${h.cap} mm</td><td>${fmtSayi(h.etkili_yukseklik)} m</td><td>${fmtSayi(h.toplam_uzunluk)} m</td><td>${v(h.malzeme)}</td>
     <td>${(h.direnc_unsurlari || []).map(d => `${esc(etiket('direnc_tipi', d.unsur_tipi))} ×${d.adet}`).join(', ') || '—'}</td></tr>`).join('');
   return `<div class="rapor">
-    <div class="rapor-ust"><div class="kurum"><b>Adil Muayene Kontrol ve Eğitim Hizmetleri</b>Baca Kontrol Birimi</div><div style="text-align:right;font-size:9pt"><div><b>Rapor no:</b> ${esc(r.rapor_no)}${r.revizyon_no ? ` · Rev.${r.revizyon_no}` : ''}</div><div><b>Tarih:</b> ${fmtTarih(r.rapor_tarihi)}</div></div><div class="qr">${qr}</div></div>
+    <div class="rapor-ust"><img class="rapor-logo" src="assets/adil-logo.png" alt="Adil Muayene"><div class="kurum"><b>Adil Muayene Kontrol ve Eğitim Hizmetleri</b>Baca Kontrol Birimi</div><div style="text-align:right;font-size:9pt"><div><b>Rapor no:</b> ${esc(r.rapor_no)}${r.revizyon_no ? ` · Rev.${r.revizyon_no}` : ''}</div><div><b>Tarih:</b> ${fmtTarih(r.rapor_tarihi)}</div></div><div class="qr">${qr}</div></div>
     <h1>${esc(BASLIKLAR[r.rapor_tipi])}</h1>
     ${taslak ? '<div style="text-align:center;color:#b3372b;font-weight:700;letter-spacing:.1em;margin-bottom:2mm">TASLAK — ONAYLANMAMIŞTIR</div>' : ''}
     <h2>Kontrol bilgileri</h2><table>${satir('Kontrol türü', esc(etiket('kontrol_turu', tur)))}${satir('Muayene tarihi', fmtTarih(kn.muayene_tarihi))}

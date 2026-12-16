@@ -230,3 +230,10 @@ details.kart summary { cursor: pointer; font-weight: 600; }
 .veri-cubuk span { display: block; height: 10px; background: var(--birincil); border-radius: 0 4px 4px 0; }
 .veri-cubuk b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 .yan .etiket.teal { background: var(--lacivert-3); color: #fff; }
+/* Firma logosu (Adil Muayene) */
+.firma-logo { display: block; height: auto; }
+.marka-logo { background: #FBF8F1; padding: 10px 14px; border-bottom: 3px solid #E8A33D; }
+.marka-logo .firma-logo { width: 100%; max-width: 168px; margin: 0 auto; }
+.giris-logo { width: 190px; margin-bottom: 8px; }
+.yukleme-firma { width: 150px; margin: 6px auto 0; opacity: .9; }
+.rapor-logo { height: 46px; width: auto; flex: none; margin-right: 10px; }

@@ -109,10 +109,20 @@ class Sorgu {
   }
 }
 
+// Sunucu dosya yerine hata sayfası (403/404 HTML) gönderirse SQL diye çalıştırılmaz, anlaşılır hata verilir.
+async function sqlIndir(ad) {
+  const r = await fetch(SQL_DIZIN + ad, { cache: 'no-cache' });
+  const metin = r.ok ? await r.text() : '';
+  if (!r.ok || /^\s*</.test(metin)) {
+    throw new Error(`Demo veritabanı dosyası indirilemedi (${ad}, HTTP ${r.status}). Sunucu demo-sql klasörüne erişimi engelliyor olabilir.`);
+  }
+  return metin;
+}
+
 export async function demoIstemciOlustur(ilerleme = () => {}) {
   const parseTarih = v => v;
   const parseZaman = v => { let s = String(v).replace(' ', 'T'); if (/[+-]\d\d$/.test(s)) s += ':00'; return s; };
-  const idx = await (await fetch(SQL_DIZIN + 'index.json', { cache: 'no-cache' })).json();
+  const idx = JSON.parse(await sqlIndir('index.json'));
   if (localStorage.getItem('demo-uretim') !== String(idx.uretim)) {   // SQL değişmiş: eski demo verisi atılır
     ilerleme('Demo veritabanı yenileniyor…', 0.05);
     await new Promise(res => { const r = indexedDB.deleteDatabase('/pglite/baca-takip-demo'); r.onsuccess = r.onerror = r.onblocked = () => res(); });
@@ -127,10 +137,10 @@ export async function demoIstemciOlustur(ilerleme = () => {}) {
 
   const var_ = (await db.query(`select to_regclass('public.kullanici') as t`)).rows[0].t;
   if (!var_) {
-    const tum = ['taklit.sql', ...idx.migrasyonlar, idx.tohum];
+    const tum = [idx.taklit || 'taklit.txt', ...idx.migrasyonlar, idx.tohum];
     for (let i = 0; i < tum.length; i++) {
       ilerleme(`Veritabanı kuruluyor (${i + 1}/${tum.length})…`, 0.15 + 0.8 * (i / tum.length));
-      const sql = await (await fetch(SQL_DIZIN + tum[i], { cache: 'no-cache' })).text();
+      const sql = await sqlIndir(tum[i]);
       try { await db.exec(sql); } catch (e) { throw new Error(`${tum[i]}: ${e.message}`); }
     }
     localStorage.setItem('demo-uretim', String(idx.uretim));

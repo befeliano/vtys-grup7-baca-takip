@@ -35,10 +35,12 @@ const demo = join(web, 'demo-sql');
 rmSync(demo, { recursive: true, force: true });
 mkdirSync(demo, { recursive: true });
 const mig = readdirSync(join(kok, 'supabase/migrations')).filter(f => f.endsWith('.sql')).sort();
-for (const f of mig) cpSync(join(kok, 'supabase/migrations', f), join(demo, f));
-cpSync(join(kok, 'supabase/seed.sql'), join(demo, 'seed.sql'));
-cpSync(join(kok, 'supabase/demo_taklit.sql'), join(demo, 'taklit.sql'));
-writeFileSync(join(demo, 'index.json'), JSON.stringify({ migrasyonlar: mig, tohum: 'seed.sql', uretim: Date.now() }));
+// Dosyalar .txt uzantısıyla yayımlanır: Hostinger gibi barındırma hizmetleri dışarıdan .sql erişimini 403 ile engeller.
+const txt = f => f.replace(/\.sql$/, '.txt');
+for (const f of mig) cpSync(join(kok, 'supabase/migrations', f), join(demo, txt(f)));
+cpSync(join(kok, 'supabase/seed.sql'), join(demo, 'seed.txt'));
+cpSync(join(kok, 'supabase/demo_taklit.sql'), join(demo, 'taklit.txt'));
+writeFileSync(join(demo, 'index.json'), JSON.stringify({ taklit: 'taklit.txt', migrasyonlar: mig.map(txt), tohum: 'seed.txt', uretim: Date.now() }));
 
 // --- yazı tipi (Onest) sunum dosyasından bir kez çıkarılır ---
 const fontCikti = join(web, 'assets/fonts');
