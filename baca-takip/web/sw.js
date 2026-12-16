@@ -1,5 +1,5 @@
 // Service worker: uygulama kabuğunu önbelleğe alır (çevrimdışı açılış). Veri çağrıları (Supabase) önbelleğe alınmaz.
-const SURUM = 'baca-takip-v7';
+const SURUM = 'baca-takip-v8';
 const KABUK = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'css/app.css', 'assets/adil-amblem.png', 'assets/favicon.png', 'assets/adil-logo.png',
   'assets/fonts/onest-latin.woff2', 'assets/fonts/onest-latin-ext.woff2',
   'vendor/supabase.js', 'vendor/xlsx.full.min.js', 'vendor/qrcode.js',

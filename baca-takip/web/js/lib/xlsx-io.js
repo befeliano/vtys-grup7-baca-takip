@@ -53,7 +53,10 @@ export async function dosyaOku(dosya) {
   const buf = await dosya.arrayBuffer();
   let wb;
   if (/\.csv$/i.test(dosya.name) || dosya.type === 'text/csv') {
-    const metin = new TextDecoder('utf-8').decode(buf);   // geçersiz bayt → U+FFFD; sunucu o satırı HATALI kaydeder
+    // VG-111: önce UTF-8 denenir; geçersizse Türkçe Excel'in "CSV" kaydı (Windows-1254) olarak okunur.
+    let metin;
+    try { metin = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+    catch { metin = new TextDecoder('windows-1254').decode(buf); }
     wb = X.read(metin, { type: 'string', cellDates: true, raw: true });
   } else wb = X.read(buf, { type: 'array', cellDates: true });
   const ws = wb.Sheets[wb.SheetNames[0]];

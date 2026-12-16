@@ -7,6 +7,12 @@ import { dosyayaYaz } from './xlsx-io.js';
  * ayar: { kok, kaynak, sutunlar, aramaAlani, aramaIpucu, filtreler:[{alan,etiket,secenekler:[[v,l]],varsayilan}],
  *         sira, artan, limit, git(satir)->hash, bos, disaAktar:{ad, satir(s)->obje}, sorgu: URLSearchParams, ek: q=>q }
  */
+// Aramada adres kısaltmaları, veri tabanındaki adres_kisaltma tablosuyla aynı biçimde açılır ("Cd." → "cadde",
+// "Mah." → atılır); böylece "Atatürk Cd." araması "atatürk cadde" olarak saklanan adresi bulur (VG-82).
+const KISALTMA = { cd: 'cadde', cad: 'cadde', caddesi: 'cadde', sk: 'sokak', sok: 'sokak', sokagi: 'sokak', mah: '', mh: '', mahalle: '', mahallesi: '',
+  bulv: 'bulvar', blv: 'bulvar', bulvari: 'bulvar', apt: 'apartman', apartmani: 'apartman', sitesi: 'site' };
+export const aramaParcalari = q => trSade(q).replace(/[.,:;/]+/g, ' ').split(' ').filter(Boolean).map(p => p in KISALTMA ? KISALTMA[p] : p).filter(Boolean);
+
 export function listeKur(ayar) {
   const { kok, kaynak, sutunlar, aramaAlani = 'ara', limit = 25 } = ayar;
   const durum = { q: '', sayfa: 0, filtre: {} };
@@ -23,7 +29,7 @@ export function listeKur(ayar) {
   const icerik = $('[data-icerik]', kok);
 
   const filtreUygula = q => {
-    if (aramaAlani && durum.q) { const s = trSade(durum.q); s.split(' ').filter(Boolean).forEach(p => { q = q.ilike(aramaAlani, `%${p}%`); }); }
+    if (aramaAlani && durum.q) { aramaParcalari(durum.q).forEach(p => { q = q.ilike(aramaAlani, `%${p}%`); }); }
     for (const [alan, v] of Object.entries(durum.filtre)) if (v !== '' && v != null) q = q.eq(alan, v === 'true' ? true : v === 'false' ? false : v);
     if (ayar.tarih && durum.bas) q = q.gte(ayar.tarih.alan, durum.bas);
     if (ayar.tarih && durum.bit) q = q.lte(ayar.tarih.alan, durum.bit);
@@ -46,7 +52,12 @@ export function listeKur(ayar) {
   $$('[data-aktar]', kok).forEach(b => b.onclick = async () => {
     b.disabled = true;
     try {
-      const { satirlar } = await listeGetir(kaynak, { sec: ayar.sec || '*', filtre: filtreUygula, sira: ayar.sira, artan: ayar.artan ?? false, limit: 5000, sayfa: 0, say: false });
+      // sunucu tek istekte en çok 1000 satır döndürür (Supabase varsayılanı); dışa aktarım sayfa sayfa tamamını alır
+      const satirlar = [];
+      for (let sayfa = 0; sayfa < 100; sayfa++) {
+        const p = await listeGetir(kaynak, { sec: ayar.sec || '*', filtre: filtreUygula, sira: ayar.sira, artan: ayar.artan ?? false, limit: 1000, sayfa, say: false });
+        satirlar.push(...p.satirlar); if (p.satirlar.length < 1000) break;
+      }
       if (!satirlar.length) return toast('Dışa aktarılacak kayıt yok.', 'uyari');
       dosyayaYaz(satirlar.map(ayar.disaAktar.satir), `${ayar.disaAktar.ad}-${new Date().toISOString().slice(0, 10)}`, b.dataset.aktar, ayar.disaAktar.ad);
       toast(`${satirlar.length} kayıt dışa aktarıldı.`, 'basari');

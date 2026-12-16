@@ -499,7 +499,7 @@ returns aktarim_durumu
 language plpgsql security definer set search_path = public, extensions as $$
 declare
   v_kul bigint := fn_yetki_zorunlu('BURO');   -- VG-99: arşiv aktarımını büro yapar
-  v_per bigint := fn_personel_id();
+  v_per bigint := fn_personel_id(); v_yapan bigint;
   v_durum aktarim_durumu := 'BASARILI'; v_hata text; v_bina bigint := p_bina_id; v_skor numeric := null; v_kontrol bigint;
   v_il smallint; v_ilce int; v_musteri bigint; v_baca bigint; v_tur kontrol_turu; v_tip rapor_tipi; v_tarih date; v_muayene date;
   v_ad text; v_tel text; v_sonuc kontrol_sonucu; v_aday record; v_anahtar text; v_ayni numeric; v_uyari numeric;
@@ -622,9 +622,14 @@ begin
         raise exception 'Aynı baca, tür ve tarihte arşiv raporu zaten aktarılmış.';
       end if;
 
+      -- muayeneyi yapan kişi adı sistemdeki personelle eşleşiyorsa kontrol ona yazılır (istatistik ve hatırlatma
+      -- doğru kişiye gitsin); eşleşmezse aktarımı yapan büro personeli kaydedilir, adı ham veride kalır.
+      select coalesce((select p.personel_id from personel p
+                        where fn_ad_normalize(p.ad || ' ' || p.soyad) = fn_ad_normalize(coalesce(p_ham ->> 'muayeneyi_yapan', ''))
+                        order by p.aktif_mi desc, p.personel_id limit 1), v_per) into v_yapan;
       insert into kontrol (baca_id, musteri_id, kontrol_turu, talep_kaynagi, muayene_tarihi, yapan_personel_id, sonuc, durum,
                            sonuc_aciklamasi, olusturan_kullanici_id)
-      values (v_baca, v_musteri, v_tur, 'SAHSI', v_muayene, v_per, v_sonuc, 'TAMAMLANDI',
+      values (v_baca, v_musteri, v_tur, 'SAHSI', v_muayene, v_yapan, v_sonuc, 'TAMAMLANDI',
               case when v_sonuc = 'UYGUN_DEGIL' then coalesce(p_ham ->> 'aciklama', 'Arşiv aktarımı') end, v_kul)
       returning kontrol_id into v_kontrol;
       -- VG-95 / VG-96: sistem biçimindeki eski rapor numarası aynen korunur; sayaç o numaranın devamından sürer.

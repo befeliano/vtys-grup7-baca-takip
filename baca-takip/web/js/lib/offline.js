@@ -21,6 +21,8 @@ export const kaydet = (kayit) => islem('readwrite', s => s.put({ durum: 'BEKLIYO
 export const liste = () => islem('readonly', s => s.getAll()).then(l => (l || []).sort((a, b) => a.olusturma.localeCompare(b.olusturma)));
 export const sil = id => islem('readwrite', s => s.delete(id));
 export const getir = id => islem('readonly', s => s.get(id));
+// NFR-17: tarayıcı, depolama baskısında veya (Safari) uzun süre kullanılmayınca çevrimdışı taslakları silmesin
+try { navigator.storage?.persist?.(); } catch { /* desteklenmiyor */ }
 export async function bekleyenSayisi() { try { return (await liste()).length; } catch { return 0; } }
 /** Bu kontrol için gönderilmeyi bekleyen taslak (çakışmalar hariç). Aynı kontrolde art arda yapılan çevrimdışı
  *  kayıtlar ayrı taslak olmaz, bu taslağı formun son hâliyle günceller (aksi hâlde ikincisi sürüm çakışmasına düşer). */

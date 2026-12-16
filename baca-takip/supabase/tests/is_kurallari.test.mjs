@@ -454,3 +454,38 @@ test('Rol–erişim matrisi (VG-99, Tablo 5.17): yönetici kontrol yazamaz ve on
   });
   assert.equal(await kod(() => olarak(db, U.yon, () => q(`insert into aktarim_kaydi (kullanici_id, kaynak_dosya_adi) values (fn_kullanici_id(), 'x.csv')`))), '42501');
 });
+test('Bütünlük (0011): statü, sonuç ve aynı gün kontrol elle yazılamaz; tek aktif hat; gelecek tarihli arşiv satırı hatalı', async () => {
+  const baca = (await q1(`insert into baca (bina_id, yakma_tertibati, baca_konumu, baca_statusu) values ($1,'B_TIPI','BINA_DISI','YENI') returning baca_id`, [ID.bina])).baca_id;
+  // FR-22/VG-55: büro bacayı elle "mevcut" yapıp süreç sırasını atlayamaz
+  assert.equal(await kod(() => olarak(db, U.buro, () => q(`update baca set baca_statusu='MEVCUT' where baca_id=$1`, [baca]))), 'VT001');
+  // VG-57: mühendis sonucu/durumu doğrudan yazamaz, kontrolü tamamlanmış ekleyemez
+  const kac = await olarak(db, U.muh, async () => (await q1(`select sp_kontrol_kaydet($1::jsonb) as r`, [jsonb({ kontrol: { baca_id: baca, musteri_id: ID.musteri,
+      kontrol_turu: 'PROJE', talep_kaynagi: 'SAHSI', muayene_tarihi: '2026-11-03', yapan_personel_id: ID.p_muh } })])).r);
+  assert.equal(await kod(() => olarak(db, U.muh, () => q(`update kontrol set sonuc='UYGUN' where kontrol_id=$1`, [kac.kontrol_id]))), 'VT004');
+  assert.equal(await kod(() => olarak(db, U.muh, () => q(`update kontrol set durum='TAMAMLANDI' where kontrol_id=$1`, [kac.kontrol_id]))), 'VT004');
+  assert.equal(await kod(() => olarak(db, U.muh, () => q(`insert into kontrol (baca_id, musteri_id, kontrol_turu, talep_kaynagi, muayene_tarihi, yapan_personel_id, sonuc, durum, olusturan_kullanici_id)
+      values ($1,$2,'PROJE','SAHSI','2026-11-04',$3,'UYGUN','TAMAMLANDI', fn_kullanici_id())`, [baca, ID.musteri, ID.p_muh]))), 'VT004');
+  // VG-63: aynı baca, aynı gün, aynı tür (açık kontrol iptal edilince de, iptal hariç kuralıyla) ikinci kez açılamaz
+  await olarak(db, U.muh, () => q(`select sp_kontrol_iptal($1,'deneme')`, [kac.kontrol_id]));
+  const yeniden = () => olarak(db, U.muh, () => q(`select sp_kontrol_kaydet($1::jsonb)`, [jsonb({ kontrol: { baca_id: baca, musteri_id: ID.musteri,
+      kontrol_turu: 'PROJE', talep_kaynagi: 'SAHSI', muayene_tarihi: '2026-11-03', yapan_personel_id: ID.p_muh } })]));
+  assert.equal(await kod(yeniden), 'YOK', 'iptal edilen kontrol aynı gün yeniden açılabilmeli');
+  await q(`update kontrol set durum='IPTAL' where baca_id=$1 and durum='ACIK'`, [baca]);   // test sahibi rolüyle
+  await yeniden();
+  assert.equal(await kod(async () => { await q(`update kontrol set durum='ACIK' where kontrol_id=(select max(kontrol_id) from kontrol where baca_id=$1)`, [baca]); await yeniden(); }), 'VT001');
+  // VG-42: aynı tipte ikinci aktif hat
+  const hat = `insert into baca_hatti (baca_id, hat_tipi, cap, etkili_yukseklik, toplam_uzunluk) values ($1,'YATAY',150,0,2)`;
+  await q(hat, [baca]);
+  assert.equal(await kod(() => q(hat, [baca])), '23505');
+  // FR-60: onay bekleyen kullanıcı sonuç hesabını çağıramaz
+  assert.equal(await kod(() => olarak(db, U.bekleyen, () => q(`select fn_kontrol_sonuc_hesapla($1)`, [kac.kontrol_id]))), '42501');
+  // VG-54 + FR-65: arşivde gelecek tarihli rapor HATALI; muayeneyi yapan adı personelle eşleşir
+  const ak = await olarak(db, U.buro, async () => (await q1(`insert into aktarim_kaydi (kullanici_id, kaynak_dosya_adi) values (fn_kullanici_id(), 'denetim.xlsx') returning aktarim_id`)).aktarim_id);
+  const satir = (n, o) => olarak(db, U.buro, async () => (await q1(`select sp_arsiv_satiri_aktar($1,$2,$3::jsonb) as d`, [ak, n, jsonb(o)])).d);
+  const t = { il: 'Eskişehir', ilce: 'Tepebaşı', mahalle: 'Hoşnudiye', cadde_sokak: 'Ihlamur Sk.', dis_kapi_no: '8', musteri_adi: 'Deniz Kurt',
+              rapor_tipi: 'RPR003', sonuc: 'UYGUN', muayeneyi_yapan: 'MEHMET YILMAZ' };
+  assert.equal(await satir(1, { ...t, rapor_tarihi: '2099-05-01' }), 'HATALI');
+  assert.equal(await satir(2, { ...t, rapor_tarihi: '2024-05-01' }), 'BASARILI');
+  const yapan = (await q1(`select k.yapan_personel_id p from aktarim_satiri s join kontrol k on k.kontrol_id=s.olusturulan_kontrol_id where s.aktarim_id=$1 and s.satir_no=2`, [ak])).p;
+  assert.equal(String(yapan), String(ID.p_muh));
+});

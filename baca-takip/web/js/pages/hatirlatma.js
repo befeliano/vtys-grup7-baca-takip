@@ -15,11 +15,12 @@ export async function render({ kok, sorgu, kullanici }) {
     { baslik: 'Vade', sinif: 'sag num', hucre: s => `<b>${fmtTarih(s.vade)}</b><div class="kucuk" style="${s.kalan_gun < 0 ? 'color:var(--ember);font-weight:600' : 'color:var(--muted)'}">${s.kalan_gun < 0 ? Math.abs(s.kalan_gun) + ' gün gecikti' : s.kalan_gun + ' gün kaldı'}</div>` },
     { baslik: '', sinif: 'sag', hucre: s => kontrolcu ? `<a class="btn kucuk" href="#/kontrol/yeni?baca=${s.baca_id}&tur=PERIYODIK">Kontrol aç</a>` : '' },
   ], satirlar, bos })}</section>`;
-  kok.innerHTML = `<div class="sayfa-baslik"><div><h1>Periyodik takvim</h1><p>Son onaylı montaj/periyodik muayeneden itibaren 12 ay dolan bacalar.</p></div><span class="bosluk"></span>
+  kok.innerHTML = `<div class="sayfa-baslik"><div><h1>Periyodik takvim</h1><p>Son onaylı periyodik veya sızdırmazlık muayenesinden itibaren periyodik süre (varsayılan 12 ay) dolan mevcut bacalar.</p></div><span class="bosluk"></span>
     <select id="gun" aria-label="Aralık">${[30, 60, 90, 180].map(g => `<option value="${g}" ${g === gun ? 'selected' : ''}>Önümüzdeki ${g} gün</option>`).join('')}</select>
-    <button class="btn" id="aktar">Excel</button>${yonetici ? '<button class="btn birincil" id="planla">Hatırlatma e-postalarını kuyruğa al</button>' : ''}</div>
+    <button class="btn" id="aktar">Excel</button><button class="btn" id="aktar-csv">CSV</button>${yonetici ? '<button class="btn birincil" id="planla">Hatırlatma e-postalarını kuyruğa al</button>' : ''}</div>
     <div class="yigin">${blok('Vadesi geçmiş', geciken, 'Vadesi geçmiş baca yok.')}${blok('Vadesi yaklaşan', yaklasan, 'Bu aralıkta vadesi dolan baca yok.')}</div>`;
   $('#gun').onchange = e => { location.hash = `#/hatirlatma?gun=${e.target.value}`; };
-  $('#aktar').onclick = () => dosyayaYaz(liste.map(s => ({ 'Adres': s.adres, 'Müşteri': s.musteri_adi, 'E-posta': s.musteri_eposta, 'Son Kontrol': s.son_kontrol_tarihi, 'Vade': s.vade, 'Kalan Gün': s.kalan_gun, 'Son Rapor': s.son_rapor_no })), 'periyodik-takvim', 'xlsx');
+  const aktar = bicim => dosyayaYaz(liste.map(s => ({ 'Adres': s.adres, 'Müşteri': s.musteri_adi, 'E-posta': s.musteri_eposta, 'Son Kontrol': s.son_kontrol_tarihi, 'Vade': s.vade, 'Kalan Gün': s.kalan_gun, 'Son Rapor': s.son_rapor_no })), 'periyodik-takvim', bicim);
+  $('#aktar').onclick = () => aktar('xlsx'); $('#aktar-csv').onclick = () => aktar('csv');
   $('#planla')?.addEventListener('click', async () => { try { const n = await rpc('sp_hatirlatma_planla', { p_gun: gun }); toast(n ? `${n} hatırlatma e-postası kuyruğa alındı.` : 'Yeni hatırlatma yok (zaten kuyrukta olanlar tekrar eklenmez).', n ? 'basari' : '', 5500); } catch (e) { toast(e.message, 'hata'); } });
 }

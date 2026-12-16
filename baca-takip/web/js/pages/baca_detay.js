@@ -21,6 +21,8 @@ export async function bacaFormAc(kayit = {}) {
     { ad: 'montaj_tarihi', etiket: 'Montaj tarihi', tip: 'tarih', s: 2 },
     { ad: 'ek_bilgi', etiket: 'Ek bilgi', tip: 'uzunmetin', s: 6 },
   ];
+  // baca durumu yalnız eklemede seçilir; sonra yalnız sızdırmazlık raporunun onayıyla "mevcut" olur (0011, VG-55)
+  if (kayit.baca_id) alanlar.splice(alanlar.findIndex(a => a.ad === 'baca_statusu'), 1);
   return formPenceresi({ baslik: kayit.baca_id ? 'Baca bilgilerini düzenle' : 'Yeni baca', alanlar, kayit, genis: true,
     kaydet: async v => kayit.baca_id ? guncelle('baca', 'baca_id', kayit.baca_id, v) : ekle('baca', { ...v, bina_id: kayit.bina_id }) });
 }

@@ -173,7 +173,7 @@ export async function render({ kok, prm, kullanici, durum, git, yenile }) {
         ${duzenlenir ? `<div class="satir" style="margin-top:12px"><select id="not-sablon" style="flex:1;min-width:180px"><option value="">Şablondan ekle…</option>${sablonlar.map(n => `<option value="${n.not_id}">${esc(n.not_metni)}</option>`).join('')}</select><button class="btn kucuk" id="not-serbest">+ Serbest not</button></div>` : ''}</section></div>`;
     },
     ek() {
-      return `<section class="kart"><div class="kart-baslik"><h2>Ek dosyalar</h2><span class="bosluk"></span>${duzenlenir || k.durum === 'TAMAMLANDI' ? '<button class="btn kucuk" id="dosya-sec">Dosya yükle</button><input type="file" id="dosya" hidden multiple>' : ''}</div>
+      return `<section class="kart"><div class="kart-baslik"><h2>Ek dosyalar</h2><span class="bosluk"></span>${duzenlenir || k.durum === 'TAMAMLANDI' ? `<select id="dosya-tur" aria-label="Dosya türü" style="width:auto">${secenekler('dosya_turu').map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select><button class="btn kucuk" id="dosya-sec">Dosya yükle</button><input type="file" id="dosya" hidden multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">` : ''}</div>
         <p class="muted kucuk" style="margin-top:0">Hesap dökümü, fotoğraf, proje çizimi veya imzalı rapor (PDF/JPG/PNG, en çok 20 MB).${durum.mod === 'demo' ? ' <b>Demo modunda dosya yüklenmez.</b>' : ''}</p>
         ${tabloHtml({ kolonlar: [{ baslik: 'Dosya', hucre: s => `<a href="#" data-dosya="${s.dosya_id}">${esc(s.dosya_adi)}</a>` }, { baslik: 'Tür', hucre: s => esc(etiket('dosya_turu', s.dosya_turu)) },
           { baslik: 'Boyut', sinif: 'sag num', hucre: s => fmtSayi(s.boyut_bayt / 1024, 0) + ' KB' }, { baslik: 'Yüklenme', hucre: s => fmtZaman(s.yuklenme_zamani) }], satirlar: ekler.satirlar, bos: 'Henüz dosya eklenmemiş.' })}</section>`;
@@ -323,11 +323,12 @@ export async function render({ kok, prm, kullanici, durum, git, yenile }) {
     if (durum.mod === 'demo') return toast('Demo modunda dosya yüklenmez; gerçek kurulumda Supabase Storage kullanılır.', 'uyari', 6000);
     for (const d of dosyalar) {
       if (d.size > 20 * 1024 * 1024) { toast(`${d.name}: 20 MB sınırını aşıyor.`, 'hata'); continue; }
+      if (!/\.(pdf|jpe?g|png)$/i.test(d.name)) { toast(`${d.name}: yalnız PDF, JPG veya PNG yüklenebilir.`, 'hata'); continue; }
       try {
         const yolu = `${id}/${uuid()}-${d.name.replace(/[^\w.\-]+/g, '_')}`;
         const up = await sb().storage.from('ek-dosyalar').upload(yolu, d, { contentType: d.type }); if (up.error) throw new ApiHata(up.error);
         const ozet = [...new Uint8Array(await crypto.subtle.digest('SHA-256', await d.arrayBuffer()))].map(b => b.toString(16).padStart(2, '0')).join('');
-        const tur_ = /pdf$/i.test(d.name) ? 'IMZALI_RAPOR' : /\.(jpe?g|png|heic)$/i.test(d.name) ? 'FOTOGRAF' : 'DIGER';
+        const tur_ = $('#dosya-tur', kok)?.value || 'DIGER';
         await ekle('ek_dosya', { kontrol_id: id, dosya_turu: tur_, dosya_adi: d.name, dosya_yolu: yolu, boyut_bayt: d.size, sha256_ozeti: ozet, yukleyen_id: kullanici.kullanici_id });
       } catch (e) { toast(`${d.name}: ${e.message}`, 'hata'); }
     }
