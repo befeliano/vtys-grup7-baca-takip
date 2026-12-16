@@ -1,4 +1,4 @@
--- Baca Takip: canlı Supabase kurulumu (0001…0010 + ilk firma). OTOMATİK ÜRETİLİR (npm run build); elle düzenlemeyin.
+-- Baca Takip: canlı Supabase kurulumu (0001…0012 + ilk firma). OTOMATİK ÜRETİLİR (npm run build); elle düzenlemeyin.
 -- Supabase > SQL Editor > New query: bu dosyanın tamamını yapıştırıp Run. Hata olursa hiçbir değişiklik kalmaz (tek işlem).
 -- seed.sql ve demo_taklit.sql canlıda ÇALIŞTIRILMAZ.
 begin;
@@ -2597,7 +2597,7 @@ where not exists (select 1 from firma where firma_turu = 'MUAYENE');
 
 commit;
 
--- Kontrol (beklenen: tablo 31, tetikleyici 52 + auth.users üzerinde 1, dizin 95, politika 63)
+-- Kontrol (beklenen: tablo 31, tetikleyici 57 + auth.users üzerinde 1, dizin 96, politika 63)
 select
   (select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE') as tablo,
   (select count(*) from pg_trigger t join pg_class c on c.oid=t.tgrelid join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and not t.tgisinternal) as tetikleyici_public,

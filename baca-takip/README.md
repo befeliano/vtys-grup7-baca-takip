@@ -1,7 +1,7 @@
 # Baca Takip ve Kontrol Sistemi
 
 Adil Muayene Kontrol ve Eğitim Hizmetleri için baca kontrol, rapor ve periyodik takip sistemi.
-ESOGÜ · VTYS A Şubesi · Grup 7. Mimari: **Supabase (PostgreSQL + Auth + Storage) + HTML/CSS/JS (PWA)**, barındırma Cloudflare Pages.
+ESOGÜ · VTYS A Şubesi · Grup 7. Mimari: **Supabase (PostgreSQL + Auth + Storage) + HTML/CSS/JS (PWA)**, barındırma Hostinger (https://adilmuayeneyonetim.com).
 
 ## Hızlı başlangıç (demo)
 
@@ -17,7 +17,7 @@ Giriş ekranında bir demo kullanıcısı seçin (yönetici, muayene mühendisi,
 `?demo=ayse.demir` ile doğrudan o kullanıcı olarak açılır. Sağ üstteki **Sıfırla** demo verisini yeniden kurar.
 
 ```bash
-npm test           # 49 test: 24 veritabanı (iş kuralları, rol matrisi/RLS, kilitler, aktarım, çevrimdışı eşitleme),
+npm test           # 52 test: 27 veritabanı (iş kuralları, rol matrisi/RLS, kilitler, aktarım, çevrimdışı eşitleme),
                    #   20 adres ayrıştırma / sütun eşleme birim testi, 5 arşiv aktarımı (Word→Excel çıktısı, tesisat/ilçe kuralları)
 npm run e2e        # tarayıcıda uçtan uca senaryo (npm start açıkken; Windows + Edge)
 ```
@@ -32,14 +32,14 @@ supabase/
   tests/                 PGlite ile iş kuralı testleri, adres ayrıştırma/eşleme birim testleri
   tests/veri/            word_aktarim_ornek.xlsx: Word dönüştürücü biçiminde UYDURMA verili örnek aktarım dosyası
   functions/eposta-gonder/  hatırlatma e-postası gönderen Edge Function (Brevo / Mailtrap)
-web/                     yayımlanan klasör (Cloudflare Pages doğrudan bunu sunar)
+web/                     yayımlanan klasör (Hostinger public_html içine bunun içeriği yüklenir)
   index.html, config.js, manifest.webmanifest, sw.js
   css/app.css
   js/main.js             açılış, oturum, kabuk, yönlendirme
   js/data/               client.js (gerçek/demo seçimi), demo.js (tarayıcıda PostgreSQL), api.js (hata çevirisi)
   js/lib/                ui.js, router.js, liste.js, ortak.js, offline.js (IndexedDB kuyruğu), xlsx-io.js (aktarım sütun eşleme), adres.js (adres ayrıştırıcı)
   js/pages/              her ekran bir dosya (giris, panel, binalar, kontrol_form, rapor_onizleme, aktarim, …)
-tools/                   build-web.mjs, serve.mjs, db.mjs, e2e.mjs (28 adım), shot.mjs, cdp.mjs
+tools/                   build-web.mjs, serve.mjs, db.mjs, e2e.mjs (29 adım), shot.mjs, cdp.mjs
 tools/er/                şemadan E/R diyagramı üretici (node tools/er/sema.mjs && node tools/er/ciz.mjs → docs/er/)
 tools/word_xlsx/         eski Word raporlarını aktarım Excel'ine çeviren Python aracı (Kıvanç; bkz. tools/word_xlsx/README.md)
 tools/rapor/             rapor parçaları: şekiller, ekran görüntüleri, md → docx, Word birleştirme (rapor31.ps1)
@@ -62,7 +62,7 @@ docs/                    E/R diyagramları, rapor bölüm metinleri (md) ve gör
    ```
    (önce `insert into firma (unvan, firma_turu) values ('Adil Muayene …','MUAYENE');`). Sonrası kullanıcılar uygulamadan onaylanır.
 4. **`web/config.js`**: `supabaseUrl` ve `supabaseAnonKey` (anon anahtarı herkese açık olabilir; güvenlik RLS'tedir) girin.
-5. **Yayın:** `web/` klasörünü Cloudflare Pages'e verin (derleme komutu yok; önce yerelde `npm run build` çalıştırıp `web/vendor` dosyalarının
+5. **Yayın:** `web/` klasörünün içeriğini Hostinger public_html içine yükleyin (derleme komutu yok; önce yerelde `npm run build` çalıştırıp `web/vendor` dosyalarının
    depoya girdiğinden emin olun, `web/vendor/pglite` ve `web/demo-sql` üretimde gerekmez).
 6. **E-posta:** `supabase functions deploy eposta-gonder`; `supabase secrets set EPOSTA_SAGLAYICI=brevo BREVO_API_KEY=… GONDEREN_EPOSTA=…`
    (test için `mailtrap` + `MAILTRAP_TOKEN`). Dashboard → Integrations → Cron ile günde bir çağırın.
@@ -93,7 +93,7 @@ Google ile ilk giren kişi `BEKLIYOR` olur; onaylanana kadar yalnız “onay bek
 * **Sonuçlar elle girilmez:** çekiş hesabı genel sonucu yük satırlarından, sızdırmazlık sonucu ölçümden, kontrol sonucu madde cevaplarından türetilir.
 * **Süreç sırası:** yeni bacada proje → montaj → sızdırmazlık (tetikleyici, `VT001`). Hata kodları `VT001…VT014`.
 * **Tekrarlı bina:** adres kısaltmaları açılıp sadeleştirilir; `pg_trgm` benzerliği ≥ 0,85 ve rakamlar aynıysa aynı bina, 0,60–0,85 uyarı/elle eşleştirme. `no 5` ile `no 15` asla otomatik eşleşmez.
-* **Dizin ve politika sayıları:** public şemada **95 dizin** (birincil anahtar ve unique kısıtların dizinleri dahil; `0003_dizinler.sql`'de açıkça tanımlı 41),
+* **Dizin ve politika sayıları:** public şemada **96 dizin** (birincil anahtar ve unique kısıtların dizinleri dahil; `0003_dizinler.sql`'de açıkça tanımlı 41),
   **63 RLS politikası** public şemada + `0010_depolama.sql`'de `storage.objects` için 2.
 * **Dizinler** `0003_dizinler.sql` içinde, her biri hangi sorguyu hızlandırdığıyla birlikte: trigram GIN (bulanık arama), yabancı anahtar dizinleri, kısmi benzersiz dizinler (tek geçerli rapor, tek açık kontrol, tek açık revizyon).
 * **Çevrimdışı:** `istemci_kimligi` (uuid) tekrar gönderimde kopya oluşmasını, `surum` sütunu aynı kaydın iki yerde ezilmesini önler (`VT013` / “çakışma” ekranı).
