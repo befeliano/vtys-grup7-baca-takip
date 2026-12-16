@@ -42,6 +42,34 @@ cpSync(join(kok, 'supabase/seed.sql'), join(demo, 'seed.txt'));
 cpSync(join(kok, 'supabase/demo_taklit.sql'), join(demo, 'taklit.txt'));
 writeFileSync(join(demo, 'index.json'), JSON.stringify({ taklit: 'taklit.txt', migrasyonlar: mig.map(txt), tohum: 'seed.txt', uretim: Date.now() }));
 
+// --- canlı kurulum: tüm migrasyonlar tek dosyada, tek işlem (Supabase SQL Editor'e bir kez yapıştırılır) ---
+{
+  const parca = mig.map(f => `-- ===== ${f} =====\n` + readFileSync(join(kok, 'supabase/migrations', f), 'utf8'));
+  writeFileSync(join(kok, 'supabase/kurulum_tek_dosya.sql'),
+`-- Baca Takip: canlı Supabase kurulumu (0001…0010 + ilk firma). OTOMATİK ÜRETİLİR (npm run build); elle düzenlemeyin.
+-- Supabase > SQL Editor > New query: bu dosyanın tamamını yapıştırıp Run. Hata olursa hiçbir değişiklik kalmaz (tek işlem).
+-- seed.sql ve demo_taklit.sql canlıda ÇALIŞTIRILMAZ.
+begin;
+
+${parca.join('\n\n')}
+
+-- ===== ilk firma (yönetici atamak için gerekli; varsa eklenmez) =====
+insert into firma (unvan, firma_turu)
+select 'Adil Muayene Kontrol ve Eğitim Hizmetleri', 'MUAYENE'
+where not exists (select 1 from firma where firma_turu = 'MUAYENE');
+
+commit;
+
+-- Kontrol (beklenen: tablo 31, tetikleyici 52 + auth.users üzerinde 1, dizin 95, politika 63)
+select
+  (select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE') as tablo,
+  (select count(*) from pg_trigger t join pg_class c on c.oid=t.tgrelid join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and not t.tgisinternal) as tetikleyici_public,
+  (select count(*) from pg_indexes where schemaname='public') as dizin,
+  (select count(*) from pg_policies where schemaname='public') as politika,
+  (select count(*) from firma) as firma;
+`);
+}
+
 // --- yazı tipi (Onest) sunum dosyasından bir kez çıkarılır ---
 const fontCikti = join(web, 'assets/fonts');
 const kaynakCss = process.env.ONEST_CSS;
