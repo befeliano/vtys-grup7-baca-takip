@@ -38,14 +38,19 @@ Deno.serve(async () => {
   if (error) return new Response(JSON.stringify({ hata: error.message }), { status: 500 });
   let gonderilen = 0, hatali = 0;
   for (const k of kuyruk ?? []) {
+    // satırı sahiplen: deneme sayısı yalnız okuduğumuz değerdeyse artar; aynı anda çalışan ikinci çağrı bu satırı atlar
+    // (aynı e-postanın iki kez gitmesini önler)
+    const { data: alindi } = await sb.from('eposta_kaydi').update({ deneme_sayisi: k.deneme_sayisi + 1 })
+      .eq('eposta_id', k.eposta_id).eq('deneme_sayisi', k.deneme_sayisi).in('durum', ['BEKLIYOR', 'HATA']).select('eposta_id');
+    if (!alindi?.length) continue;
     try {
       await gonder(k.alici_adresi, k.konu,
         `Merhaba,\n\n${k.konu}\nPeriyodik kontrol vadesi: ${k.planlanan_vade}\n\n` +
         `Müşteriyle randevu planlamak için Baca Takip > Periyodik takvim ekranını kullanabilirsiniz.\n\nBaca Takip (otomatik bildirim)`);
-      await sb.from('eposta_kaydi').update({ durum: 'GONDERILDI', gonderim_zamani: new Date().toISOString(), deneme_sayisi: k.deneme_sayisi + 1, hata_mesaji: null }).eq('eposta_id', k.eposta_id);
+      await sb.from('eposta_kaydi').update({ durum: 'GONDERILDI', gonderim_zamani: new Date().toISOString(), hata_mesaji: null }).eq('eposta_id', k.eposta_id);
       gonderilen++;
     } catch (e) {
-      await sb.from('eposta_kaydi').update({ durum: 'HATA', deneme_sayisi: k.deneme_sayisi + 1, hata_mesaji: String(e.message).slice(0, 500) }).eq('eposta_id', k.eposta_id);
+      await sb.from('eposta_kaydi').update({ durum: 'HATA', hata_mesaji: String(e.message).slice(0, 500) }).eq('eposta_id', k.eposta_id);
       hatali++;
     }
   }

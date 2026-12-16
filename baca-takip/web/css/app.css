@@ -215,7 +215,8 @@ details.kart summary { cursor: pointer; font-weight: 600; }
   .giris-sayfa { grid-template-columns: 1fr; } .giris-sol { padding: 28px 24px; } .giris-sol h1 { font-size: 1.7rem; } .giris-sol .baca-cizim { display: none; }
   .cevrimdisi-serit, .demo-serit { padding-left: 16px; padding-right: 16px; }
 }
-@media (max-width: 560px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } .form-izgara { grid-template-columns: 1fr; } .form-izgara > .alan, .form-izgara > .alan.s1 { grid-column: 1 / -1; } .madde { grid-template-columns: 26px 1fr; } .madde .segment { grid-column: 2; } }
+@media (max-width: 560px) { .sayfa-baslik { flex-wrap: wrap; } .sayfa-baslik > * { min-width: 0; max-width: 100%; } .sayfa-baslik label.satir { flex-wrap: wrap !important; } .sayfa-baslik input[type=date], .arac input[type=date] { width: 100% !important; min-width: 0; } .arac { flex-wrap: wrap; } .arac label.satir { flex-wrap: wrap !important; } .kart { min-width: 0; } .izgara > * { min-width: 0; }
+  .g2, .g3, .g4 { grid-template-columns: 1fr; } .form-izgara { grid-template-columns: 1fr; } .form-izgara > .alan, .form-izgara > .alan.s1 { grid-column: 1 / -1; } .madde { grid-template-columns: 26px 1fr; } .madde .segment { grid-column: 2; } }
 
 @media print {
   body { background: #fff; }

@@ -9,7 +9,7 @@ async function onayPenceresi(k, yenile) {
   const [per, firma, tum] = await Promise.all([personeller(), firmalar(), liste('v_kullanici_liste', { limit: 500, say: false })]);
   const bagli = new Set(tum.satirlar.filter(x => x.personel_id).map(x => x.personel_id));
   const bos = per.filter(p => !bagli.has(p.personel_id));
-  const onEk = k.eposta.split('@')[0].split('.');
+  const onEk = k.ad_soyad ? k.ad_soyad.trim().split(/\s+/) : k.eposta.split('@')[0].split('.');   // Google'daki ad varsa o önerilir
   const m = modal({ baslik: 'Kullanıcıyı onayla', genis: true, govde: `<p style="margin-top:0"><b>${esc(k.eposta)}</b> uygulamaya erişebilsin diye bir personel kaydıyla eşleştirin ve rol verin.</p>
     <div class="form-izgara">
       <div class="alan s6"><label>Personel</label><select id="p-sec"><option value="__yeni">+ Yeni personel olarak ekle</option>${bos.map(p => `<option value="${p.personel_id}">${esc(p.ad)} ${esc(p.soyad)} — ${esc(p.firma)}</option>`).join('')}</select></div>
@@ -36,7 +36,7 @@ export async function render({ kok, kullanici, yenile }) {
   const bekleyen = satirlar.filter(k => k.durum === 'BEKLIYOR'), digerleri = satirlar.filter(k => k.durum !== 'BEKLIYOR');
   kok.innerHTML = `<div class="sayfa-baslik"><div><h1>Kullanıcılar</h1><p>Google ile ilk kez giren kişi "onay bekliyor" ekranında kalır; siz onaylayana kadar hiçbir veriyi göremez.</p></div></div>
   ${bekleyen.length ? `<section class="kart" style="margin-bottom:16px"><h2>Onay bekleyenler <span class="etiket turuncu">${bekleyen.length}</span></h2>${bekleyen.map(k => `<div class="satir" style="padding:10px 0;border-top:1px solid var(--line-2)">
-      <span class="etiket teal" style="width:34px;height:34px;border-radius:3px;justify-content:center">${esc(adSoyadBas(k.eposta))}</span><div><b>${esc(k.eposta)}</b><div class="muted kucuk">${fmtZaman(k.olusturma_zamani)}</div></div><span class="bosluk"></span>
+      <span class="etiket teal" style="width:34px;height:34px;border-radius:3px;justify-content:center">${esc(adSoyadBas(k.eposta))}</span><div><b>${esc(k.ad_soyad || k.eposta)}</b>${k.ad_soyad ? `<div class="kucuk">${esc(k.eposta)}</div>` : ''}<div class="muted kucuk">${fmtZaman(k.olusturma_zamani)}</div></div><span class="bosluk"></span>
       <button class="btn kucuk tehlike" data-red="${k.kullanici_id}">Reddet</button><button class="btn kucuk birincil" data-onay="${k.kullanici_id}">Onayla…</button></div>`).join('')}</section>` : '<div class="basari-kutu" style="margin-bottom:16px">Onay bekleyen kullanıcı yok.</div>'}
   <section class="kart"><h2>Tüm kullanıcılar</h2>${tabloHtml({ kolonlar: [
     { baslik: 'Kullanıcı', hucre: s => `<b>${esc(s.personel || s.eposta)}</b><div class="kucuk muted">${esc(s.eposta)}${s.firma ? ' · ' + esc(s.firma) : ''}</div>` },

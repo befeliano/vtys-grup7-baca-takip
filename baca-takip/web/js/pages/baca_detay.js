@@ -27,7 +27,8 @@ export async function bacaFormAc(kayit = {}) {
     kaydet: async v => kayit.baca_id ? guncelle('baca', 'baca_id', kayit.baca_id, v) : ekle('baca', { ...v, bina_id: kayit.bina_id }) });
 }
 
-function cihazFormAc(baca_id, kayit = {}) {
+// yerine: değiştirilen eski cihazın kimliği; yeni cihaz eklenir, eskisi silinmeden pasife alınır (FR-14, VG-12)
+function cihazFormAc(baca_id, kayit = {}, yerine = null) {
   const alanlar = [
     { ad: 'marka', etiket: 'Marka', tip: 'metin', zorunlu: true, s: 2, max: 80 }, { ad: 'model', etiket: 'Model', tip: 'metin', zorunlu: true, s: 2, max: 80 },
     { ad: 'yakit_turu', etiket: 'Yakıt', tip: 'secim', zorunlu: true, s: 2, secenekler: secenekler('yakit_turu'), varsayilan: 'DOGALGAZ' },
@@ -41,11 +42,16 @@ function cihazFormAc(baca_id, kayit = {}) {
     { ad: 'ilave_bilgi', etiket: 'İlave bilgi', tip: 'uzunmetin', s: 6 },
     ...(kayit.cihaz_id ? [{ ad: 'aktif_mi', etiket: 'Kullanımda', tip: 'onay', s: 6, yardim: 'Cihaz değiştirildiyse işareti kaldırın: kayıt silinmez, geçmiş raporlarda korunur (FR-14).' }] : []),
   ];
-  return formPenceresi({ baslik: kayit.cihaz_id ? 'Cihazı düzenle' : 'Yakıcı cihaz ekle', alanlar, kayit, genis: true,
+  return formPenceresi({ baslik: yerine ? 'Cihazı değiştir (eskisi geçmişte kalır)' : kayit.cihaz_id ? 'Cihazı düzenle' : 'Yakıcı cihaz ekle', alanlar, kayit, genis: true,
     ek: '<div id="donusum" class="bilgi-kutu kucuk" style="margin-top:12px">1 kW = 859,845 kcal/h. Sistem her iki birimde de saklar; kW girilirse kcal/h otomatik hesaplanır.</div>',
     kur: g => { const guncelle_ = () => { const d = Number($('[name=isil_guc_deger]', g).value), b = $('[name=isil_guc_birim]', g).value; if (d > 0) $('#donusum', g).innerHTML = b === 'KW' ? `<b>${fmtSayi(d)} kW</b> = <b>${fmtSayi(d * KW)} kcal/h</b>` : `<b>${fmtSayi(d)} kcal/h</b> = <b>${fmtSayi(d / KW, 3)} kW</b>`; };
       ['isil_guc_deger', 'isil_guc_birim'].forEach(n => $(`[name=${n}]`, g).addEventListener('input', guncelle_)); },
-    kaydet: async v => kayit.cihaz_id ? guncelle('yakici_cihaz', 'cihaz_id', kayit.cihaz_id, v) : ekle('yakici_cihaz', { ...v, baca_id }) });
+    kaydet: async v => {
+      if (kayit.cihaz_id) return guncelle('yakici_cihaz', 'cihaz_id', kayit.cihaz_id, v);
+      const yeni = await ekle('yakici_cihaz', { ...v, baca_id });
+      if (yerine) await guncelle('yakici_cihaz', 'cihaz_id', yerine, { aktif_mi: false });
+      return yeni;
+    } });
 }
 
 async function hatFormAc(baca_id, kayit = {}) {
@@ -72,11 +78,12 @@ function direncFormAc(hat_id) {
 
 export async function render({ kok, prm, kullanici, yenile, git }) {
   const id = Number(prm.id);
-  const [b, cihazlar, hatlar, kontroller] = await Promise.all([
+  const [b, cihazlar, hatlar, kontroller, eskiCihaz] = await Promise.all([
     tek('baca', 'baca_id', id),
     liste('yakici_cihaz', { filtre: q => q.eq('baca_id', id).eq('aktif_mi', true), sira: 'cihaz_id', artan: true, say: false }),
     liste('baca_hatti', { filtre: q => q.eq('baca_id', id).eq('aktif_mi', true), sira: 'hat_id', artan: true, say: false }),
     liste('v_kontrol_liste', { filtre: q => q.eq('baca_id', id), sira: 'muayene_tarihi', artan: false, limit: 50, say: false }),
+    liste('yakici_cihaz', { filtre: q => q.eq('baca_id', id).eq('aktif_mi', false), sira: 'cihaz_id', artan: false, say: false }),
   ]);
   if (!b) { kok.innerHTML = '<div class="kart bos">Baca bulunamadı.</div>'; return; }
   const [bina, direncler, firmaListe, perListe] = await Promise.all([
@@ -114,8 +121,9 @@ export async function render({ kok, prm, kullanici, yenile, git }) {
       { baslik: 'Cihaz', hucre: s => `<b>${esc(s.marka)} ${esc(s.model)}</b><div class="kucuk muted">${esc(etiket('yakit_turu', s.yakit_turu))} · ${esc(etiket('brulor_tipi', s.brulor_tipi))}</div>` },
       { baslik: 'Isıl güç', sinif: 'sag num', hucre: s => `${fmtSayi(s.isil_guc_deger)} ${esc(etiket('isil_guc_birim', s.isil_guc_birim))}<div class="kucuk muted">${fmtSayi(s.isil_guc_kcal_h, 0)} kcal/h</div>` },
       { baslik: 'Adet', sinif: 'sag num', alan: 'cihaz_sayisi' }, { baslik: 'Atık gaz °C', sinif: 'sag num', hucre: s => s.atik_gaz_sicakligi ?? '—' }, { baslik: 'Çıkış Ø', sinif: 'sag num', hucre: s => s.cikis_capi ? s.cikis_capi + ' mm' : '—' },
-      { baslik: '', sinif: 'sag', hucre: s => yazar ? `<button class="btn kucuk" data-cihaz="${s.cihaz_id}">Düzenle</button>` : '' },
-    ], satirlar: cihazlar.satirlar, bos: 'Bu bacaya bağlı cihaz kaydı yok.' })}</section>
+      { baslik: '', sinif: 'sag', hucre: s => yazar ? `${s.aktif_mi ? `<button class="btn kucuk" data-cihaz-degistir="${s.cihaz_id}" title="Yeni cihaz eklenir, bu cihaz pasife alınır">Değiştir</button> ` : ''}<button class="btn kucuk" data-cihaz="${s.cihaz_id}">Düzelt</button>` : '' },
+    ], satirlar: cihazlar.satirlar, bos: 'Bu bacaya bağlı cihaz kaydı yok.' })}
+    ${eskiCihaz.satirlar.length ? `<p class="muted kucuk" style="margin:10px 0 0">Önceki (kullanımdan kalkmış) cihazlar: ${eskiCihaz.satirlar.map(c => `${esc(c.marka)} ${esc(c.model)} · ${fmtSayi(c.isil_guc_deger)} ${esc(etiket('isil_guc_birim', c.isil_guc_birim))}`).join('; ')}. Geçmiş raporlarda bu cihazlar korunur.</p>` : ''}</section>
   <section class="kart" style="margin-top:16px"><div class="kart-baslik"><h2>Baca hatları</h2><span class="bosluk"></span>${yazar ? `<button class="btn kucuk" id="hat-ekle">${A()} Hat</button>` : ''}</div>
     ${hatlar.satirlar.length ? hatlar.satirlar.map(h => { const d = direncler.satirlar.filter(x => x.hat_id === h.hat_id); return `<div style="padding:10px 0;border-bottom:1px solid var(--line-2)">
       <div class="satir"><b>${esc(etiket('hat_tipi', h.hat_tipi))} hat</b><span class="muted">Ø${h.cap} mm · etkili ${fmtSayi(h.etkili_yukseklik)} m · toplam ${fmtSayi(h.toplam_uzunluk)} m · ${esc(h.malzeme || '')}</span><span class="bosluk"></span>
@@ -125,6 +133,9 @@ export async function render({ kok, prm, kullanici, yenile, git }) {
   $('#duzenle')?.addEventListener('click', async () => { if (await bacaFormAc(b)) yenile(); });
   $('#cihaz-ekle')?.addEventListener('click', async () => { if (await cihazFormAc(id)) yenile(); });
   $('#hat-ekle')?.addEventListener('click', async () => { if (await hatFormAc(id)) yenile(); });
+  $$('[data-cihaz-degistir]', kok).forEach(bt => bt.onclick = async () => {
+    const { cihaz_id, aktif_mi, baca_id: _b, isil_guc_kcal_h, olusturma_zamani, guncelleme_zamani, seri_no, ...eski } = cihazlar.satirlar.find(x => x.cihaz_id == bt.dataset.cihazDegistir);
+    if (await cihazFormAc(id, eski, cihaz_id)) yenile(); });
   $$('[data-cihaz]', kok).forEach(bt => bt.onclick = async () => { if (await cihazFormAc(id, cihazlar.satirlar.find(x => x.cihaz_id == bt.dataset.cihaz))) yenile(); });
   $$('[data-hat]', kok).forEach(bt => bt.onclick = async () => { if (await hatFormAc(id, hatlar.satirlar.find(x => x.hat_id == bt.dataset.hat))) yenile(); });
   $$('[data-direnc]', kok).forEach(bt => bt.onclick = async () => { if (await direncFormAc(Number(bt.dataset.direnc))) yenile(); });

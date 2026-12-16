@@ -1,4 +1,6 @@
-// İstatistikler (FR-55): dönem, personel, montajcı firma, talep kaynağı ve en sık uygunsuz maddeler.
+// İstatistikler (FR-55, VG-85–VG-90): dönem, personel, montajcı firma, talep kaynağı, en sık uygunsuz maddeler,
+// mühendis bazında aylık sayı ve onay süresi, güç/yakıta göre çekiş uygunluğu, tamamlanmamış yeni baca süreçleri,
+// olası mükerrer kayıtlar.
 import { esc, $, $$, fmtSayi, etiket, toast, bugun } from '../lib/ui.js';
 import { rpc } from '../data/api.js';
 import { dosyayaYazCoklu } from '../lib/xlsx-io.js';
@@ -18,7 +20,8 @@ function tablo(kolonlar, satirlar, bos = 'Bu dönemde veri yok.') {
 export async function render({ kok, sorgu }) {
   const yilBasi = `${new Date().getFullYear() - 1}-01-01`;
   const bas = sorgu.get('bas') || yilBasi, bit = sorgu.get('bit') || bugun();
-  const s = await rpc('fn_istatistik', { p_baslangic: bas, p_bitis: bit });
+  const [s, yeniBaca, mukerrer] = await Promise.all([rpc('fn_istatistik', { p_baslangic: bas, p_bitis: bit }),
+    rpc('fn_tamamlanmamis_yeni_baca', {}), rpc('fn_olasi_mukerrer', { p_limit: 100 })]);
   const t = s.toplam;
   const ayMax = Math.max(0, ...s.aylik.map(a => a.toplam));
   const perMax = Math.max(0, ...s.personel.map(p => p.kontrol));
@@ -53,6 +56,29 @@ export async function render({ kok, sorgu }) {
       <section class="kart"><h2>Talep kaynağına göre</h2>${tablo([
         { b: 'Kaynak', h: x => esc(etiket('talep_kaynagi', x.talep_kaynagi)) }, { b: 'Firma', h: x => esc(x.firma) },
         { b: 'Rapor', h: x => cubuk(x.rapor, talepMax, `${x.firma}: ${x.rapor} rapor`) }], s.talep_kaynagi)}</section>
+    </div>
+    <div class="izgara g2" style="margin-top:16px">
+      <section class="kart"><h2>Mühendis bazında aylık kontrol</h2><p class="muted kucuk" style="margin-top:0">Onay süresi: muayene tarihinden rapor onayına kadar geçen ortalama gün (arşiv raporları hariç).</p>${tablo([
+        { b: 'Ay', h: x => `<span style="white-space:nowrap">${esc(x.ay)}</span>`, gen: '80px' }, { b: 'Mühendis', h: x => esc(x.ad) },
+        { b: 'Kontrol', sinif: 'sag num', h: x => x.kontrol }, { b: 'Ort. onay süresi', sinif: 'sag num', h: x => x.ort_onay_gun == null ? '—' : fmtSayi(x.ort_onay_gun, 1) + ' gün' }], s.muhendis_aylik)}</section>
+      <section class="kart"><h2>Isıl güç ve yakıta göre çekiş uygunluğu</h2>${tablo([
+        { b: 'Yakıt', h: x => esc(etiket('yakit_turu', x.yakit_turu)) }, { b: 'Güç aralığı', h: x => esc(x.aralik) },
+        { b: 'Hesap', sinif: 'sag num', h: x => x.hesap }, { b: 'Uygunluk', h: x => cubuk(Number(x.oran), 100, `${x.uygun}/${x.hesap} uygun`, '%') }], s.cekis_uygunluk, 'Bu dönemde çekiş hesabı yok.')}</section>
+    </div>
+    <section class="kart" style="margin-top:16px"><h2>Kontrol türü ve yıla göre en sık uygunsuz maddeler</h2>${tablo([
+      { b: 'Yıl', sinif: 'num', h: x => x.yil, gen: '60px' }, { b: 'Tür', h: x => esc(etiket('kontrol_turu', x.kontrol_turu)), gen: '120px' },
+      { b: 'Sıra', sinif: 'num', h: x => x.sira, gen: '50px' }, { b: 'Madde', h: x => `<span class="muted">${x.sira_no}.</span> ${esc(x.madde_metni)}` },
+      { b: 'U.D.', sinif: 'sag num', h: x => x.uygun_degil }], s.sik_uygunsuzluk_tur_yil, 'Bu dönemde uygun değil işaretlenmiş madde yok.')}</section>
+    <section class="kart" style="margin-top:16px"><h2>Tamamlanmamış yeni baca süreçleri</h2><p class="muted kucuk" style="margin-top:0">Projesi (veya montajı) onaylı olup sonraki adımı süre parametresinden (varsayılan 90 gün) uzun süredir açılmamış yeni bacalar. Tarih aralığından bağımsızdır.</p>${tablo([
+      { b: 'Baca', h: x => `<a href="#/baca/${x.baca_id}">${esc(x.baca_tanimi || 'Baca #' + x.baca_id)}</a>` }, { b: 'Adres', h: x => `${esc(x.adres)} <span class="muted">${esc(x.ilce_adi)}</span>` },
+      { b: 'Son onaylı adım', h: x => `${esc(etiket('kontrol_turu', x.son_adim))} <span class="muted">${esc(x.son_onay_tarihi)}</span>` },
+      { b: 'Bekleyen', h: x => esc(etiket('kontrol_turu', x.bekleyen_adim)) }, { b: 'Geçen', sinif: 'sag num', h: x => x.gecen_gun + ' gün' }], yeniBaca, 'Süresi aşılmış yeni baca süreci yok.')}</section>
+    <div class="izgara g2" style="margin-top:16px">
+      <section class="kart"><h2>Olası mükerrer binalar</h2>${tablo([
+        { b: 'Bina 1', h: x => `<a href="#/bina/${x.bina1}">${esc(x.adres1)}</a>` }, { b: 'Bina 2', h: x => `<a href="#/bina/${x.bina2}">${esc(x.adres2)}</a>` },
+        { b: 'Benzerlik', sinif: 'sag num', h: x => '%' + Math.round(100 * x.skor) }], mukerrer.bina, 'Benzer adresli bina çifti yok.')}<p class="muted kucuk">Gerçekten aynıysa yönetici bina sayfasından birleştirir.</p></section>
+      <section class="kart"><h2>Olası mükerrer müşteriler</h2>${tablo([
+        { b: 'Müşteri 1', h: x => esc(x.ad1) }, { b: 'Müşteri 2', h: x => esc(x.ad2) }, { b: 'Neden', h: x => esc(x.neden) }], mukerrer.musteri, 'Aynı ad veya telefonlu müşteri çifti yok.')}</section>
     </div>`;
   const git = () => { location.hash = `#/istatistik?bas=${$('#bas').value}&bit=${$('#bit').value}`; };
   $('#bas').onchange = git; $('#bit').onchange = git;
@@ -63,6 +89,12 @@ export async function render({ kok, sorgu }) {
       'Montajcı firma': s.montajci_firma.map(f => ({ 'Firma': f.unvan, 'Rapor': f.rapor, 'Uygun değil': f.uygun_degil, 'Oran %': Number(f.oran) })),
       'Sık uygunsuzluk': s.sik_uygunsuzluk.map(m => ({ 'Sıra': m.sira, 'Madde no': m.sira_no, 'Madde': m.madde_metni, 'Uygun değil': m.uygun_degil, 'Oran %': Number(m.oran) })),
       'Talep kaynağı': s.talep_kaynagi.map(x => ({ 'Kaynak': etiket('talep_kaynagi', x.talep_kaynagi), 'Firma': x.firma, 'Rapor': x.rapor })),
+      'Mühendis aylık': s.muhendis_aylik.map(x => ({ 'Ay': x.ay, 'Mühendis': x.ad, 'Kontrol': x.kontrol, 'Ort. onay süresi (gün)': x.ort_onay_gun == null ? '' : Number(x.ort_onay_gun) })),
+      'Çekiş uygunluğu': s.cekis_uygunluk.map(x => ({ 'Yakıt': etiket('yakit_turu', x.yakit_turu), 'Güç aralığı': x.aralik, 'Hesap': x.hesap, 'Uygun': x.uygun, 'Oran %': Number(x.oran) })),
+      'Uygunsuz tür-yıl': s.sik_uygunsuzluk_tur_yil.map(x => ({ 'Yıl': x.yil, 'Tür': etiket('kontrol_turu', x.kontrol_turu), 'Sıra': x.sira, 'Madde no': x.sira_no, 'Madde': x.madde_metni, 'Uygun değil': x.uygun_degil })),
+      'Yeni baca süreçleri': yeniBaca.map(x => ({ 'Baca': x.baca_tanimi || x.baca_id, 'Adres': x.adres, 'İlçe': x.ilce_adi, 'Son adım': etiket('kontrol_turu', x.son_adim), 'Onay': x.son_onay_tarihi, 'Bekleyen': etiket('kontrol_turu', x.bekleyen_adim), 'Geçen gün': x.gecen_gun })),
+      'Mükerrer bina': mukerrer.bina.map(x => ({ 'Bina 1': x.adres1, 'Bina 2': x.adres2, 'İlçe': x.ilce_adi, 'Benzerlik': Number(x.skor) })),
+      'Mükerrer müşteri': mukerrer.musteri.map(x => ({ 'Müşteri 1': x.ad1, 'Müşteri 2': x.ad2, 'Neden': x.neden, 'Telefon': x.telefon })),
     }, `istatistik-${bas}-${bit}`);
     toast('İstatistikler Excel olarak indirildi.', 'basari');
   };

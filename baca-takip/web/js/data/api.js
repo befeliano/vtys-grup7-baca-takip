@@ -25,7 +25,24 @@ const KISIT = {
   uq_kullanici_personel: 'Bu personel başka bir kullanıcıya bağlı.',
   uq_kullanici_eposta: 'Bu e-posta ile kayıtlı bir kullanıcı var.',
   uq_ek_dosya_yol: 'Bu dosya yolu zaten kayıtlı.',
+  ck_ek_dosya_tur: 'Yalnız PDF, JPG veya PNG dosyası yüklenebilir.',
+  ux_hat_aktif: 'Bu bacada aynı tipte kullanımda bir hat zaten var; eskisini pasife alın.',
+  ck_kullanici_aktif_alanlar: 'Kullanıcıyı onaylarken rol ve personel seçilmelidir.',
 };
+// NFR-15: adı verilmemiş CHECK kısıtları "<tablo>_<sütun>_check" biçimindedir; sütun adından Türkçe ileti üretilir.
+const TABLOLAR = 'adres_kisaltma hat_direnc_unsuru kontrol_madde_sonucu sizdirmazlik_testi rapor_numara_sayaci sistem_parametresi cekis_yuk_degeri kontrol_standart kontrol_maddesi esitleme_kaydi aktarim_satiri aktarim_kaydi cekis_hesabi yakici_cihaz kontrol_notu not_sablonu eposta_kaydi islem_logu baca_hatti kullanici personel standart ek_dosya musteri kontrol rapor firma bina baca ilce il'.split(' ');
+const SUTUN = { cap: 'Çap', etkili_yukseklik: 'Etkili yükseklik', toplam_uzunluk: 'Toplam uzunluk', bolum_sayisi: 'Bölüm sayısı', rakim: 'Rakım',
+  isil_guc_deger: 'Isıl güç', co2_orani: 'CO₂ oranı', agiz_zeta: 'Ağız zeta değeri', guvenlik_se: 'Güvenlik katsayısı (SE)', duzeltme_sh: 'Düzeltme katsayısı (SH)',
+  boyut_bayt: 'Dosya boyutu (en çok 20 MB)', adet: 'Adet', test_basinci: 'Test basıncı', baca_capi: 'Baca çapı', test_uzunlugu: 'Test uzunluğu',
+  izin_verilen_kacak: 'İzin verilen kaçak', olculen_kacak: 'Ölçülen kaçak', rapor_no: 'Rapor numarası', revizyon_no: 'Revizyon no', vergi_no: 'Vergi no',
+  nominal_guc_kw: 'Nominal güç', atesleme_guc_kw: 'Ateşleme gücü', atik_gaz_hizi: 'Atık gaz hızı', atik_gaz_sicakligi: 'Atık gaz sıcaklığı', deneme_sayisi: 'Deneme sayısı' };
+function kisitIletisi(ad) {
+  const t = TABLOLAR.find(x => ad.startsWith(x + '_'));
+  if (!t || !ad.endsWith('_check')) return null;
+  const s = ad.slice(t.length + 1, -6);
+  const et = SUTUN[s] || (s.charAt(0).toUpperCase() + s.slice(1)).replace(/_/g, ' ');
+  return `"${et}" için girilen değer izin verilen aralıkta veya biçimde değil.`;
+}
 
 export class ApiHata extends Error {
   constructor(e) { super(cevir(e)); this.kod = e?.code; this.ham = e; }
@@ -38,6 +55,7 @@ function cevir(e) {
   if (ks && KISIT[ks[1]]) return KISIT[ks[1]];
   if (ks && /telefon/.test(ks[1])) return 'Telefon, 0 ile başlayan 11 haneli olmalıdır (örn. 05321234567).';
   if (ks && /eposta/.test(ks[1])) return 'E-posta adresi geçerli değil.';
+  if (ks && kisitIletisi(ks[1])) return kisitIletisi(ks[1]);
   if (e.code === '23505') return 'Bu kayıt zaten var.';
   if (e.code === '23503') return 'İlişkili bir kayıt bulunamadı ya da bu kayıt başka yerde kullanılıyor.';
   if (e.code === '23502') { const k = m.match(/column "([^"]+)"/); return `Zorunlu alan boş: ${k ? k[1].replace(/_/g, ' ') : ''}`; }

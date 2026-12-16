@@ -89,6 +89,8 @@ const ALAN_ESANLAMLI = {
   abone_no: ['abone no', 'abone numarasi', 'abone'],
   yakma_tertibati: ['yakma tertibati', 'yakma tertibatinin turu', 'tertibat', 'baca tipi'],
   baca_konumu: ['baca konumu', 'konum'],
+  talep_kaynagi: ['talep kaynagi', 'talep turu', 'talep eden kurum', 'talep sekli'],
+  talep_eden_firma: ['talep eden firma', 'dagitim firmasi', 'gaz dagitim firmasi', 'talep eden'],
   muayeneyi_yapan: ['muayeneyi yapan', 'muayeneyi gerceklestiren', 'muayene personeli'],
   onaylayan: ['onaylayan', 'muayeneyi onaylayan'],
   standartlar: ['standartlar', 'ilgili standartlar'],
@@ -100,7 +102,7 @@ export const ALAN_ADLARI = {
   il: 'İl', ilce: 'İlçe', mahalle: 'Mahalle', cadde_sokak: 'Cadde/Sokak', dis_kapi_no: 'Dış kapı no', ic_kapi_no: 'İç kapı no', bina_adi: 'Bina adı',
   adres: 'Adres (ayrıştırılır)', musteri_adi: 'Müşteri adı', telefon: 'Telefon', eposta: 'E-posta', rapor_tipi: 'Rapor türü', rapor_tarihi: 'Rapor tarihi',
   muayene_tarihi: 'Muayene tarihi', sonuc: 'Sonuç', aciklama: 'Sonuç açıklaması', eski_rapor_no: 'Eski rapor no', tesisat_no: 'Tesisat no',
-  abone_no: 'Abone no', yakma_tertibati: 'Yakma tertibatı', baca_konumu: 'Baca konumu', muayeneyi_yapan: 'Muayeneyi yapan', onaylayan: 'Onaylayan',
+  abone_no: 'Abone no', yakma_tertibati: 'Yakma tertibatı', baca_konumu: 'Baca konumu', talep_kaynagi: 'Talep kaynağı', talep_eden_firma: 'Talep eden firma', muayeneyi_yapan: 'Muayeneyi yapan', onaylayan: 'Onaylayan',
   standartlar: 'Standartlar', notlar: 'Notlar', kontrol_listesi: 'Kontrol listesi',
 };
 const MADDE_SUTUNU = /^m(\d{2})$/;            // Word dönüştürücüsünün M01…M20 kontrol listesi sütunları
@@ -192,7 +194,8 @@ export function satirDenetle(o) {
 }
 export function sablonIndir() {
   const ornek = [{ 'İl': 'Eskişehir', 'İlçe': 'Tepebaşı', 'Mahalle': 'Yenibağlar', 'Cadde/Sokak': 'Zeytin Sk.', 'Dış kapı no': '12', 'İç kapı no': '3',
-    'Bina adı': 'Zeytin Apt.', 'Müşteri adı': 'Ali Veli', 'Telefon': '05321234567', 'E-posta': 'ali@example.com', 'Rapor türü': 'Periyodik', 'Rapor tarihi': '2024-03-10',
-    'Sonuç': 'Uygun', 'Eski rapor no': 'ESK-2024-0117', 'Tesisat no': '100234', 'Abone no': '', 'Yakma tertibatı': 'B tipi' }];
+    'Bina adı': 'Zeytin Apt.', 'Müşteri adı': 'Ali Veli', 'Telefon': '05321234567', 'E-posta': 'ali@example.com', 'Rapor türü': 'Periyodik', 'Muayene tarihi': '2024-03-08', 'Rapor tarihi': '2024-03-10',
+    'Sonuç': 'Uygun', 'Sonuç açıklaması': '', 'Eski rapor no': 'ESK-2024-0117', 'Tesisat no': '100234', 'Abone no': '', 'Yakma tertibatı': 'B tipi',
+    'Baca konumu': 'Bina dışı', 'Talep kaynağı': 'Şahsi', 'Talep eden firma': '', 'Muayeneyi yapan': 'Mehmet Yılmaz' }];
   dosyayaYaz(ornek, 'gecmis-rapor-aktarim-sablonu', 'xlsx', 'Şablon');
 }

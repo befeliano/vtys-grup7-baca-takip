@@ -489,3 +489,52 @@ test('Bütünlük (0011): statü, sonuç ve aynı gün kontrol elle yazılamaz; 
   const yapan = (await q1(`select k.yapan_personel_id p from aktarim_satiri s join kontrol k on k.kontrol_id=s.olusturulan_kontrol_id where s.aktarim_id=$1 and s.satir_no=2`, [ak])).p;
   assert.equal(String(yapan), String(ID.p_muh));
 });
+
+test('Tamamlama (0012): VG-86–90 sorguları, imzalı PDF bağlama, ayrıntı günlüğü, arşiv talep kaynağı, personel araması', async () => {
+  // VG-86/87/89: istatistik yeni kırılımları döndürür
+  const ist = await olarak(db, U.yon, async () => (await q1(`select fn_istatistik(null, null) as r`)).r);
+  for (const a of ['sik_uygunsuzluk_tur_yil', 'muhendis_aylik', 'cekis_uygunluk']) assert.ok(Array.isArray(ist[a]), a);
+  assert.ok(ist.muhendis_aylik.some(x => x.ad === 'Mehmet Yılmaz' && x.kontrol > 0), 'mühendis aylık sayısı');
+  // VG-88: süre parametresi düşürülünce onaylı projesi olup montajı yapılmamış yeni baca listelenir
+  await q(`update sistem_parametresi set deger='-1' where parametre_adi='yeni_baca_bekleme_gun'`);
+  const yb = await olarak(db, U.yon, async () => (await q(`select * from fn_tamamlanmamis_yeni_baca()`)));
+  await q(`update sistem_parametresi set deger='90' where parametre_adi='yeni_baca_bekleme_gun'`);
+  const beklenen = (await q1(`select count(distinct k.baca_id)::int n from kontrol k join rapor r on r.kontrol_id=k.kontrol_id and r.durum='ONAYLANDI'
+      join baca b on b.baca_id=k.baca_id where b.baca_statusu='YENI' and b.aktif_mi and k.sonuc='UYGUN' and k.kontrol_turu in ('PROJE','MONTAJ')`)).n;
+  assert.ok(yb.length <= beklenen && (beklenen === 0 || yb.length > 0), `yeni baca listesi ${yb.length}/${beklenen}`);
+  // VG-90: aynı adlı iki müşteri olası mükerrer olarak listelenir
+  await q(`insert into musteri (ad_unvan, musteri_tipi, telefon) values ('Kemal Öztürk','SAHIS','05321112233'), ('KEMAL ÖZTÜRK','SAHIS','05329998877')`);
+  const muk = await olarak(db, U.yon, async () => (await q1(`select fn_olasi_mukerrer(500) as r`)).r);
+  assert.ok(muk.musteri.some(x => x.neden === 'Aynı ad' && /kemal/i.test(x.ad1)));
+  // FR-44: imzalı PDF yüklenince onaylı rapora bağlanır
+  const r1 = await q1(`select rapor_id, kontrol_id from rapor where durum='ONAYLANDI' and kaynak='SISTEM' order by rapor_id limit 1`);
+  const kul = (await q1(`select kullanici_id from kullanici where auth_kullanici_id=$1`, [U.onay])).kullanici_id;
+  const dosya = (await q1(`insert into ek_dosya (kontrol_id, dosya_turu, dosya_adi, dosya_yolu, boyut_bayt, yukleyen_id)
+      values ($1,'IMZALI_RAPOR','imzali.pdf',$2,1000,$3) returning dosya_id`, [r1.kontrol_id, `${r1.kontrol_id}/imzali.pdf`, kul])).dosya_id;
+  assert.equal(String((await q1(`select imzali_pdf_dosya_id d from rapor where rapor_id=$1`, [r1.rapor_id])).d), String(dosya));
+  assert.equal(await kod(() => q(`insert into ek_dosya (kontrol_id, dosya_turu, dosya_adi, dosya_yolu, boyut_bayt, yukleyen_id) values ($1,'DIGER','x.exe','x/x.exe',5,$2)`, [r1.kontrol_id, kul])), '23514');
+  // VG-38: kontrol ayrıntısı değişince işlem günlüğüne tek özet satırı düşer
+  const baca = (await q1(`insert into baca (bina_id, yakma_tertibati, baca_konumu, baca_statusu) values ($1,'B_TIPI','BINA_DISI','MEVCUT') returning baca_id`, [ID.bina])).baca_id;
+  const temel = { baca_id: baca, musteri_id: ID.musteri, kontrol_turu: 'PERIYODIK', talep_kaynagi: 'SAHSI', muayene_tarihi: '2026-11-05', yapan_personel_id: ID.p_muh };
+  const kk = await olarak(db, U.muh, async () => (await q1(`select sp_kontrol_kaydet($1::jsonb) as r`, [jsonb({ kontrol: temel })])).r);
+  const once = (await q1(`select count(*)::int n from islem_logu where tablo_adi='kontrol_ayrinti' and kayit_anahtari=$1`, [String(kk.kontrol_id)])).n;
+  const maddeler = (await tumMaddeler()).slice(0, 2);
+  await olarak(db, U.muh, () => q(`select sp_kontrol_kaydet($1::jsonb)`, [jsonb({ beklenen_surum: kk.surum, kontrol: { ...temel, kontrol_id: kk.kontrol_id }, madde_sonuclari: maddeler })]));
+  const log = await q1(`select islem_turu, yeni_deger from islem_logu where tablo_adi='kontrol_ayrinti' and kayit_anahtari=$1 order by log_id desc limit 1`, [String(kk.kontrol_id)]);
+  assert.equal((await q1(`select count(*)::int n from islem_logu where tablo_adi='kontrol_ayrinti' and kayit_anahtari=$1`, [String(kk.kontrol_id)])).n, once + 1);
+  assert.equal(Object.keys(log.yeni_deger.maddeler).length, 2);
+  // VG-83: kontroller görünümünde personel adıyla arama
+  const bul = await olarak(db, U.buro, async () => (await q(`select kontrol_id from v_kontrol_liste where ara ilike '%mehmet%' and ara ilike '%yilmaz%'`)));
+  assert.ok(bul.some(x => String(x.kontrol_id) === String(kk.kontrol_id)));
+  // FR-58: arşivde "Esgaz" talepli satır gaz dağıtım talebi olarak kaydedilir
+  await q(`insert into firma (unvan, firma_turu) values ('Esgaz Eskişehir Doğalgaz Dağıtım','GAZ_DAGITIM')`);
+  const ak = await olarak(db, U.buro, async () => (await q1(`insert into aktarim_kaydi (kullanici_id, kaynak_dosya_adi) values (fn_kullanici_id(), 'gaz.xlsx') returning aktarim_id`)).aktarim_id);
+  const d = await olarak(db, U.buro, async () => (await q1(`select sp_arsiv_satiri_aktar($1,1,$2::jsonb) as d`, [ak, jsonb({ il: 'Eskişehir', ilce: 'Odunpazarı',
+      mahalle: 'Şirintepe', cadde_sokak: 'Menekşe Bulvarı', dis_kapi_no: '77', musteri_adi: 'Nur Ak', rapor_tipi: 'RPR003', rapor_tarihi: '2025-02-01', sonuc: 'UYGUN',
+      talep_kaynagi: 'Esgaz', talep_eden_firma: 'Esgaz' })])).d);
+  assert.equal(d, 'BASARILI');
+  const tk = await q1(`select k.talep_kaynagi, f.unvan from aktarim_satiri s join kontrol k on k.kontrol_id=s.olusturulan_kontrol_id join firma f on f.firma_id=k.talep_eden_firma_id where s.aktarim_id=$1`, [ak]);
+  assert.equal(tk.talep_kaynagi, 'GAZ_DAGITIM');
+  // NFR-01: RLS işlevleri tek seferlik alt sorguya alınmış
+  assert.equal((await q1(`select count(*)::int n from pg_policies where schemaname='public' and qual ~ 'fn_aktif_mi\\(\\)' and qual !~* 'select fn_aktif_mi'`)).n, 0);
+});

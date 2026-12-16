@@ -1,5 +1,5 @@
-// Service worker: uygulama kabuğunu önbelleğe alır (çevrimdışı açılış). Veri çağrıları (Supabase) önbelleğe alınmaz.
-const SURUM = 'baca-takip-v8';
+﻿// Service worker: uygulama kabuÄŸunu Ã¶nbelleÄŸe alÄ±r (Ã§evrimdÄ±ÅŸÄ± aÃ§Ä±lÄ±ÅŸ). Veri Ã§aÄŸrÄ±larÄ± (Supabase) Ã¶nbelleÄŸe alÄ±nmaz.
+const SURUM = 'baca-takip-v9';
 const KABUK = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'css/app.css', 'assets/adil-amblem.png', 'assets/favicon.png', 'assets/adil-logo.png',
   'assets/fonts/onest-latin.woff2', 'assets/fonts/onest-latin-ext.woff2',
   'vendor/supabase.js', 'vendor/xlsx.full.min.js', 'vendor/qrcode.js',
@@ -13,10 +13,10 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return;           // Supabase vb. dış çağrılara dokunma
+  if (e.request.method !== 'GET' || u.origin !== location.origin) return;           // Supabase vb. dÄ±ÅŸ Ã§aÄŸrÄ±lara dokunma
   if (u.pathname.startsWith('/demo-sql/')) return;
-  // ağ öncelikli (güncel sürüm), ağ yoksa önbellek; başarılı yanıtlar önbelleğe yazılır
-  // navigate isteği RequestInit ile yeniden kurulamaz; diğerleri HTTP önbelleği atlanarak (no-cache) sorulur
+  // aÄŸ Ã¶ncelikli (gÃ¼ncel sÃ¼rÃ¼m), aÄŸ yoksa Ã¶nbellek; baÅŸarÄ±lÄ± yanÄ±tlar Ã¶nbelleÄŸe yazÄ±lÄ±r
+  // navigate isteÄŸi RequestInit ile yeniden kurulamaz; diÄŸerleri HTTP Ã¶nbelleÄŸi atlanarak (no-cache) sorulur
   e.respondWith(fetch(e.request.mode === 'navigate' ? e.request : new Request(e.request, { cache: 'no-cache' })).then(r => {
     if (r.ok && r.type === 'basic') { const kopya = r.clone(); caches.open(SURUM).then(c => c.put(e.request, kopya)); }
     return r;

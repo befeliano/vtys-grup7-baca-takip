@@ -85,6 +85,7 @@ export async function render({ kok, prm, kullanici, durum, git, yenile }) {
     liste('rapor', { filtre: q => q.eq('rapor_no', r.rapor_no), sira: 'revizyon_no', artan: true, say: false }),
     tek('kontrol', 'kontrol_id', r.kontrol_id),
   ]);
+  const imzali = r.imzali_pdf_dosya_id ? await tek('ek_dosya', 'dosya_id', r.imzali_pdf_dosya_id) : null;   // FR-44
   const personelId = kullanici.personel_id;
   const onaylayabilir = taslak && yetkili('onay', kullanici.rol) && kullanici.onay_yetkisi && personelId !== kontrol.yapan_personel_id;
   const onayEngel = taslak && yetkili('onay', kullanici.rol) && personelId === kontrol.yapan_personel_id;
@@ -95,6 +96,7 @@ export async function render({ kok, prm, kullanici, durum, git, yenile }) {
     ${taslak ? `<a class="btn" href="#/kontrol/${r.kontrol_id}">Kontrole dön</a>` : `<a class="btn" href="#/kontrol/${r.kontrol_id}">Kontrol kaydı</a>`}
     ${onaylayabilir ? '<button class="btn birincil" id="onayla">Raporu onayla</button>' : ''}
     ${revizyonAc ? '<button class="btn" id="revizyon">Revizyon aç</button>' : ''}
+    ${imzali ? `<button class="btn" id="imzali" title="${esc(imzali.dosya_adi)}">İmzalı PDF</button>` : ''}
     <button class="btn" data-indir="json" title="Rapor verisini JSON olarak indir">JSON</button><button class="btn" data-indir="xml" title="Rapor verisini XML olarak indir">XML</button>
     ${r.durum !== 'TASLAK' ? '<button class="btn birincil" id="yazdir">Yazdır / PDF</button>' : '<button class="btn" id="yazdir">Yazdır</button>'}</div>
   ${onayEngel ? '<div class="uyari-kutu no-print" style="margin-bottom:14px">Bu raporu siz hazırladığınız için onaylayamazsınız; ikinci bir onay mühendisi onaylamalıdır.</div>' : ''}
@@ -103,6 +105,10 @@ export async function render({ kok, prm, kullanici, durum, git, yenile }) {
   ${zincir.satirlar.length > 1 ? `<div class="satir no-print kucuk" style="margin-bottom:12px"><span class="muted">Revizyon zinciri:</span>${zincir.satirlar.map(x => `<a class="etiket ${x.rapor_id === id ? 'teal' : ''}" href="#/rapor/${x.rapor_id}">Rev.${x.revizyon_no} ${etiket('rapor_durumu', x.durum)}</a>`).join('')}</div>` : ''}
   <div class="rapor-kap">${r.kaynak === 'ARSIV' ? arsivHtml(r, g, kontrol) : raporHtml(r, g, taslak)}</div>`;
 
+  $('#imzali')?.addEventListener('click', async () => {
+    const u = await sb().storage.from('ek-dosyalar').createSignedUrl(imzali.dosya_yolu, 120);
+    if (u.error) toast(u.error.message, 'hata'); else window.open(u.data.signedUrl, '_blank');
+  });
   $('#yazdir').onclick = () => window.print();
   $$('[data-indir]', kok).forEach(b => b.onclick = () => raporIndir(r, g, b.dataset.indir));
   $('#onayla')?.addEventListener('click', async () => {

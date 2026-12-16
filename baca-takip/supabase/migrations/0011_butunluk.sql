@@ -35,6 +35,10 @@ begin
   if new.muayene_tarihi > current_date then
     raise exception 'Muayene tarihi gelecekte olamaz.' using errcode = 'VT002';
   end if;
+  if tg_op = 'UPDATE' and new.muayene_tarihi is distinct from old.muayene_tarihi
+     and exists (select 1 from rapor r where r.kontrol_id = new.kontrol_id and r.rapor_tarihi < new.muayene_tarihi) then
+    raise exception 'Muayene tarihi, bu kontrolün rapor tarihinden sonraya alınamaz.' using errcode = 'VT002';
+  end if;
   if tg_op = 'INSERT' and not new.revizyon_mu and exists (
        select 1 from kontrol k where k.baca_id = new.baca_id and k.kontrol_turu = new.kontrol_turu
           and k.muayene_tarihi = new.muayene_tarihi and k.durum <> 'IPTAL' and not k.revizyon_mu) then

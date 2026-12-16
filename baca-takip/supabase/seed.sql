@@ -222,3 +222,12 @@ select sp_hatirlatma_planla(30);
 select set_config('request.jwt.claim.sub', '', false);
 update eposta_kaydi set durum = 'GONDERILDI', gonderim_zamani = now(), deneme_sayisi = 1
  where eposta_id = (select min(eposta_id) from eposta_kaydi);
+
+-- Demo: geçmiş tarihli raporların onay zamanı, rapor tarihinin öğleden sonrasına çekilir (yoksa "bugün onaylandı"
+-- görünür ve onay süresi istatistiği yanıltıcı olur). Onaylı rapor kilidi yalnız bu güncelleme için kapatılır.
+alter table rapor disable trigger tg_01_kilit;
+alter table rapor disable trigger tg_03_denetim;
+update rapor set onay_zamani = rapor_tarihi + time '15:30'
+ where kaynak = 'SISTEM' and onay_zamani is not null and onay_zamani::date > rapor_tarihi;
+alter table rapor enable trigger tg_03_denetim;
+alter table rapor enable trigger tg_01_kilit;

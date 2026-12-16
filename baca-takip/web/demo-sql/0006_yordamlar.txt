@@ -122,6 +122,20 @@ end $$;
 -- ---------------------------------------------------------------------
 -- Kontrol kaydetme (çevrimiçi ve çevrimdışı eşitleme ortak yordamı)
 -- ---------------------------------------------------------------------
+-- VG-38: kontrolün ayrıntı tabloları (madde sonuçları, çekiş, sızdırmazlık, standart, not) tek bir JSON özetinde
+-- toplanır; sp_kontrol_kaydet kayıttan önce ve sonra bu özeti karşılaştırır, değiştiyse işlem günlüğüne tek satır yazar.
+create or replace function fn_kontrol_detay_ozeti(p_kontrol_id bigint) returns jsonb
+language sql stable set search_path = public as $$
+  select jsonb_build_object(
+    'maddeler', (select jsonb_object_agg(madde_id, jsonb_build_object('sonuc', sonuc, 'aciklama', aciklama)) from kontrol_madde_sonucu where kontrol_id = p_kontrol_id),
+    'cekis', (select jsonb_agg((to_jsonb(c) - 'hesap_id' - 'kontrol_id') || jsonb_build_object('yukler',
+               (select jsonb_agg(to_jsonb(y) - 'hesap_id' - 'yuk_id' order by y.yuk_durumu) from cekis_yuk_degeri y where y.hesap_id = c.hesap_id)))
+               from cekis_hesabi c where c.kontrol_id = p_kontrol_id),
+    'sizdirmazlik', (select jsonb_agg(to_jsonb(s) - 'test_id' - 'kontrol_id') from sizdirmazlik_testi s where s.kontrol_id = p_kontrol_id),
+    'standartlar', (select jsonb_agg(standart_id order by standart_id) from kontrol_standart where kontrol_id = p_kontrol_id),
+    'notlar', (select jsonb_agg(jsonb_build_object('not_id', not_id, 'metin', serbest_metin) order by sira_no) from kontrol_notu where kontrol_id = p_kontrol_id));
+$$;
+
 create or replace function sp_kontrol_kaydet(p_payload jsonb) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
@@ -129,7 +143,7 @@ declare
   k jsonb := coalesce(p_payload -> 'kontrol', '{}'::jsonb);
   v_id bigint; v_istemci uuid; v_mevcut kontrol%rowtype; v_yeni kontrol%rowtype;
   v_beklenen int := nullif(p_payload ->> 'beklenen_surum', '')::int;
-  c jsonb; v_hesap bigint; y jsonb; s jsonb; v_ilk boolean := false;
+  c jsonb; v_hesap bigint; y jsonb; s jsonb; v_ilk boolean := false; v_detay_once jsonb; v_detay_sonra jsonb;
 begin
   v_id      := nullif(k ->> 'kontrol_id', '')::bigint;
   v_istemci := nullif(k ->> 'istemci_kimligi', '')::uuid;
@@ -158,6 +172,7 @@ begin
     if v_mevcut.durum <> 'ACIK' then
       raise exception 'Yalnızca açık kontrol düzenlenebilir.' using errcode = 'VT004';
     end if;
+    v_detay_once := fn_kontrol_detay_ozeti(v_id);
     v_yeni := jsonb_populate_record(v_mevcut, k);
     update kontrol set musteri_id = v_yeni.musteri_id, talep_kaynagi = v_yeni.talep_kaynagi,
            talep_eden_firma_id = v_yeni.talep_eden_firma_id, talep_tarihi = v_yeni.talep_tarihi,
@@ -234,6 +249,12 @@ begin
       from jsonb_array_elements(p_payload -> 'notlar') with ordinality as t(e, ord);
   end if;
 
+  v_detay_sonra := fn_kontrol_detay_ozeti(v_id);
+  if v_detay_sonra is distinct from v_detay_once then
+    insert into islem_logu (tablo_adi, kayit_anahtari, islem_turu, eski_deger, yeni_deger, kullanici_id)
+    values ('kontrol_ayrinti', v_id::text, case when v_ilk then 'INSERT' else 'UPDATE' end::islem_turu,
+            v_detay_once, v_detay_sonra, v_kul);
+  end if;
   select * into v_mevcut from kontrol where kontrol_id = v_id;
   return jsonb_build_object('sonuc', 'BASARILI', 'kontrol_id', v_id, 'surum', v_mevcut.surum);
 end $$;
@@ -499,7 +520,7 @@ returns aktarim_durumu
 language plpgsql security definer set search_path = public, extensions as $$
 declare
   v_kul bigint := fn_yetki_zorunlu('BURO');   -- VG-99: arşiv aktarımını büro yapar
-  v_per bigint := fn_personel_id(); v_yapan bigint;
+  v_per bigint := fn_personel_id(); v_yapan bigint; v_talep talep_kaynagi; v_talep_firma bigint;
   v_durum aktarim_durumu := 'BASARILI'; v_hata text; v_bina bigint := p_bina_id; v_skor numeric := null; v_kontrol bigint;
   v_il smallint; v_ilce int; v_musteri bigint; v_baca bigint; v_tur kontrol_turu; v_tip rapor_tipi; v_tarih date; v_muayene date;
   v_ad text; v_tel text; v_sonuc kontrol_sonucu; v_aday record; v_anahtar text; v_ayni numeric; v_uyari numeric;
@@ -580,7 +601,7 @@ begin
       if v_bina is null then
         insert into bina (ilce_id, mahalle, cadde_sokak, dis_kapi_no, ic_kapi_no, bina_adi, adres_ham, adres_normalize)
         values (v_ilce, p_ham ->> 'mahalle', p_ham ->> 'cadde_sokak', p_ham ->> 'dis_kapi_no', p_ham ->> 'ic_kapi_no',
-                p_ham ->> 'bina_adi', '', '')
+                p_ham ->> 'bina_adi', left(coalesce(btrim(p_ham ->> 'adres'), ''), 300), '')   -- FR-03: belgedeki özgün adres metni
         returning bina_id into v_bina;
         v_skor := coalesce(v_skor, 1);
       end if;
@@ -627,9 +648,30 @@ begin
       select coalesce((select p.personel_id from personel p
                         where fn_ad_normalize(p.ad || ' ' || p.soyad) = fn_ad_normalize(coalesce(p_ham ->> 'muayeneyi_yapan', ''))
                         order by p.aktif_mi desc, p.personel_id limit 1), v_per) into v_yapan;
-      insert into kontrol (baca_id, musteri_id, kontrol_turu, talep_kaynagi, muayene_tarihi, yapan_personel_id, sonuc, durum,
+      -- talep kaynağı (FR-58): "gaz/Esgaz" → gaz dağıtım (firma adı eşleşirse ya da tek gaz dağıtım firması varsa),
+      -- "montaj/firma" → montaj firması; boş ya da tanınmazsa şahsi.
+      v_talep := case when fn_tr_sade(p_ham ->> 'talep_kaynagi') ~ 'gaz' then 'GAZ_DAGITIM'
+                      when fn_tr_sade(p_ham ->> 'talep_kaynagi') ~ 'montaj|firma' then 'MONTAJ_FIRMASI' else 'SAHSI' end::talep_kaynagi;
+      v_talep_firma := null;
+      if v_talep in ('GAZ_DAGITIM', 'MONTAJ_FIRMASI') then
+        select f.firma_id into v_talep_firma from firma f
+         where f.aktif_mi and nullif(btrim(coalesce(p_ham ->> 'talep_eden_firma', '')), '') is not null
+           and fn_ad_normalize(f.unvan) like '%' || fn_ad_normalize(p_ham ->> 'talep_eden_firma') || '%'
+         order by f.firma_id limit 1;
+        if v_talep_firma is null and v_talep = 'GAZ_DAGITIM' and (select count(*) from firma where firma_turu = 'GAZ_DAGITIM' and aktif_mi) = 1 then
+          select firma_id into v_talep_firma from firma where firma_turu = 'GAZ_DAGITIM' and aktif_mi;
+        end if;
+        if v_talep = 'MONTAJ_FIRMASI' and v_talep_firma is null then
+          select montajci_firma_id into v_talep_firma from baca where baca_id = v_baca;
+          if v_talep_firma is null then v_talep := 'SAHSI'; end if;
+        end if;
+        if v_talep = 'GAZ_DAGITIM' and v_talep_firma is null then
+          raise exception 'Gaz dağıtım talebi için firma bulunamadı: %', coalesce(p_ham ->> 'talep_eden_firma', '(boş)');
+        end if;
+      end if;
+      insert into kontrol (baca_id, musteri_id, kontrol_turu, talep_kaynagi, talep_eden_firma_id, muayene_tarihi, yapan_personel_id, sonuc, durum,
                            sonuc_aciklamasi, olusturan_kullanici_id)
-      values (v_baca, v_musteri, v_tur, 'SAHSI', v_muayene, v_yapan, v_sonuc, 'TAMAMLANDI',
+      values (v_baca, v_musteri, v_tur, v_talep, v_talep_firma, v_muayene, v_yapan, v_sonuc, 'TAMAMLANDI',
               case when v_sonuc = 'UYGUN_DEGIL' then coalesce(p_ham ->> 'aciklama', 'Arşiv aktarımı') end, v_kul)
       returning kontrol_id into v_kontrol;
       -- VG-95 / VG-96: sistem biçimindeki eski rapor numarası aynen korunur; sayaç o numaranın devamından sürer.
@@ -782,7 +824,37 @@ language sql stable set search_path = public as $$
           from r join kontrol_madde_sonucu s on s.kontrol_id = r.kontrol_id join kontrol_maddesi m on m.madde_id = s.madde_id
          group by m.madde_id, m.sira_no, m.madde_metni
         having count(*) filter (where s.sonuc = 'UD') > 0
-         order by 4 desc limit 10) x), '[]'))
+         order by 4 desc limit 10) x), '[]'),
+    -- VG-86: en sık uygun değil çıkan maddeler, kontrol türü ve yıl kırılımında (her grupta ilk 5)
+    'sik_uygunsuzluk_tur_yil', coalesce((select jsonb_agg(x order by x.yil desc, x.kontrol_turu, x.sira) from (
+        select * from (
+          select g.*, rank() over (partition by g.kontrol_turu, g.yil order by g.uygun_degil desc, g.sira_no) sira from (
+            select k.kontrol_turu, extract(year from r.rapor_tarihi)::int yil, m.sira_no, m.madde_metni, count(*) uygun_degil
+              from r join kontrol k on k.kontrol_id = r.kontrol_id join kontrol_madde_sonucu s on s.kontrol_id = r.kontrol_id and s.sonuc = 'UD'
+              join kontrol_maddesi m on m.madde_id = s.madde_id
+             group by 1, 2, 3, 4) g) t where t.sira <= 5) x), '[]'),
+    -- VG-87: mühendis bazında aylık kontrol sayısı ve muayene ile onay arasındaki ortalama süre (gün)
+    'muhendis_aylik', coalesce((select jsonb_agg(x order by x.ay desc, x.ad) from (
+        select p.ad || ' ' || p.soyad ad, to_char(k.muayene_tarihi, 'YYYY-MM') ay, count(*) kontrol,
+               round(avg(ra.onay_zamani::date - k.muayene_tarihi) filter (where r.kaynak = 'SISTEM'), 1) ort_onay_gun
+          from r join kontrol k on k.kontrol_id = r.kontrol_id join rapor ra on ra.rapor_id = r.rapor_id
+          join personel p on p.personel_id = k.yapan_personel_id
+         group by p.personel_id, p.ad, p.soyad, 2) x), '[]'),
+    -- VG-89: ısıl güç aralığı ve yakıt türüne göre çekiş hesabı uygunluk oranı
+    'cekis_uygunluk', coalesce((select jsonb_agg(x order by x.yakit_turu, x.sira) from (
+        select g.yakit_turu, g.sira, g.aralik, count(*) hesap, count(*) filter (where g.genel_sonuc = 'UYGUN') uygun,
+               round(100.0 * count(*) filter (where g.genel_sonuc = 'UYGUN') / count(*), 1) oran
+          from (select distinct on (c.hesap_id) c.hesap_id, c.genel_sonuc, y.yakit_turu,
+                       case when y.isil_guc_kcal_h <= 20640 then 1 when y.isil_guc_kcal_h <= 42990 then 2
+                            when y.isil_guc_kcal_h <= 85985 then 3 else 4 end sira,
+                       case when y.isil_guc_kcal_h <= 20640 then '≤ 24 kW' when y.isil_guc_kcal_h <= 42990 then '24–50 kW'
+                            when y.isil_guc_kcal_h <= 85985 then '50–100 kW' else '> 100 kW' end aralik
+                  from r join cekis_hesabi c on c.kontrol_id = r.kontrol_id
+                  join kontrol k on k.kontrol_id = r.kontrol_id
+                  join yakici_cihaz y on y.baca_id = k.baca_id and y.aktif_mi
+                 where c.genel_sonuc is not null
+                 order by c.hesap_id, y.isil_guc_kcal_h desc) g
+         group by g.yakit_turu, g.sira, g.aralik) x), '[]'))
 $$;
 -- Herkese açık rapor doğrulama: kişisel veri veya tam adres dönmez
 create or replace function fn_rapor_dogrula(p_kod text) returns jsonb

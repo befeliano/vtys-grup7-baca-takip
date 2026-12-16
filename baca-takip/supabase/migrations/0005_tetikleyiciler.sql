@@ -28,6 +28,11 @@ begin
   new.dis_kapi_no     := nullif(btrim(coalesce(new.dis_kapi_no, '')), '');
   new.ic_kapi_no      := nullif(btrim(coalesce(new.ic_kapi_no, '')), '');
   new.adres_normalize := fn_bina_anahtar(new.mahalle, new.cadde_sokak, new.dis_kapi_no, new.ic_kapi_no);
+  -- adres parçaları düzenlenip özgün metin elle değiştirilmediyse, ekranda eski adres kalmasın diye metin yeniden kurulur
+  if tg_op = 'UPDATE' and new.adres_ham is not distinct from old.adres_ham
+     and (new.mahalle, new.cadde_sokak, new.dis_kapi_no, new.ic_kapi_no) is distinct from (old.mahalle, old.cadde_sokak, old.dis_kapi_no, old.ic_kapi_no) then
+    new.adres_ham := '';
+  end if;
   if coalesce(new.adres_ham, '') = '' then
     new.adres_ham := concat_ws(' ', new.mahalle, new.cadde_sokak,
                                case when new.dis_kapi_no is not null then 'No:' || new.dis_kapi_no end,
