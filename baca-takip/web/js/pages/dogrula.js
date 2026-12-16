@@ -4,7 +4,7 @@ import { rpc } from '../data/api.js';
 
 export async function render({ kok, kod }) {
   kok.innerHTML = `<div class="bekliyor-sayfa" style="align-items:start;padding-top:8vh"><div class="bekliyor-kutu yigin" style="width:min(520px,100%);text-align:left">
-    <div class="satir"><svg viewBox="0 0 48 48" width="36" height="36"><use href="assets/icon.svg#logo"/></svg><b>Baca Takip · Rapor doğrulama</b></div>
+    <div class="satir"><img class="amblem " src="assets/adil-amblem.png" width="36" height="36" alt="Adil Muayene"><b>Baca Takip · Rapor doğrulama</b></div>
     <h1>Raporu doğrulayın</h1><p class="muted">Raporun üzerindeki doğrulama kodunu girin ya da QR kodu okutun.</p>
     <form id="f" class="satir" style="flex-wrap:nowrap"><input type="text" id="kod" placeholder="Doğrulama kodu" value="${esc(kod)}" autocomplete="off" style="text-transform:uppercase"><button class="btn birincil" type="submit">Sorgula</button></form>
     <div id="sonuc"></div></div></div>`;

@@ -232,8 +232,7 @@ details.kart summary { cursor: pointer; font-weight: 600; }
 .yan .etiket.teal { background: var(--lacivert-3); color: #fff; }
 /* Firma logosu (Adil Muayene) */
 .firma-logo { display: block; height: auto; }
-.marka-logo { background: #FBF8F1; padding: 10px 14px; border-bottom: 3px solid #E8A33D; }
-.marka-logo .firma-logo { width: 100%; max-width: 168px; margin: 0 auto; }
 .giris-logo { width: 190px; margin-bottom: 8px; }
-.yukleme-firma { width: 150px; margin: 6px auto 0; opacity: .9; }
 .rapor-logo { height: 46px; width: auto; flex: none; margin-right: 10px; }
+.amblem { display: block; flex: none; background: #fff; border-radius: 4px; padding: 2px; object-fit: contain; }
+.marka .amblem { width: 34px; height: 34px; }

@@ -44,7 +44,7 @@ function kabukHtml() {
     : `<a href="#${m.yol}" data-yol="${m.yol}">${IKON[m.ikon]}<span>${esc(m.ad)}</span>${m.rozet ? `<span class="rozet" data-rozet="${m.rozet}" hidden></span>` : ''}</a>`).join('');
   return `<div class="kabuk">
     <aside class="yan" id="yan">
-      <div class="marka-logo"><img class="firma-logo" src="assets/adil-logo.png" alt="Adil Muayene Kontrol ve Eğitim"></div><div class="marka"><svg viewBox="0 0 48 48"><use href="assets/icon.svg#logo"/></svg><div><b>Baca Takip</b><small>${esc(cfg.firmaAdi || 'Adil Muayene')}</small></div></div>
+      <div class="marka"><img class="amblem " src="assets/adil-amblem.png" width="34" height="34" alt="Adil Muayene"><div><b>Baca Takip</b><small>${esc(cfg.firmaAdi || 'Adil Muayene')}</small></div></div>
       <nav class="menu">${menu}</nav>
       <div class="yan-alt">
         <div class="satir" style="gap:10px;flex-wrap:nowrap"><span class="etiket teal" style="width:34px;height:34px;border-radius:3px;justify-content:center;font-size:.8rem">${esc(adSoyadBas(k.ad_soyad))}</span>
