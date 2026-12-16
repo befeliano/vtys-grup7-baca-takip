@@ -263,6 +263,9 @@ export async function render({ kok, prm, kullanici, durum, git, yenile }) {
   const uyar = e => { if (kirli) { e.preventDefault(); e.returnValue = ''; } };
   window.addEventListener('beforeunload', uyar);
   window.addEventListener('hashchange', () => window.removeEventListener('beforeunload', uyar), { once: true });
+  const esitlendi = e => { if (Number(e.detail?.kontrol_id) === id && e.detail.surum) surum = e.detail.surum; };
+  window.addEventListener('taslak-esitlendi', esitlendi);
+  window.addEventListener('hashchange', () => window.removeEventListener('taslak-esitlendi', esitlendi), { once: true });
 
   // ---- kaydetme ----
   function payloadOlustur() {
@@ -288,9 +291,15 @@ export async function render({ kok, prm, kullanici, durum, git, yenile }) {
       surum = r.surum; kirli = false; if (!sessiz) toast('Kaydedildi.', 'basari'); return true;
     } catch (e) {
       if (e.ag || ag_hatasi_mi(e)) {
-        const ist = k.istemci_kimligi || uuid(); p.kontrol.istemci_kimligi = ist;
-        await offline.kaydet({ istemci_kimligi: ist, payload: p, baslik: `${etiket('kontrol_turu', tur)} · ${baca?.adres_ham || ''}`, kontrol_id: id });
-        kirli = false; toast('Bağlantı yok: kontrol bu cihazda saklandı, bağlantı gelince otomatik gönderilecek.', 'uyari', 7000); window.__rozetleriYenile?.(); return false;
+        // her gönderimin kendi eşitleme kimliği; aynı kontrolün bekleyen taslağı varsa o, formun son hâliyle güncellenir
+        const onceki = await offline.kontrolTaslagi(id);
+        const es = onceki?.istemci_kimligi || uuid(); p.esitleme_kimligi = es;
+        await offline.kaydet({ istemci_kimligi: es, payload: p, baslik: `${etiket('kontrol_turu', tur)} · ${baca?.adres_ham || ''}`, kontrol_id: id,
+                               ...(onceki ? { olusturma: onceki.olusturma } : {}) });
+        kirli = false;
+        toast(onceki ? 'Bağlantı yok: bu kontrolün bekleyen taslağı son hâliyle güncellendi; bağlantı gelince gönderilecek.'
+                     : 'Bağlantı yok: kontrol bu cihazda saklandı, bağlantı gelince otomatik gönderilecek.', 'uyari', 7000);
+        window.__rozetleriYenile?.(); return false;
       }
       toast(e.message, 'hata'); return false;
     } finally { if (dugme) dugme.disabled = false; }
@@ -298,7 +307,7 @@ export async function render({ kok, prm, kullanici, durum, git, yenile }) {
   async function cakismaGoster(p, r) {
     const m_ = modal({ baslik: 'Kayıt başka yerde değişmiş', govde: `<p>Bu kontrol, siz düzenlerken başka bir cihazda veya kullanıcı tarafından değiştirildi (sunucu sürümü ${r.sunucu_surumu}, sizin sürümünüz ${surum}). Üzerine yazmayı engelledik.</p>
       <p class="muted kucuk">"Sunucudaki sürümü aç" seçeneği kendi değişikliklerinizi bırakır. "Değişikliklerimi sakla" yaptıklarınızı Çevrimdışı taslaklar sayfasına ayırır.</p>`,
-      butonlar: [{ etiket: 'Değişikliklerimi sakla', tikla: async () => { const ist = uuid(); p.kontrol.istemci_kimligi = ist; await offline.kaydet({ istemci_kimligi: ist, payload: p, durum: 'CAKISMA', mesaj: 'Sürüm çakışması', baslik: `${etiket('kontrol_turu', tur)} · ${baca?.adres_ham}`, kontrol_id: id }); kirli = false; yenile(); } },
+      butonlar: [{ etiket: 'Değişikliklerimi sakla', tikla: async () => { const ist = uuid(); p.esitleme_kimligi = ist; await offline.kaydet({ istemci_kimligi: ist, payload: p, durum: 'CAKISMA', mesaj: 'Sürüm çakışması', baslik: `${etiket('kontrol_turu', tur)} · ${baca?.adres_ham}`, kontrol_id: id }); kirli = false; yenile(); } },
         { etiket: 'Sunucudaki sürümü aç', sinif: 'birincil', tikla: () => { kirli = false; yenile(); } }] });
   }
   async function raporUret() {

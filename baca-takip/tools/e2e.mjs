@@ -4,9 +4,9 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { rmSync } from 'node:fs';
 
-const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', PORT = 9334, BASE = 'http://localhost:5173';
+const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', PORT = Number(process.env.E2E_PORT || 9334), BASE = 'http://localhost:5173';
 const bekle = ms => new Promise(r => setTimeout(r, ms));
-const prof = join(tmpdir(), 'baca-e2e-prof'); rmSync(prof, { recursive: true, force: true });
+const prof = join(tmpdir(), `baca-e2e-prof-${process.pid}`); rmSync(prof, { recursive: true, force: true });   // her çalıştırmaya ayrı profil (paralel çalıştırmalar çakışmasın)
 const proc = spawn(EDGE, ['--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, `--user-data-dir=${prof}`, '--window-size=1440,1000', 'about:blank'], { stdio: 'ignore' });
 let gecen = 0, kalan = 0; const hatalar = [];
 const kontrol = (ad, kosul, ayrinti = '') => { if (kosul) { gecen++; console.log('  ✔', ad); } else { kalan++; console.log('  ✖', ad, ayrinti); } };
@@ -109,14 +109,25 @@ try {
   await cmd('Network.enable'); await cmd('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
   await bekle(500);
   kontrol('çevrimdışı şeridi görünür', await bul(`!document.querySelector('#cevrimdisi').hidden`, 5000));
+  await yaz('textarea[data-yol=\"kontrol.sonuc_aciklamasi\"]', 'Sahada ilk yazılan');
+  await tikla('#kaydet'); await bekle(1200);
   await yaz('textarea[data-yol=\"kontrol.sonuc_aciklamasi\"]', 'Sahada çevrimdışı yazıldı');
   await tikla('#kaydet'); await bekle(1500);
-  kontrol('kayıt yerel kuyruğa alındı (1)', (await kuyruk()) === 1, String(await kuyruk()));
+  kontrol('aynı kontrolde iki çevrimdışı kayıt tek taslakta birleşti (1)', (await kuyruk()) === 1, String(await kuyruk()));
   await cmd('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   kontrol('ağ gelince kuyruk boşaldı (0)', !!(await bul(`new Promise(r => { const q = indexedDB.open('baca-takip-offline', 1); q.onsuccess = () => { const c = q.result.transaction('taslaklar').objectStore('taslaklar').count(); c.onsuccess = () => r(c.result === 0); }; })`, 20000)));
   await gir('mehmet.yilmaz', '/kontrol/6');
   await bul(`document.querySelector('textarea[data-yol=\"kontrol.sonuc_aciklamasi\"]')`);
   kontrol('sunucuda açıklama güncellendi', (await ev(`document.querySelector('textarea[data-yol=\"kontrol.sonuc_aciklamasi\"]').value`)) === 'Sahada çevrimdışı yazıldı');
+  // aynı kontrolde ikinci çevrimdışı oturum (eskiden "zaten gönderildi" sayılıp kayboluyordu)
+  await cmd('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 }); await bekle(500);
+  await yaz('textarea[data-yol=\"kontrol.sonuc_aciklamasi\"]', 'İkinci çevrimdışı oturum');
+  await tikla('#kaydet'); await bekle(1500);
+  await cmd('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+  await bul(`new Promise(r => { const q = indexedDB.open('baca-takip-offline', 1); q.onsuccess = () => { const c = q.result.transaction('taslaklar').objectStore('taslaklar').count(); c.onsuccess = () => r(c.result === 0); }; })`, 20000);
+  await gir('mehmet.yilmaz', '/kontrol/6');
+  await bul(`document.querySelector('textarea[data-yol=\"kontrol.sonuc_aciklamasi\"]')`);
+  kontrol('ikinci çevrimdışı oturum da sunucuya yazıldı', (await ev(`document.querySelector('textarea[data-yol=\"kontrol.sonuc_aciklamasi\"]').value`)) === 'İkinci çevrimdışı oturum');
   ws.close();
 } catch (e) { kalan++; console.log('  ✖ senaryo kesildi:', e.message); } finally { proc.kill(); }
 if (hatalar.length) console.log('Tarayıcı hataları:\n' + hatalar.join('\n'));

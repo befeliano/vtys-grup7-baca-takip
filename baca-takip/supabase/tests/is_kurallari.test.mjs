@@ -285,6 +285,28 @@ test('Çevrimdışı eşitleme: aynı istemci kimliği tekrar gönderilirse kopy
   assert.equal(await kod(() => q(`update kontrol set surum=99, sonuc_aciklamasi='x' where kontrol_id=$1`, [a.kontrol_id])), 'VT013');
 });
 
+test('Çevrimdışı eşitleme: aynı kontrolde art arda iki çevrimdışı düzenleme ikisi de sunucuya yazılır', async () => {
+  const ist = '5b7a1c3e-2d4f-4a6b-8c9d-0e1f2a3b4c5d';
+  const baca5 = (await q1(`insert into baca (bina_id, yakma_tertibati, baca_konumu, baca_statusu) values ($1,'B_TIPI','BINA_DISI','MEVCUT') returning baca_id`, [ID.bina])).baca_id;
+  const temel = { istemci_kimligi: ist, baca_id: baca5, musteri_id: ID.musteri, kontrol_turu: 'PERIYODIK', talep_kaynagi: 'SAHSI', muayene_tarihi: '2026-11-02', yapan_personel_id: ID.p_muh };
+  const esitle = p => olarak(db, U.muh, async () => (await q1(`select sp_taslak_esitle($1::jsonb,'Tablet',now()) as r`, [jsonb(p)])).r);
+  // kontrol çevrimiçi açılır (istemci_kimligi kontrolün kalıcı kimliği)
+  const ilk = await olarak(db, U.muh, async () => (await q1(`select sp_kontrol_kaydet($1::jsonb) as r`, [jsonb({ kontrol: temel })])).r);
+  const kid = ilk.kontrol_id;
+  // 1. çevrimdışı oturum
+  const a = await esitle({ esitleme_kimligi: '11111111-1111-4111-8111-111111111111', beklenen_surum: ilk.surum, kontrol: { ...temel, kontrol_id: kid, sonuc_aciklamasi: 'birinci' } });
+  assert.equal(a.sonuc, 'BASARILI');
+  // 2. çevrimdışı oturum (aynı kontrol, yeni eşitleme kimliği) → eskiden "tekrar" sayılıp atlanıyordu
+  const b = await esitle({ esitleme_kimligi: '22222222-2222-4222-8222-222222222222', beklenen_surum: a.surum, kontrol: { ...temel, kontrol_id: kid, sonuc_aciklamasi: 'ikinci' } });
+  assert.equal(b.sonuc, 'BASARILI'); assert.ok(!b.tekrar, 'ikinci düzenleme tekrar sayılmamalı');
+  assert.equal((await q1(`select sonuc_aciklamasi s from kontrol where kontrol_id=$1`, [kid])).s, 'ikinci');
+  // aynı gönderim ağ kopması yüzünden yeniden gelirse uygulanmaz
+  const c = await esitle({ esitleme_kimligi: '22222222-2222-4222-8222-222222222222', beklenen_surum: a.surum, kontrol: { ...temel, kontrol_id: kid, sonuc_aciklamasi: 'ikinci' } });
+  assert.equal(c.tekrar, true);
+  assert.equal((await q1(`select count(*)::int n from esitleme_kaydi where kontrol_id=$1 and sonuc='BASARILI'`, [kid])).n, 2);
+  assert.equal((await q1(`select count(*)::int n from kontrol where istemci_kimligi=$1`, [ist])).n, 1);
+});
+
 test('Geçmiş rapor aktarımı: aynı bina otomatik eşleşir, benzer bina elle eşleştirmeye düşer, hatalı satır diğerlerini bozmaz', async () => {
   const ak = await olarak(db, U.buro, async () => (await q1(`insert into aktarim_kaydi (kullanici_id, kaynak_dosya_adi)
        values (fn_kullanici_id(), 'eski_raporlar.xlsx') returning aktarim_id`)).aktarim_id);

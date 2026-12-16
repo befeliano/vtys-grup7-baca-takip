@@ -21,7 +21,10 @@ export const kaydet = (kayit) => islem('readwrite', s => s.put({ durum: 'BEKLIYO
 export const liste = () => islem('readonly', s => s.getAll()).then(l => (l || []).sort((a, b) => a.olusturma.localeCompare(b.olusturma)));
 export const sil = id => islem('readwrite', s => s.delete(id));
 export const getir = id => islem('readonly', s => s.get(id));
-export async function bekleyenSayisi() { try { return (await liste()).filter(k => k.durum !== 'CAKISMA').length + (await liste()).filter(k => k.durum === 'CAKISMA').length; } catch { return 0; } }
+export async function bekleyenSayisi() { try { return (await liste()).length; } catch { return 0; } }
+/** Bu kontrol için gönderilmeyi bekleyen taslak (çakışmalar hariç). Aynı kontrolde art arda yapılan çevrimdışı
+ *  kayıtlar ayrı taslak olmaz, bu taslağı formun son hâliyle günceller (aksi hâlde ikincisi sürüm çakışmasına düşer). */
+export async function kontrolTaslagi(kontrol_id) { return (await liste()).find(t => t.kontrol_id === kontrol_id && t.durum !== 'CAKISMA'); }
 
 let calisiyor = false;
 /** Bekleyen taslakları sunucuya gönderir. Ağ yoksa sessizce durur. */
@@ -34,7 +37,11 @@ export async function senkronla(durum) {
       if (k.durum === 'CAKISMA') continue;
       try {
         const s = await rpc('sp_taslak_esitle', { p_payload: k.payload, p_cihaz: (navigator.userAgent.match(/\(([^)]+)\)/) || [, 'tarayıcı'])[1].slice(0, 90), p_istemci_zamani: k.olusturma });
-        if (s.sonuc === 'BASARILI') { await sil(k.istemci_kimligi); tamam++; }
+        if (s.sonuc === 'BASARILI') {
+          await sil(k.istemci_kimligi); tamam++;
+          // açık formun sürümü güncellensin: sonraki kayıt kendi gönderdiğimiz değişikliği "başkasının" sanmasın
+          window.dispatchEvent(new CustomEvent('taslak-esitlendi', { detail: { kontrol_id: s.kontrol_id ?? k.kontrol_id, surum: s.surum } }));
+        }
         else if (s.sonuc === 'CAKISMA') { await kaydet({ ...k, durum: 'CAKISMA', mesaj: s.mesaj, sunucu_surumu: s.sunucu_surumu }); sorun++; }
         else { await kaydet({ ...k, durum: 'HATA', mesaj: s.mesaj, deneme: (k.deneme || 0) + 1 }); sorun++; }
       } catch (e) {
