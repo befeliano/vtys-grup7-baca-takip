@@ -1,5 +1,5 @@
 // Service worker: uygulama kabuğunu önbelleğe alır (çevrimdışı açılış). Veri çağrıları (Supabase) önbelleğe alınmaz.
-const SURUM = 'baca-takip-v6';
+const SURUM = 'baca-takip-v7';
 const KABUK = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'css/app.css', 'assets/adil-amblem.png', 'assets/favicon.png', 'assets/adil-logo.png',
   'assets/fonts/onest-latin.woff2', 'assets/fonts/onest-latin-ext.woff2',
   'vendor/supabase.js', 'vendor/xlsx.full.min.js', 'vendor/qrcode.js',
@@ -16,7 +16,8 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;           // Supabase vb. dış çağrılara dokunma
   if (u.pathname.startsWith('/demo-sql/')) return;
   // ağ öncelikli (güncel sürüm), ağ yoksa önbellek; başarılı yanıtlar önbelleğe yazılır
-  e.respondWith(fetch(e.request).then(r => {
+  // navigate isteği RequestInit ile yeniden kurulamaz; diğerleri HTTP önbelleği atlanarak (no-cache) sorulur
+  e.respondWith(fetch(e.request.mode === 'navigate' ? e.request : new Request(e.request, { cache: 'no-cache' })).then(r => {
     if (r.ok && r.type === 'basic') { const kopya = r.clone(); caches.open(SURUM).then(c => c.put(e.request, kopya)); }
     return r;
   }).catch(() => caches.match(e.request).then(r => r || (e.request.mode === 'navigate' ? caches.match('index.html') : Response.error()))));

@@ -236,3 +236,9 @@ details.kart summary { cursor: pointer; font-weight: 600; }
 .rapor-logo { height: 46px; width: auto; flex: none; margin-right: 10px; }
 .amblem { display: block; flex: none; background: #fff; border-radius: 4px; padding: 2px; object-fit: contain; }
 .marka .amblem { width: 34px; height: 34px; }
+/* Sol menü: kaydırma çubuğu gizli (gerekirse tekerlekle kayar), öğeler sığacak kadar sıkı */
+.yan { scrollbar-width: none; -ms-overflow-style: none; }
+.yan::-webkit-scrollbar { display: none; }
+.menu a { padding: 7px 10px; }
+.menu-baslik { padding: 11px 10px 4px; }
+.marka { padding: 13px 16px; }

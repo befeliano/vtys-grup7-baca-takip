@@ -27,7 +27,8 @@ DirectoryIndex index.html
 
 # Güncelleme hemen görünsün: uygulama kabuğu ve ayar dosyası önbelleğe alınmasın
 <IfModule mod_headers.c>
-  <FilesMatch "^(index\.html|config\.js|sw\.js|manifest\.webmanifest)$">
+  # html/js/css her açılışta sunucuya sorulur (değişmediyse 304 ile hızlı döner); güncelleme hemen görünür
+  <FilesMatch "\.(html|js|mjs|css|json|webmanifest|txt)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
