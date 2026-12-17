@@ -13,10 +13,13 @@
 
 -- ---------- 1) açıklama sözlüğü ----------
 -- sablon: aynı fonksiyonu kullanan tetikleyicinin açıklaması (%1$s = tablo adı); boşsa fonksiyon açıklaması kullanılır.
-drop table if exists pg_temp.vt_aciklama;
-create temporary table vt_aciklama (ad text primary key, aciklama text not null, sablon text);
-
-insert into vt_aciklama (ad, aciklama, sablon) values
+-- Sözlük geçici tabloda değil, tek bir DO bloğunun içinde jsonb olarak tutulur (Supabase SQL Editor'de
+-- geçici tablo sonraki bloklarda görünmeyebildiği için).
+do $vt$
+declare d jsonb; r record; p record; t record; v_metin text;
+begin
+  select jsonb_object_agg(ad, jsonb_build_object('aciklama', aciklama, 'sablon', sablon)) into d
+    from (values
 -- ===== saklı yordamlar (sp_) =====
 ('sp_giris', $c$Oturum açan kullanıcının durumunu (AKTIF, BEKLIYOR, RED, PASIF), rolünü ve personel bilgisini döndürür, son giriş zamanını yazar. Kullanıldığı yer: Giriş → Google ile giriş sonrası her açılış; "Onay bekleniyor" ekranı bu sonuca göre gösterilir. Gereksinim: FR-19, FR-60, VG-16.$c$, null),
 ('sp_ilk_yonetici_ata', $c$Kurulumda ilk yöneticiyi atar (personel kaydı açar, rol YONETICI); sistemde aktif yönetici varsa VT009 ile reddeder. Kullanıldığı yer: yalnız Supabase SQL Editor'de kurulumda bir kez (service_role). Gereksinim: FR-61.$c$, null),
@@ -107,30 +110,23 @@ insert into vt_aciklama (ad, aciklama, sablon) values
 ('tg_kontrol_butunluk', $c$Kontrolün sonucunun ve durumunun istemcice yazılmasını, aynı bacaya aynı gün aynı türde ikinci kontrolü ve gelecek tarihli muayeneyi engeller (VT001, VT002, VT004). Kullanıldığı yer: Yeni kontrol → Kontrolü başlat; Kontrol formu → Kaydet; arşiv aktarımı. Gereksinim: VG-54, VG-57, VG-63.$c$, null),
 ('tg_rapor_tarih', $c$Rapor tarihinin gelecekte veya muayene tarihinden önce olmasını engeller (VT002), arşiv aktarımı dahil. Kullanıldığı yer: Kaydet ve rapor taslağı oluştur; Geçmiş rapor aktarımı. Gereksinim: VG-54.$c$, null),
 ('tg_imzali_pdf_bagla', $c$Kontrole "imzalı rapor" türünde dosya eklenince onu geçerli onaylı rapora bağlar; dosya onaydan önce yüklendiyse onay anında bağlar. Kullanıldığı yer: Kontrol formu → ek dosya yükleme; Rapor önizleme → Raporu onayla. Gereksinim: FR-44, VG-30.$c$,
- $c$%1$s üzerinde: imzalı rapor PDF'ini kontrolün onaylı raporuna bağlar (ek_dosya eklenince veya rapor onaylanınca). Kullanıldığı yer: ek dosya yükleme; Raporu onayla. Gereksinim: FR-44, VG-30.$c$);
+ $c$%1$s üzerinde: imzalı rapor PDF'ini kontrolün onaylı raporuna bağlar (ek_dosya eklenince veya rapor onaylanınca). Kullanıldığı yer: ek dosya yükleme; Raporu onayla. Gereksinim: FR-44, VG-30.$c$)
+  ) v(ad, aciklama, sablon);
 
--- fonksiyon açıklamaları (aynı adlı bütün imzalara)
-do $$
-declare r record; p record;
-begin
-  for r in select * from vt_aciklama loop
+  -- fonksiyon açıklamaları (aynı adlı bütün imzalara)
+  for r in select key as ad, value->>'aciklama' as aciklama from jsonb_each(d) loop
     for p in select pr.oid::regprocedure as imza from pg_proc pr
               where pr.proname = r.ad and pr.pronamespace = 'public'::regnamespace loop
       execute format('comment on function %s is %L', p.imza, r.aciklama);
     end loop;
   end loop;
-end $$;
 
--- tetikleyici açıklamaları: tetikleyicinin fonksiyonuna göre (şablon varsa tablo adıyla)
-do $$
-declare t record; v_metin text;
-begin
+  -- tetikleyici açıklamaları: tetikleyicinin fonksiyonuna göre (şablon varsa tablo adıyla)
   for t in select tg.tgname, tg.tgrelid::regclass as tablo, tg.tgfoid, c.relname, n.nspname, pr.proname
              from pg_trigger tg join pg_class c on c.oid = tg.tgrelid join pg_namespace n on n.oid = c.relnamespace
              join pg_proc pr on pr.oid = tg.tgfoid
             where not tg.tgisinternal and pr.pronamespace = 'public'::regnamespace loop
-    v_metin := null;
-    select coalesce(format(a.sablon, t.relname), a.aciklama) into v_metin from vt_aciklama a where a.ad = t.proname;
+    v_metin := case when d ? t.proname then coalesce(format(d->t.proname->>'sablon', t.relname), d->t.proname->>'aciklama') end;
     -- sözlükte yoksa (ör. kendi açıklamasını yazan sonraki migrasyon) tetikleyici fonksiyonunun açıklaması
     v_metin := coalesce(v_metin, obj_description(t.tgfoid, 'pg_proc'));
     continue when v_metin is null;
@@ -141,8 +137,7 @@ begin
       raise notice 'Tetikleyici açıklaması atlandı: % (%): %', t.tgname, t.tablo, sqlerrm;
     end;
   end loop;
-end $$;
-drop table if exists pg_temp.vt_aciklama;
+end $vt$;
 
 -- ---------- 2) fn_vt_nesneleri: ekran için katalog okuması ----------
 create or replace function fn_vt_nesneleri() returns jsonb
