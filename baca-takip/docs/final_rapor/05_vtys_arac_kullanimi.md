@@ -5,6 +5,7 @@
 * Eklenen tetikleyiciler (53 → 57; tetikleyici fonksiyonu 20 → 24): 0011 ile baca statüsü kilidi (tg_04_statu_kilit), kontrol sonucu/durumu kilidi ve aynı gün aynı tür kontrol yasağı (tg_04_butunluk), rapor tarihi kuralları (tg_04_tarih); 0012 ile imzalı PDF'in onaylı rapora otomatik bağlanması (tg_93_imzali_pdf, tg_06_imzali_pdf).
 * Değişen yordamlar: sp_taslak_esitle her çevrimdışı gönderim için ayrı eşitleme kimliği kullanmaktadır (aynı kontrolde ikinci çevrimdışı düzenlemenin kaybolması hatası giderildi); sp_kontrol_kaydet kontrol ayrıntılarındaki değişikliği işlem günlüğüne tek özet satırı olarak yazmaktadır; sp_arsiv_satiri_aktar muayeneyi yapan personeli ve talep kaynağını eşleştirmektedir; fn_kontrol_sonuc_hesapla istemciye kapatılmıştır.
 * Hata ayıklama: tüm adlı CHECK ve tekillik kısıtları için Türkçe ileti, adsız CHECK kısıtları için sütun adından ileti üretimi ve 40001/40P01 hatalarında yeniden deneme eklenmiştir. Test sayıları 49 → 52 (iş kuralı testleri 24 → 27), tarayıcı senaryosu 28 → 29 adımdır.
+* 17.12.2026'da eklenen (0013–0016): `sp_hata_kaydet` (reddedilen denemeler), `sp_adres_anahtarlarini_yenile` ve `tg_95_anahtar_yenile` (kısaltma → adres anahtarı), `fn_vt_nesneleri` ve `fn_vt_nesne_kullanim` (Veri tabanı nesneleri ekranı), sınıf sunumu için geçici `sp_test_verisi_yukle` ve `sp_tum_verileri_sifirla`, `sp_arsiv_satiri_aktar`'ın cihaz/hat/firma yazan sürümü; VT015 hata kodu; her yordam, fonksiyon ve tetikleyiciye "Kullanıldığı yer" açıklaması (COMMENT). Testler 52 → 69.
 * v3.0'a ve birinci sunuma göre: v3.0'da yalnız gereksinim olarak tanımlanan iş kuralları (VG-50 – VG-104) finalde tetikleyici, saklı yordam ve kısıt olarak gerçeklenmiş ve otomatik testlerle sınanmıştır.
 ```
 
@@ -14,7 +15,7 @@ Sistemin temel tasarım kararı, iş kurallarının uygulamada değil veri taban
 
 ### 5.1.1 Genel Yapı
 
-Veri tabanında 48 fonksiyon ve yordam bulunmaktadır. Bunların 17'si birden çok tabloyu değiştiren iş akışı yordamıdır ve `sp_` önekiyle adlandırılmıştır; kalan 31'i sorgu (`fn_istatistik` vb., bkz. Bölüm 4), normalizasyon (`fn_tr_sade`, `fn_adres_normalize`) ve yetki yardımcısıdır (`fn_aktif_mi`, `fn_yetki_zorunlu`). Supabase'de saklı yordamlar PostgreSQL fonksiyonu olarak yazılır ve PostgREST üzerinden `supabase.rpc('sp_...', parametreler)` ile çağrılır. Yordamların ortak özellikleri:
+Veri tabanında 58 fonksiyon ve yordam bulunmaktadır (tetikleyici fonksiyonları hariç). Bunların 21'i birden çok tabloyu değiştiren iş akışı yordamıdır ve `sp_` önekiyle adlandırılmıştır; kalan 37'si sorgu (`fn_istatistik` vb., bkz. Bölüm 4), normalizasyon (`fn_tr_sade`, `fn_adres_normalize`) ve yetki yardımcısıdır (`fn_aktif_mi`, `fn_yetki_zorunlu`). Supabase'de saklı yordamlar PostgreSQL fonksiyonu olarak yazılır ve PostgREST üzerinden `supabase.rpc('sp_...', parametreler)` ile çağrılır. Yordamların ortak özellikleri:
 
 * **Tek işlem:** Yordamın tüm adımları tek bir işlem (transaction) içinde çalışır; herhangi bir adım hata verirse yapılan bütün değişiklikler geri alınır.
 * **`SECURITY DEFINER` ve açık yetki denetimi:** İstemcinin doğrudan yazamadığı tablolara (`rapor`, `kullanici`, `rapor_numara_sayaci` vb.) yalnız yordamlar yazar. Bu nedenle yordamlar sahibinin yetkisiyle çalışır ve ilk satırda `fn_yetki_zorunlu(...)` ile çağıranın onaylı ve yetkili olduğunu denetler.
@@ -279,7 +280,7 @@ Dördüncü satırdaki hata yordamın kendisinden değil, kontrol tablosundaki `
 
 ### 5.2.1 Genel Yapı
 
-`public` şemasında 24 tetikleyici fonksiyonuna bağlı 57 tetikleyici vardır; ayrıca Supabase'in `auth.users` tablosunda, Google ile ilk girişte kullanıcı satırını açan 1 tetikleyici bulunur. PostgreSQL aynı olaydaki BEFORE tetikleyicilerini ad sırasıyla çalıştırdığından adlara sıra numarası verilmiştir:
+`public` şemasındaki tablolarda 24 fonksiyona bağlı 59 tetikleyici vardır; ayrıca Supabase'in `auth.users` tablosunda, Google ile ilk girişte kullanıcı satırını açan 1 tetikleyici bulunur. PostgreSQL aynı olaydaki BEFORE tetikleyicilerini ad sırasıyla çalıştırdığından adlara sıra numarası verilmiştir:
 
 * `tg_01_…` kilit: onaylı kaydı korur; diğer denetimlerden önce çalışır.
 * `tg_02_…` sürüm: eşzamanlı düzenlemeyi yakalar.
@@ -290,15 +291,16 @@ Tablo: Tetikleyici Grupları
 
 | Grup | Tetikleyici fonksiyonu | Tablolar | Zaman / olay | Sayı |
 |---|---|---|---|---|
-| Onaylı kayıt kilidi | `tg_kontrol_kilit`, `tg_detay_kilit`, `tg_rapor_kilit`, `tg_log_degistirilemez` | `kontrol`, 6 ayrıntı tablosu, `rapor`, `islem_logu` | BEFORE INSERT/UPDATE/DELETE | 9 |
+| Onaylı kayıt kilidi | `tg_kontrol_kilit`, `tg_detay_kilit`, `tg_rapor_kilit`, `tg_log_degistirilemez` | `kontrol`, 6 ayrıntı tablosu, `rapor`, `islem_logu`, `hata_kaydi` | BEFORE INSERT/UPDATE/DELETE | 10 |
 | Sürüm denetimi | `tg_surum_denetimi` | `kontrol`, `rapor` | BEFORE UPDATE | 2 |
 | İş kuralı denetimi | `tg_kontrol_denetim`, `tg_rapor_denetim`, `tg_baca_denetim`, `tg_detay_tur_denetim`, `tg_madde_aktif_denetim`, `tg_kullanici_denetim` | `kontrol`, `rapor`, `baca`, `cekis_hesabi`, `kontrol_madde_sonucu`, `sizdirmazlik_testi`, `kullanici` | BEFORE INSERT/UPDATE | 8 |
 | Bütünlük (0011) | `tg_baca_statu_kilit`, `tg_kontrol_butunluk`, `tg_rapor_tarih` | `baca`, `kontrol`, `rapor` | BEFORE INSERT/UPDATE | 3 |
 | Normalizasyon | `tg_bina_normalize`, `tg_musteri_normalize`, `tg_firma_normalize`, `tg_personel_normalize` | `bina`, `musteri`, `firma`, `personel` | BEFORE INSERT/UPDATE | 4 |
 | Güncelleme zamanı | `tg_guncelleme_zamani` | 11 tablo | BEFORE UPDATE | 11 |
 | Türetme ve onay sonrası | `tg_cekis_genel_sonuc`, `tg_rapor_onay_sonrasi`, `tg_imzali_pdf_bagla` (2 tetikleyici) | `cekis_yuk_degeri`, `rapor`, `ek_dosya` | AFTER (imzalı PDF için rapor tarafında BEFORE UPDATE OF durum) | 4 |
+| Adres anahtarı yenileme (0014) | `tg_kisaltma_degisti` | `adres_kisaltma` | AFTER INSERT/UPDATE, deyim düzeyinde | 1 |
 | İşlem günlüğü | `tg_islem_logu` | 16 tablo | AFTER INSERT/UPDATE/DELETE | 16 |
-| Toplam | 24 fonksiyon | 23 tablo | | 57 |
+| Toplam | 24 fonksiyon | 25 tablo | | 59 |
 | Supabase Auth | `tg_auth_yeni_kullanici` | `auth.users` | AFTER INSERT | (+1) |
 
 ### 5.2.2 Süreç Sırası (tg_kontrol_denetim)
@@ -457,9 +459,9 @@ update islem_logu set tablo_adi = 'x';
 
 ## 5.3 Hata Ayıklama ve Hata Yönetimi
 
-### 5.3.1 Uygulamaya Özgü Hata Kodları (VT001–VT014)
+### 5.3.1 Uygulamaya Özgü Hata Kodları (VT001–VT015)
 
-PostgreSQL, `RAISE EXCEPTION … USING ERRCODE` ile beş karakterlik özel SQLSTATE kodu tanımlanmasına izin verir. Sistemde iş kuralı ihlalleri için VT001–VT014 kodları kullanılmıştır (`0004_fonksiyonlar.sql` başındaki tablo). Kod, istemcinin hatayı türüne göre ayırt etmesini; ileti ise kullanıcının ne yapması gerektiğini anlamasını sağlar. İletiler doğrudan koddan alınmıştır; `%` işaretleri çalışma anında değerle doldurulur.
+PostgreSQL, `RAISE EXCEPTION … USING ERRCODE` ile beş karakterlik özel SQLSTATE kodu tanımlanmasına izin verir. Sistemde iş kuralı ihlalleri için VT001–VT015 kodları kullanılmıştır (`0004_fonksiyonlar.sql` başındaki tablo). Kod, istemcinin hatayı türüne göre ayırt etmesini; ileti ise kullanıcının ne yapması gerektiğini anlamasını sağlar. İletiler doğrudan koddan alınmıştır; `%` işaretleri çalışma anında değerle doldurulur.
 
 Tablo: Uygulamaya Özgü Hata Kodları ve Örnek İletiler
 
@@ -478,7 +480,8 @@ Tablo: Uygulamaya Özgü Hata Kodları ve Örnek İletiler
 | VT011 | Rapor için eksik veri | Kontrol listesinde 20 madde işaretlenmemiş. / Periyodik kontrol için çekiş hesabı ve yük değerleri girilmelidir. | `fn_kontrol_sonuc_hesapla`, aktarım ve eşitleme yordamları |
 | VT012 | Revizyon kuralı | Bu raporun açık bir revizyonu zaten var. | `sp_revizyon_ac`, `tg_rapor_denetim`, `tg_kontrol_denetim` |
 | VT013 | Sürüm çakışması | Kayıt siz düzenlerken başka biri tarafından değiştirildi (sürüm 1 ≠ 2). Sayfayı yenileyin. | `tg_surum_denetimi` |
-| VT014 | Onaylanmamış kullanıcı | Hesabınız henüz yönetici tarafından onaylanmadı. | `fn_yetki_zorunlu`, `fn_rapor_onizleme`, `sp_ilk_yonetici_ata` |
+| VT014 | Onaylanmamış kullanıcı | Hesabınız henüz yönetici tarafından onaylanmadı. | `fn_yetki_zorunlu`, `fn_rapor_onizleme`, `sp_ilk_yonetici_ata`, `sp_hata_kaydet` |
+| VT015 | Sınıf sunumu aracı koşulu (geçici) | Test verisi zaten yüklü. / Onay metni hatalı. | `sp_test_verisi_yukle`, `sp_tum_verileri_sifirla` |
 
 ### 5.3.2 SQLSTATE'in Türkçe İletiye Çevrilmesi
 
@@ -540,20 +543,64 @@ Bu mekanizmada final öncesinde bir hata bulunmuş ve giderilmiştir. Eşitleme 
 
 Testlerin geliştirme sırasında yakaladığı hatalardan bazıları: `+90 532 …` biçimindeki telefonun normalizasyon tetikleyicisinden önce sütun uzunluğuna takılması; tarayıcıdaki aramalarda `extensions` şemasına kullanım izni eksikliği; arşiv aktarımında tanınmayan sonuç değerinin sessizce "uygun değil" sayılması (artık satır HATALI olur); bacanın statüsünün elle değiştirilerek süreç sırasının atlanabilmesi (0011 ile kapatıldı).
 
+### 5.3.6 Reddedilen Denemelerin Kaydı (hata_kaydi, sp_hata_kaydet)
+
+İşlem günlüğü tetikleyicilerle yazıldığı için hata veren bir işlem geri alındığında günlükte de iz kalmaz: tetikleyicinin yazdığı satır, işlemle birlikte geri alınır. Kimin neyi denediğinin ve neden reddedildiğinin görülebilmesi için (NFR-11, VG-38) 0014 ile ayrı bir kayıt eklenmiştir. İstemci (`web/js/data/api.js`) bir yordam çağrısında ya da tablo yazımında veri tabanı iş kuralı hatası aldığında (VT0xx, 23xxx kısıt ihlali, 22xxx veri hatası, 42501 yetki, P0001), kullanıcıya iletiyi gösterirken ikinci, bağımsız bir çağrıyla `sp_hata_kaydet` yordamını çalıştırır. Bu çağrı ayrı bir işlemde olduğundan kayıt kalıcıdır.
+
+```sql
+-- 0014_sinif_demo_ve_kalite.sql, sp_hata_kaydet (kısaltılmış)
+create or replace function sp_hata_kaydet(p_islem text, p_sqlstate text, p_ileti text, p_ayrinti jsonb default null)
+returns bigint language plpgsql security definer set search_path = public as $$
+declare v_kul bigint; v_id bigint; v_ayr jsonb := p_ayrinti;
+begin
+  select kullanici_id into v_kul from kullanici where auth_kullanici_id = auth.uid() and durum = 'AKTIF' and aktif_mi;
+  if v_kul is null then
+    raise exception 'Hesabınız henüz yönetici tarafından onaylanmadı.' using errcode = 'VT014';
+  end if;
+  -- taşkın koruması: bir kullanıcı dakikada en çok 60 kayıt yazar (fazlası sessizce atlanır)
+  if (select count(*) from hata_kaydi where kullanici_id = v_kul and hata_zamani > now() - interval '1 minute') >= 60 then
+    return null;
+  end if;
+  insert into hata_kaydi (kullanici_id, islem, sqlstate, ileti, ayrinti)
+  values (v_kul, left(btrim(p_islem), 120), …, left(p_ileti, 2000), v_ayr)
+  returning hata_id into v_id;
+  return v_id;
+end $$;
+```
+
+Kayıt kullanıcının kendi kimliğiyle yazılır; başkası adına kayıt yazılamaz. Tabloya doğrudan yazma yetkisi yoktur (42501), kayıtlar `tg_log_degistirilemez` ile güncellenemez ve silinemez (VT004), yalnız yönetici okur. Ağ hatası ve çevrimdışı durumda kayıt denenmez; kayıt çağrısının kendi hatası yok sayılır, böylece döngü oluşmaz. Kayıtlar İşlem günlüğü ekranının "Reddedilen denemeler" sekmesinde, hata kodunun açıklaması ve ayrıntı penceresiyle listelenir (Şekil 6.25). Kayıt yolu otomatik testte ve demo arayüzünde doğrulanmıştır. Canlıda muayene mühendisi rolüyle gelecek tarihli bir muayene kaydedilmek istendiğinde veri tabanının işlemi "Muayene tarihi gelecekte olamaz." iletisiyle reddettiği görülmüştür; günlük kaydının canlıdaki görünümü ayrıca denetlenmemiştir.
+
+### 5.3.7 17 Aralık'ta Eklenen Diğer Yordam ve Tetikleyiciler
+
+* **Kısaltma değişince adres anahtarı (VG-33).** `adres_kisaltma` tablosundaki `tg_95_anahtar_yenile` tetikleyicisi deyim düzeyinde (`FOR EACH STATEMENT`) AFTER INSERT/UPDATE olarak çalışır ve `fn_adres_anahtarlarini_yenile_ic` ile bütün binaların adres anahtarını yeniden hesaplar. Yeni anahtar aynı ilçede başka bir binanınkiyle çakışırsa (`uq_bina_ilce_adres`) o bina değiştirilmez, birleştirme adayı olarak raporlanır. Tanımlar ekranı kısaltma kaydedilince `sp_adres_anahtarlarini_yenile` yordamını çağırıp çakışan binaları bildirir.
+* **Türkçe sıralama (NFR-14).** ICU sağlayıcısıyla `tr_siralama` harmanlaması (`locale = 'tr-TR'`) oluşturulmuş ve ad/adres sütunlarına atanmıştır. Bu sütunları kullanan yedi görünüm, harmanlama değişikliği için geçici olarak kaldırılıp aynı tanım, `security_invoker` seçeneği ve yetkilerle yeniden kurulur. Böylece "Çınar", "Cem"den sonra, "Dilek"ten önce sıralanır. Canlı Supabase'de harmanlama kurulmuş ve görünümlerin okuma yetkileri korunmuştur.
+* **Arşiv aktarımında cihaz, hat ve firma (VG-93).** `sp_arsiv_satiri_aktar` 0013'te genişletilmiştir; her isteğe bağlı parça kendi alt işleminde yazılır ve var olan bilgiyi ezmez (Bölüm 7.3.2).
+* **Sınıf sunumu araçları (geçici).** `sp_test_verisi_yukle` uydurma Eskişehir verisini (9 müşteri, 12 bina, 15 baca, 20 kontrol) bütün tetikleyiciler çalışarak yükler; raporlar `sp_raporu_onayla`'nın adımlarıyla onaylanır, iş kuralları gevşetilmez. `sp_tum_verileri_sifirla('TÜM VERİLERİ SİL')` iş tablolarını `TRUNCATE … RESTART IDENTITY CASCADE` ile boşaltır; kullanıcı ve tanım tablolarına dokunmaz, işlem günlüğünde kimin sıfırladığını yazan tek satır bırakır. İkisi de yalnız yöneticiye açıktır. "Hiçbir tabloda DELETE yok" ilkesinin bu bilinçli istisnası yalnız sınıf sunumu içindir; şirkete teslimden önce `teslim_oncesi_sifirlamayi_kaldir.sql` ile kaldırılacaktır.
+
+## 5.5 Veri Tabanı Nesnelerinin Arayüzde Gösterilmesi
+
+0015 ile her saklı yordama, fonksiyona ve tetikleyiciye PostgreSQL'in `COMMENT ON` komutuyla Türkçe bir açıklama yazılmıştır. Açıklama nesnenin ne yaptığını, uygulamada hangi ekranda ve hangi düğmeyle çalıştığını ("Kullanıldığı yer") ve karşıladığı gereksinimleri içerir. Açıklamalar migrasyonda tek bir sözlükten ada göre yazılır; aynı fonksiyonu kullanan tetikleyicilere tablo adıyla şablon uygulanır.
+
+`fn_vt_nesneleri()` fonksiyonu sistem kataloğundan (`pg_proc`, `pg_trigger`, `pg_class`) yordam, fonksiyon ve tetikleyicileri; her birinin açıklamasını, parametrelerini, güvenlik türünü (`SECURITY DEFINER` / `INVOKER`), istemciden çağrılıp çağrılamadığını ve kaynak kodunu (`pg_get_functiondef`, `pg_get_triggerdef`) döndürür; tablo, görünüm, politika ve dizinler için yalnız sayı verir. Yönetici ve mühendislere açıktır. `fn_vt_nesne_kullanim(gün)` son günlerde işlem günlüğüne yazılan satırları tabloya göre sayarak günlük tetikleyicisinin çalıştığını gösterir; işlem günlüğünü okuduğu için yalnız yöneticiye açıktır.
+
+Yönetici menüsündeki **Veri tabanı nesneleri** ekranı (`#/vt-nesneleri`) bu fonksiyonları kullanır: üstte nesne sayıları, altında üç sekme (Saklı yordamlar, Fonksiyonlar, Tetikleyiciler) ve arama kutusu bulunur; bir satıra tıklanınca nesnenin kodu açılır (Şekil 6.26). Ekran, bir nesnenin nerede kullanıldığı sorulduğunda açıklamasının ve kodunun canlı veri tabanından doğrudan gösterilebilmesi için hazırlanmıştır; adres çubuğuna `#/vt-nesneleri?sekme=tetikleyici&ara=tg_99_log` gibi bir süzgeç yazılarak doğrudan istenen nesneye gidilebilir.
+
 ## 5.4 Testler
 
 ### 5.4.1 Veri Tabanı Testleri (npm test)
 
-`npm test` komutu 52 testi Node.js'in yerleşik test çalıştırıcısıyla çalıştırır ve tamamı geçmektedir. Testler her çalıştırmada bellekte boş bir PGlite (PostgreSQL 18.6) veri tabanı kurar, 0001–0012 migrasyonlarını uygular ve dört rolde kullanıcı oluşturur. Testler gerçek PostgreSQL motorunda çalıştığı için tetikleyiciler, yordamlar, kısıtlar ve RLS politikaları üretimdekiyle aynı SQL ile sınanır; ancak üretimdeki PostgreSQL 17 değil 18.6 sürümüdür.
+`npm test` komutu 69 testi Node.js'in yerleşik test çalıştırıcısıyla çalıştırır ve tamamı geçmektedir. Testler her çalıştırmada bellekte boş bir PGlite (PostgreSQL 18.6) veri tabanı kurar, 0001–0016 migrasyonlarını uygular ve dört rolde kullanıcı oluşturur. Testler gerçek PostgreSQL motorunda çalıştığı için tetikleyiciler, yordamlar, kısıtlar ve RLS politikaları üretimdekiyle aynı SQL ile sınanır; ancak üretimdeki PostgreSQL 17 değil 18.6 sürümüdür.
 
 Tablo: Otomatik Test Grupları
 
 | Dosya | Test | Kapsam |
 |---|---|---|
-| `is_kurallari.test.mjs` | 27 | İş kuralları, tetikleyiciler, yordamlar, RLS ve rol matrisi |
+| `is_kurallari.test.mjs` | 31 | İş kuralları, tetikleyiciler, yordamlar, RLS ve rol matrisi; sınıf sunumu, hata kaydı, VG-33, Türkçe sıralama |
 | `aktarim_esleme.test.mjs` | 20 | Excel/CSV sütun eşleme ve tek sütunlu adresin ayrıştırılması (istemci kodu) |
 | `aktarim_word.test.mjs` | 5 | Word → Excel dönüştürücü çıktısının PGlite üzerinde `sp_arsiv_satiri_aktar` ile aktarılması |
-| Toplam | 52 | |
+| `aktarim_word_docx.test.mjs` | 9 | Tarayıcıda Word okuma: Python dönüştürücüyle alan alan aynı çıktı, birim çevirisi, cihaz/hat/firma yazımı, var olanı ezmeme |
+| `vt_nesneleri.test.mjs` | 4 | `fn_vt_nesneleri` yetkisi, katalogla tutarlı sayılar, her nesnede "Kullanıldığı yer" açıklaması, kullanım sayımı |
+| Toplam | 69 | |
 
 Tablo: İş Kuralı Testleri (is_kurallari.test.mjs)
 
@@ -586,6 +633,10 @@ Tablo: İş Kuralı Testleri (is_kurallari.test.mjs)
 | 25 | Rol–erişim matrisi (VG-99): yönetici kontrol yazamaz ve onaylayamaz; büro firma güncelleyemez | RLS, `fn_yetki_zorunlu` |
 | 26 | Bütünlük (0011): statü, sonuç ve aynı gün kontrol elle yazılamaz; tek aktif hat; gelecek tarihli arşiv satırı HATALI | 0011 tetikleyicileri, `ux_hat_aktif` |
 | 27 | Tamamlama (0012): VG-86–90 sorguları, imzalı PDF bağlama, ayrıntı günlüğü, arşiv talep kaynağı, personel araması | 0012 fonksiyonları ve tetikleyicileri |
+| 28 | Sınıf sunumu (0014): test verisi yüklenir, ekranlar dolar; tekrar yüklenmez; yalnız yönetici; sıfırlama onay metni ister ve tanımlara dokunmaz (VT006, VT015) | `sp_test_verisi_yukle`, `sp_tum_verileri_sifirla` |
+| 29 | Reddedilen denemeler: kendi kimliğiyle yazılır, yalnız yönetici okur, kimse değiştiremez (42501, VT004, VT014) | `sp_hata_kaydet`, `hata_kaydi` |
+| 30 | VG-33: kısaltma eklenince adres anahtarı yenilenir; çakışan bina raporlanır | `tg_95_anahtar_yenile` |
+| 31 | NFR-14: ad/adres sütunları ve görünümler Türkçe harmanlamayla sıralanır; görünüm yetkileri korunur | `tr_siralama` |
 
 ### 5.4.2 Uçtan Uca Tarayıcı Senaryosu (npm run e2e)
 
@@ -603,4 +654,4 @@ Tablo: Tarayıcı Senaryosunun Adımları
 
 ### 5.4.3 Testlerin Sınırları
 
-Testler PGlite üzerinde ve tek bir tarayıcıda (Edge) çalışmaktadır. Canlı Supabase ortamında kurulum, Google ile giriş ve yönetici onayı akışı, anonim rapor doğrulaması, anonim kullanıcının tabloları okuyamaması ve e-posta gönderimi denenmiş ve doğrulanmıştır; ayrıca güncelleme yaması eski şemaya uygulandığında sıfırdan kurulumla aynı tablo, tetikleyici, dizin, politika ve fonksiyon sayılarını vermiştir. Buna karşılık şu konular canlı ortamda henüz denenmemiştir ve yapılacak işler arasındadır: çok kullanıcılı eşzamanlı kullanım (40001/40P01 yeniden denemesi dahil), büyük veriyle başarım, Storage'a dosya yükleme ve imzalı PDF bağlanması, Chrome ve Safari tarayıcıları.
+Testler PGlite üzerinde ve tek bir tarayıcıda (Edge) çalışmaktadır. Canlı Supabase ortamında kurulum, Google ile giriş ve yönetici onayı akışı, anonim rapor doğrulaması, anonim kullanıcının tabloları okuyamaması, e-posta gönderimi ve günlük zamanlanmış görev, Storage'a dosya yükleme, test verisinin yüklenmesi ve 0013–0016 güncelleme yaması denenmiş ve doğrulanmıştır; ayrıca güncelleme yaması eski şemaya uygulandığında sıfırdan kurulumla aynı tablo, tetikleyici, dizin, politika ve fonksiyon sayılarını vermiştir. Buna karşılık şu konular canlı ortamda henüz denenmemiştir ve yapılacak işler arasındadır: çok kullanıcılı eşzamanlı kullanım (40001/40P01 yeniden denemesi dahil), büyük veriyle başarım, imzalı PDF'in onaylı rapora bağlanması, gerçek müşteri Word raporlarının aktarımı ve Safari tarayıcısı.

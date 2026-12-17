@@ -24,8 +24,9 @@ Sorumlular öneridir; ekip toplantısında kesinleştirin.
 | 17.12 canlı veritabanı yaması (`supabase/guncellemeler/2026-12-17_canli_guncelleme.sql`: 0011 + 0012 + 16–17.12 düzeltmeleri) | SQL Editor'de çalıştırıldı (17.12). **Katalog sayılarıyla doğrulanması gerekiyor → H-02** |
 | Güncel `web/` dosyalarının Hostinger'a yüklenmesi | **Kontrol edilecek → H-01** |
 | `npm test` 52/52, `npm run e2e` 29/29 (PGlite / Edge) | Yapıldı (17.12) |
-| Brevo ile gerçek e-posta, günlük zamanlama (`guncellemeler/eposta_zamanlama.sql`) | Hazır, **canlıda denenmedi** |
-| Storage'a dosya yükleme, imzalı PDF bağlama | Hazır, **canlıda denenmedi** |
+| Brevo ile gerçek e-posta, günlük zamanlama (`guncellemeler/eposta_zamanlama.sql`) | Canlıda çalışıyor (17.12.2026) |
+| Storage'a dosya yükleme | Canlıda denendi (17.12.2026); imzalı PDF bağlama canlıda denenmedi |
+| Word (.docx) doğrudan aktarım | Otomatik testli, **canlıda denenmedi** |
 | GitHub Actions yedek / geri yükleme | Hazır, sırlar tanımlanmadı, **denenmedi**. Set: `gunluk-yedek.yml` + `aylik-geri-yukleme.yml` (eski `yedek.yml` silindi). |
 | Çok kullanıcılı eşzamanlılık, büyük veri başarımı (canlıda), Chrome/Safari | Denenmedi (başarım yalnız PGlite'ta ölçüldü) |
 | SMS/GSM | Yok (kapsam dışı; ücretli) |
@@ -39,7 +40,7 @@ Sorumlular öneridir; ekip toplantısında kesinleştirin.
 | # | Yapılacak | Sorumlu | Bitti mi? |
 |---|---|---|---|
 | H-01 | **Web dosyaları canlıda mı?** Yerelde `npm install && npm run build` → `web/` klasörünün tamamı (`.htaccess`, `vendor/`, `demo-sql/` dahil) zip'lenip Hostinger Dosya Yöneticisi'nde `public_html`'e açılır. Kontrol: siteyi açınca İstatistikler'de "Tamamlanmamış yeni baca süreçleri" ve "Olası mükerrer" bölümleri görünüyor mu; `sw.js` içindeki `SURUM` (şu an `baca-takip-v9`) tarayıcıda yükleniyor mu (F12 → Application → Service Workers). Eski sürüm görünüyorsa Ctrl+Shift+R. `?demo=selim.aydin` ile demo modunun açıldığı da denenir (demo SQL dosyaları `.txt` olarak yayımlanıyor, `.htaccess` notu). | Kıvanç (yükleme) + Burak (kontrol) | ☐ |
-| H-02 | **Canlı yamanın tam uygulandığını doğrula:** `sinif_demosu.md` §6 **SQL 1** canlıda çalıştırılır. Beklenen `31 / 7 / 57 / 24 / 48 / 17 / 63 / 96` (tablo / görünüm / tetikleyici / tetikleyici fonksiyonu / fonksiyon-yordam / `sp_` / politika / dizin). Fark varsa hangi nesnenin eksik olduğu bulunur. Yama tek işlemdir: hata verdiyse hiçbir şey uygulanmamıştır, yeniden çalıştırılır. Ayrıca `select fn_olasi_mukerrer(5);` ve `select * from fn_tamamlanmamis_yeni_baca();` hatasız dönmeli (0012'den gelir). | Eren | ☐ |
+| H-02 | **Canlı yamanın tam uygulandığını doğrula:** `sinif_demosu.md` §6 **SQL 1** canlıda çalıştırılır. Beklenen `32 / 7 / 59 / 25 / 58 / 21 / 64 / 99` (tablo / görünüm / tetikleyici / tetikleyici fonksiyonu / fonksiyon-yordam / `sp_` / politika / dizin). Fark varsa hangi nesnenin eksik olduğu bulunur. Yama tek işlemdir: hata verdiyse hiçbir şey uygulanmamıştır, yeniden çalıştırılır. Ayrıca `select fn_olasi_mukerrer(5);` ve `select * from fn_tamamlanmamis_yeni_baca();` hatasız dönmeli (0012'den gelir). | Eren | ☐ |
 | H-03 | **Google test kullanıcıları:** Google Cloud Console → OAuth consent screen. "Testing" modundaysa dört ekip hesabı **ve sınıfta 2. adımda kullanılacak, daha önce siteye hiç girmemiş 5. hesap** (provada kullanılacak bir 6. hesap da) "Test users" listesine eklenir. Bu hesaplar listede değilse Google girişi "erişim engellendi" der. Yayın moduna alma kararı (raporda "gelecek çalışma") ayrı. Supabase → Authentication → URL Configuration'da site adresi `https://adilmuayeneyonetim.com` olmalı. | Kıvanç | ☐ |
 | H-04 | **Roller:** Mustafa yönetici; Burak muayene mühendisi (personelde onay yetkisi **yok**); Eren onay mühendisi (onay yetkisi **var**); Kıvanç büro. Kullanıcılar ekranından kontrol edilir. 5. hesap için **personel kaydı önceden açılır** (Firma ve personel), kullanıcıya bağlanmaz. Onaylarken bu kayıt seçilecek. | Mustafa | ☐ |
 | H-05 | **Canlı demo verisi** (gerçek müşteri verisi YOK, KVKK; `seed.sql` canlıda **çalıştırılmaz**: `auth.users`'a sahte kullanıcı ekler). Arayüzden uydurma verilerle girilir: (a) Odunpazarı / Büyükdere Mah. / Atatürk Cad. No 45 binası; (b) statüsü **Yeni** bir baca; (c) **Burak'ın** açtığı açık bir periyodik kontrol (çekiş hesabı girilmemiş); (d) çevrimdışı adımı için ikinci bir açık kontrol; (e) **Eren'in kendi yaptığı** bir kontrolden üretilmiş **taslak rapor** (ikinci göz uyarısı için); (f) birkaç onaylı rapor, en az birinde U.D. madde (istatistik ve günlük dolu görünsün); (g) mümkünse proje ve montajı onaylı bir yeni baca (süreç zincirini göstermek için). Muayene tarihleri bugün veya geçmiş olmalı (gelecek tarih VT002). | Mustafa + Eren + Burak | ☐ |
@@ -183,7 +184,7 @@ sabittir. Rapor, kullanıcı, sayaç ve günlük tablolarına istemcinin doğrud
 Denetim izi ve yasal belge. Kayıt `aktif_mi = false`, kontrol `IPTAL` (gerekçe zorunlu), rapor `GECERSIZ` olur.
 Mükerrer bina `sp_bina_birlestir` ile birleştirilir. FK'ler RESTRICT. (Eren)
 
-**11. 57 tetikleyici çok değil mi? Başarım?**
+**11. 59 tetikleyici çok değil mi? Başarım?**
 Çoğu satır başına hafif denetim. 24 tetikleyici fonksiyonu birden çok tabloda kullanılır (ör. `tg_islem_logu` 16
 tabloda). Ölçüm yalnız PGlite'ta yapıldı: RLS düzeltmesiyle filtresiz sayım 13 s'den 1 s'ye indi. Canlıda
 `EXPLAIN ANALYZE` ölçümü gelecek çalışma olarak raporda. Ölçmediğimiz hızlanmayı iddia etmiyoruz. (Eren)
@@ -215,9 +216,9 @@ durumunu açıkça söylüyoruz. (Eren / Kıvanç)
 
 **17. Entegrasyonlarınız neler, hangileri canlıda?** *(hocanın başlığı)*
 Canlıda: Google girişi ve onay akışı, QR doğrulama, XLSX/CSV içe aktarım (Windows-1254 CSV dahil), XLSX/CSV/JSON/XML
-dışa aktarım, Word → Excel dönüştürücü (Python, `tools/word_xlsx`). Hazır ama canlıda denenmedi: Brevo/Mailtrap ile
-hatırlatma e-postası (Edge Function `eposta-gonder` + `pg_cron` betiği), Storage'a dosya yükleme. Yok: SMS/GSM
-(ücretli, kapsam dışı). (Kıvanç)
+dışa aktarım, Word → Excel dönüştürücü (Python, `tools/word_xlsx`). Brevo ile hatırlatma
+e-postası (Edge Function + `pg_cron`, her gün 09.00), Storage'a dosya yükleme. Hazır ama canlıda denenmedi: Word
+(.docx) doğrudan aktarım, yedek iş akışı. Yok: SMS/GSM (teslimden sonra eklenecek). (Kıvanç)
 
 **18. Yedekleme planınız?**
 GitHub Actions ile günlük şifreli `pg_dump` ve aylık geri yükleme denemesi yazıldı. Kıvanç'ın iki dosyalı seti kullanılıyor. Sırlar tanımlanmadığı için henüz hiç çalışmadı; bunu "hazır, çalıştırılmadı" olarak
@@ -234,11 +235,11 @@ devamından sürer. Tanımsız ilçe ve ayrıştırılamayan adres satırı HATA
 
 **21. Hatırlatma e-postası aynı kişiye her gün gider mi?**
 Gitmez: (baca, personel, vade) `UNIQUE NULLS NOT DISTINCT`. Planlama `ON CONFLICT DO NOTHING`. Gönderimde çift
-gönderim kilidi var, deneme sayısı en çok 3. Gerçek gönderim canlıda denenmedi. (Kıvanç)
+gönderim kilidi var, deneme sayısı en çok 3. Gönderim canlıda denendi. (Kıvanç)
 
 **22. Ara sunumdan bu yana veri yapısında neler değişti?** *(hocanın "revizyonlar" başlığı)*
-29 → 31 tablo, 36 → 44 FK, adlar `snake_case`, 32 ENUM, hesaplanan sütunlar. v3.1 → final: 53 → 57 tetikleyici,
-20 → 24 tetikleyici fonksiyonu, 45 → 48 fonksiyon/yordam, 95 → 96 dizin (`ux_hat_aktif`). 0011 bütünlük
+29 → 32 tablo, 36 → 45 FK, adlar `snake_case`, 32 ENUM, hesaplanan sütunlar. v3.1 → final: 53 → 59 tetikleyici,
+20 → 25 tetikleyici fonksiyonu, 45 → 58 fonksiyon/yordam, 95 → 99 dizin (`ux_hat_aktif`). 0011 bütünlük
 kuralları, 0012 VG-86–90 sorguları, imzalı PDF bağlama, `kullanici.ad_soyad`. (Mustafa / Eren)
 
 **23. Yönetici yanlışlıkla bir raporu değiştirebilir mi?**

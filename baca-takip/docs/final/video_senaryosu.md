@@ -67,13 +67,13 @@ Sayıların kaynağı `docs/final_rapor/00_bilgiler.md`. Videoda başka sayı ku
   | v1.1–v2.1 | Ekim–Kasım | Gereksinim analizi, ilk E/R taslağı: 29 tablo, 36 ilişki |
   | v3.0 | 06.11 | Veritabanı tasarımı: 31 tablo, 44 yabancı anahtar, `snake_case`, 32 ENUM |
   | v3.1 | 04.12 | Uygulama: 53 tetikleyici, 20 tetikleyici fonksiyonu, 45 fonksiyon/yordam, 95 dizin |
-  | Final | 17.12 | 57 tetikleyici, 24 tetikleyici fonksiyonu, 48 fonksiyon/yordam (17 `sp_`), 96 dizin, 63 RLS politikası, 61 CHECK |
+  | Final | 17.12 | 59 tetikleyici, 25 tetikleyici fonksiyonu, 58 fonksiyon/yordam (21 `sp_`), 99 dizin, 64 RLS politikası, 61 CHECK |
 
 - **Metin:** "Diyagramı elle çizmedik. Migrasyonları PostgreSQL'e kurup sistem kataloğundan okuyarak ürettik, bu yüzden
   şema ile şekil aynı. Merkezde kontrol tablosu var. Müşteri binaya değil kontrole bağlı, böylece bina sahibi değişse
   de eski rapor doğru kalıyor. Kontrol ve rapor kendine bağlı: biri süreç zincirini, öbürü revizyon zincirini tutuyor.
   Tasarım üçüncü normal formu hedefliyor. Bilinçli tek istisna, onay anında raporun tüm içeriğinin JSONB olarak
-  kopyalanması, çünkü rapor yasal bir belge. Ara sunumdaki 29 tablodan 31 tabloya çıktık. Final döneminde yaptığımız
+  kopyalanması, çünkü rapor yasal bir belge. Ara sunumdaki 29 tablodan 32 tabloya çıktık. Final döneminde yaptığımız
   bağımsız kapsam denetiminde bazı kuralların doğrudan SQL ile atlatılabildiğini bulduk. 0011 ve 0012
   migrasyonlarıyla kapattık: baca statüsü kilidi, kontrol sonucunun elle yazılamaması, aynı gün aynı tür kontrol
   yasağı, rapor tarih kuralları ve tek aktif hat dizini. Hiçbir tabloda DELETE yok; kayıtlar pasife alınır veya
@@ -109,7 +109,7 @@ Sayıların kaynağı `docs/final_rapor/00_bilgiler.md`. Videoda başka sayı ku
 - **Ekranda (0:25–0:55):** Supabase SQL Editor kaydı: yeni bacaya periyodik kontrol ekleme denemesi → `VT001`;
   onaylı raporu güncelleme denemesi → `VT004` (`sinif_demosu.md` SQL 3 ve SQL 5).
 - **Ekranda (0:55–1:10):** terminalde `npm test` çıktısının sonu: 52/52.
-- **Metin:** "İş kuralları 57 tetikleyici ve 17 saklı yordamda. Çok tabloya yazan her işlem tek bir yordam, yani tek
+- **Metin:** "İş kuralları 59 tetikleyici ve 21 saklı yordamda. Çok tabloya yazan her işlem tek bir yordam, yani tek
   transaction. Örneğin sp_kontrol_kaydet kontrolü ve bütün ayrıntılarını birlikte yazıyor, sp_raporu_onayla ikinci
   göz kuralını denetleyip raporun değişmez kopyasını alıyor. Rapor numarası tek bir INSERT ON CONFLICT RETURNING
   ifadesiyle veriliyor, eşzamanlı onayda bile çakışmıyor. Tetikleyiciler ada göre sırayla çalışıyor: önce kilit,
@@ -117,7 +117,7 @@ Sayıların kaynağı `docs/final_rapor/00_bilgiler.md`. Videoda başka sayı ku
   çalışıyor. Hata ayıklamayı kendi hata kodlarımızla yaptık: VT001'den VT014'e kadar her kural kendi koduyla dönüyor,
   arayüz bunu Türkçe iletiye çeviriyor. Geçmiş rapor aktarımında her satır kendi savepoint'inde çalışıyor; hatalı
   satır yalnız kendini geri alıyor ve hata iletisi satırın yanına yazılıyor. Her kural otomatik testlerde beklenen
-  hata koduyla doğrulanıyor. 52 testin hepsi geçiyor, testler tarayıcı içi PostgreSQL olan PGlite üzerinde
+  hata koduyla doğrulanıyor. 69 testin hepsi geçiyor, testler tarayıcı içi PostgreSQL olan PGlite üzerinde
   koşuyor."
 
 ### Sahne 6 · Arayüz (5:10–6:10, Burak)
@@ -143,16 +143,16 @@ Sayıların kaynağı `docs/final_rapor/00_bilgiler.md`. Videoda başka sayı ku
 - **Ekranda (1:05–1:40):** kayıt: Geçmiş rapor aktarımı (uydurma örnek dosya) → başarılı / elle eşleştirme / hatalı
   satırlar. Rapor sayfasında JSON ve XML, listede Excel ve CSV indirme. InPrivate'te QR doğrulama sayfası.
 - **Ekranda (1:40–2:10):** dürüst durum slaytı, iki sütun: **Canlıda çalışıyor:** alan adı ve yayın, Google girişi ve
-  onay akışı, anonim rapor doğrulama, içe/dışa aktarım. **Hazır, canlıda denenmedi:** Brevo ile e-posta ve günlük
-  zamanlama, Storage'a dosya yükleme, şifreli yedek iş akışı. **Yok:** SMS/GSM.
+  onay akışı, anonim rapor doğrulama, dışa aktarım, Brevo ile e-posta ve günlük
+  zamanlama, Storage'a dosya yükleme. **Hazır, canlıda denenmedi:** Word (.docx) aktarımı, şifreli yedek iş akışı. **Yok:** SMS/GSM.
 - **Metin:** "Uygulamayı Hostinger'daki alan adımızda yayımladık. Veritabanı Supabase'in Avrupa bölgesinde. İstemci
   veritabanına doğrudan değil, kullanıcının kimlik jetonuyla bağlanıyor. Giriş yalnız Google ile ve bu akış canlıda
   çalışıyor. İlk kez giren kişi 'onay bekleniyor' ekranında kalıyor, yönetici rol verene kadar tek satır veri
-  göremiyor. Veri alışverişi için firmanın eski Word raporlarını Excel'e çeviren bir Python dönüştürücü yazdık.
-  Excel ve CSV ile aktarıyoruz, Windows-1254 kodlu CSV de okunuyor. Dışa aktarımda listeler Excel ve CSV, tek rapor
+  göremiyor. Veri alışverişi için firmanın eski raporlarını Word, Excel veya CSV olarak doğrudan aktarım ekranından alıyoruz;
+  Windows-1254 kodlu CSV de okunuyor. Dışa aktarımda listeler Excel ve CSV, tek rapor
   JSON ve XML olarak iniyor. Her raporun QR kodu var; giriş yapmadan doğrulanıyor ve kişisel veri göstermiyor.
-  Periyodik vade hatırlatması için e-posta fonksiyonu ve günlük zamanlama betiği hazır, ama gerçek gönderimi canlıda
-  henüz denemedik. SMS ücretli olduğu için kapsam dışında bıraktık. Yedekleme iş akışları da yazıldı, gizli
+  Periyodik vade hatırlatması her sabah 09.00'da çalışan zamanlanmış görevle e-posta olarak gidiyor. SMS'i
+  uygulama tesliminden sonra ekleyeceğiz. Yedekleme iş akışları da yazıldı, gizli
   anahtarlar tanımlanmadığı için ilk gerçek yedek henüz alınmadı."
 
 ### Sahne 8 · Özdeğerlendirme ve kapanış (8:20–9:20, Mustafa; son cümle dört kişi)
@@ -173,7 +173,7 @@ Sayıların kaynağı `docs/final_rapor/00_bilgiler.md`. Videoda başka sayı ku
 
   (Tablo rapordaki son hâliyle aynı olmalı; rapor değişirse burası da değişir.)
 - **Metin:** "Kendimizi şöyle değerlendiriyoruz: veri yapısı, sorgular ve veritabanı kuralları istenenleri büyük
-  ölçüde karşılıyor. Entegrasyonlarda puanımız daha düşük, çünkü e-posta gönderimini canlıda denemedik ve SMS yok.
+  ölçüde karşılıyor. Entegrasyonlarda puanımız daha düşük, çünkü SMS yok.
   Alanda kullanım için firmayla gerçek örneklerle kabul testi yapmamız gerekiyor. Toplam 565 adam-saat çalıştık,
   bunun yaklaşık yarısı analiz ve veritabanı tasarımıydı. Dinlediğiniz için teşekkür ederiz." (Dört kişi sırayla
   adını söyler.)

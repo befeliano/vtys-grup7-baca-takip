@@ -54,12 +54,17 @@ emin değilsen migrasyonlardan say, tahmin etme.
 - Canlıda doğrulandı (17.12, ekip bildirdi): e-posta gönderimi (Edge Function + Brevo).
 - Canlıda doğrulandı (17.12): günlük Cron işi baca-takip-hatirlatma-1 (0 6 * * *), çağrı 200.
 - Canlıda denenmedi (yazarken "hazır, canlıda denenmedi" de):
-  Storage'a dosya yükleme, GitHub Actions yedek/geri yükleme (sırlar tanımlanmadı), çok kullanıcılı eşzamanlılık,
+  GitHub Actions yedek/geri yükleme (sırlar tanımlanmadı), çok kullanıcılı eşzamanlılık,
   büyük veri başarımı (yalnız PGlite'ta ölçüldü), Chrome/Safari (yalnız Edge).
 - Yedek: gunluk-yedek.yml + aylik-geri-yukleme.yml tutuldu, yedek.yml silindi (17.12 ekip kararı).
 
 ## Kalan sınırlılıklar (Sonuç bölümünde "gelecek çalışma")
-- Türkçe sıralama (collation) veri tabanında tanımlı değil; dışa aktarımlarda tarih ISO, değerler kod biçiminde.
-- İlçe listesi başlangıçta yalnız Eskişehir (yönetici Tanımlar ekranından ekler).
-- Aktarım şablonu cihaz, hat ölçüsü, rakım ve firma bilgilerini almaz.
-- Kısaltma tablosu değişince eski binaların anahtarı yeniden hesaplanmaz.
+- Türkçe sıralama: 0014 `tr_siralama` (canlıda kurulu). Dışa aktarımlarda tarih ISO, değerler kod biçiminde.
+- İlçe listesi 5 il, 78 ilçe (0016); diğerleri Tanımlar ekranından eklenir.
+- Aktarım (Excel/CSV/Word) cihaz, hat, rakım ve firmayı da yazar (0013); gerçek müşteri belgesiyle canlıda denenmedi.
+- Kısaltma değişince bina anahtarları yeniden hesaplanır (0014).
+
+
+## 0013–0016 sonrası sayılar (17.12.2026)
+32 tablo, 313 sütun, 7 görünüm, 32 ENUM, 45 FK, 61 CHECK, 23 UNIQUE, 99 dizin, 59 tetikleyici (+1 auth.users), 25 tetikleyici fonksiyonu,
+58 fonksiyon/yordam (21 sp_), 64 politika (+2 Storage), VT001–VT015, 69 test, 29 e2e adımı, 23 ekran. Storage yükleme canlıda denendi.

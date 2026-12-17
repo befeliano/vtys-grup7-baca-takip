@@ -25,9 +25,28 @@ async function cek(ad, { x = 0, y = 0, w = 1440, h = 900 } = {}) {
   await t.goruntu(join(cikti, `ekran_${ad}.png`), { x, y, w: w - x, h, scale: 1.25 });
   console.log('ok', ad);
 }
+// 17.12.2026 eklemeleri: reddedilen denemeler, ilçeler penceresi, sınıf sunumu kartı
+async function yeniEkranlar() {
+  await boyut(1440, 900);
+  // Mühendis kasıtlı olarak gelecek tarihli muayene kaydetmeyi dener → VT002, hata_kaydi'na yazılır
+  await ac('mehmet.yilmaz', '/kontrol/6');
+  await ev(`(async () => { const api = await import('/js/data/api.js');
+    try { await api.rpc('sp_kontrol_kaydet', { p_payload: { kontrol: { kontrol_id: 6, muayene_tarihi: '2027-03-01' } } }); } catch (e) {} })()`);
+  await bekle(1500);
+  await ac('selim.aydin', '/gunluk?s=red'); await bekle(800);
+  await cek('reddedilen', { x: 260, h: 620 });
+  await ac('selim.aydin', '/tanimlar?t=ilce'); await bul(`document.querySelector('[data-il]')`);
+  await ev(`[...document.querySelectorAll('[data-il]')].find(b => b.dataset.il === '6').click()`); await bekle(700);
+  await cek('ilceler', { x: 260 });
+  await ev(`document.querySelector('[data-kapat]')?.click()`); await bekle(300);
+  const kart = await ev(`(() => { const r = document.getElementById('sinif-sunumu').getBoundingClientRect(); return { y: Math.max(0, r.top + scrollY - 90), h: r.height + 110 }; })()`);
+  await cek('sinif_sunumu', { x: 260, y: kart.y, h: kart.y + kart.h });
+}
 try {
   await t.git('about:blank');
   await boyut(1440, 900);
+  await yeniEkranlar();
+  if (process.env.YALNIZ_YENI) { await t.kapat?.(); process.exit(0); }
   // Çekiş hesabı
   await ac('mehmet.yilmaz', '/kontrol/6'); await tikla('[data-sekme=cekis]'); await bekle(500);
   await cek('cekis', { h: Math.min(1400, await ev('document.documentElement.scrollHeight')) });

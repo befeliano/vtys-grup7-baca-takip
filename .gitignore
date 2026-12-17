@@ -22,3 +22,6 @@ base-etiket-*.svg
 *.dump
 *.dump.gpg
 baca-takip/tools/final/son_uretim.json
+
+# koddan üretilen teslim paketi
+grp_A_7_codes.zip

@@ -5,7 +5,7 @@ const pptxgen = require('pptxgenjs');
 const KOK = process.argv[2] || path.join(__dirname, '..', '..', '..');
 const BT = path.join(KOK, 'baca-takip');
 const img = (...p) => path.join(BT, ...p);
-const PUAN = JSON.parse(process.env.PUAN || '[95,95,95,95,95,90,95,90,90,95]');
+const PUAN = JSON.parse(process.env.PUAN || '[90,98,95,98,95,90,95,85,90,98]');
 
 const THEME = {
   name: 'Baca Takip Lacivert', headFontFace: 'Calibri', bodyFontFace: 'Calibri',
@@ -65,7 +65,7 @@ pres.addSection({ title: 'Giriş' });
 
 // 2 SORUN VE AMAÇ
 {
-  const s = icerik('Sorun: Word ve Excel ile yürüyen baca kontrolü', 'Mustafa', 'MUSTAFA (0:40). Firma iki iş yapıyor: mevcut bacaların periyodik kontrolü ve yeni bacaların proje, montaj, sızdırmazlık süreci. Önceden her şey Word ve Excel ile yürüyordu: aynı adres her raporda farklı yazıldığı için bir bacanın geçmişi bulunamıyordu, periyodik vadeler elle izleniyordu, rapor numaraları elle veriliyordu. Hedefimiz kuralları uygulamaya değil doğrudan veri tabanına emanet eden, rol tabanlı ve sahada internetsiz de çalışan bir sistem kurmaktı.', 'Giriş');
+  const s = icerik('Sorun: Word ve Excel ile yürüyen baca kontrolü', 'Mustafa', 'MUSTAFA (0:30). Firma iki iş yapıyor: mevcut bacaların periyodik kontrolü ve yeni bacaların proje, montaj, sızdırmazlık süreci. Önceden her şey Word ve Excel ile yürüyordu: aynı adres her raporda farklı yazıldığı için bir bacanın geçmişi bulunamıyordu, periyodik vadeler elle izleniyordu, rapor numaraları elle veriliyordu. Hedefimiz kuralları uygulamaya değil doğrudan veri tabanına emanet eden, rol tabanlı ve sahada internetsiz de çalışan bir sistem kurmaktı.', 'Giriş');
   kart(s, 0.6, 1.5, 5.9, 5.1, BUZ);
   s.addText('Önce', { x: 0.9, y: 1.7, w: 5.3, h: 0.5, fontSize: 22, bold: true, color: C.text2, margin: 0, isTextBox: true });
   s.addText([
@@ -86,8 +86,8 @@ pres.addSection({ title: 'Giriş' });
 
 // 3 RAKAMLARLA + SÜRÜMLER
 {
-  const s = icerik('Dört sürümde gereksinimden canlı sisteme', 'Mustafa', 'MUSTAFA (0:40). Projeyi dört ana raporla ilerlettik. Ekimde v1 ile gereksinim analizi, Kasım başında v2 ile ilk sunum, Aralık başında v3.1 ile veri tabanı tasarımı ve çalışan uygulama, şimdi de final v4 ile canlı yayın. Gereksinimler 58 fonksiyoneldan 72ye, veri tabanı gereksinimleri 114e çıktı. Bugün 205 gereksinimin büyük kısmı karşılanıyor; kalanları özdeğerlendirmede dürüstçe söyleyeceğiz.', 'Giriş');
-  const stat = [['205', 'gereksinim'], ['31', 'tablo'], ['57', 'tetikleyici'], ['48', 'fonksiyon ve yordam'], ['22', 'ekran']];
+  const s = icerik('Dört sürümde gereksinimden canlı sisteme', 'Mustafa', 'MUSTAFA (0:40). Projeyi dört ana raporla ilerlettik. Ekimde v1 ile gereksinim analizi, Kasım başında v2 ile ilk sunum, Aralık başında v3.1 ile veri tabanı tasarımı ve çalışan uygulama, şimdi de final v4 ile canlı yayın. Gereksinimler 58 fonksiyoneldan 72ye, veri tabanı gereksinimleri 114e çıktı. Bugün 205 gereksinimin 191i karşılanıyor; kalan 14ü kısmen karşılanıyor ya da canlıda henüz denenmedi.', 'Giriş');
+  const stat = [['205', 'gereksinim'], ['32', 'tablo'], ['59', 'tetikleyici'], ['58', 'fonksiyon ve yordam'], ['23', 'ekran']];
   stat.forEach(([n, e], i) => {
     const x = 0.6 + i * 2.48;
     s.addText(n, { x, y: 1.5, w: 2.3, h: 1.0, fontSize: 54, bold: true, color: C.text2, margin: 0, isTextBox: true });
@@ -107,9 +107,9 @@ pres.addSection({ title: 'Giriş' });
 // 4 VERİ YAPISI
 pres.addSection({ title: 'Veri tabanı' });
 {
-  const s = icerik('Veri yapısı: 31 tablo, kurallar veri tabanında', 'Eren', 'EREN (0:40). Şemamız Supabase üzerinde PostgreSQL 17. Merkezde bina, baca, kontrol ve rapor var; yeni baca için proje, montaj, sızdırmazlık zinciri onceki_kontrol_id ile bağlanıyor. 44 yabancı anahtar, 61 CHECK, 96 dizin, 63 satır düzeyi güvenlik politikası var. Hiçbir tabloda silme yok; onaylı kayıt değişmiyor, revizyon açılıyor. Birinci sunumdan sonra 29 tablodan 31e çıktık: aktarım işlemi ve aktarılan satır tabloları eklendi.', 'Veri tabanı');
+  const s = icerik('Veri yapısı: 32 tablo, kurallar veri tabanında', 'Eren', 'EREN (0:40). Şemamız Supabase üzerinde PostgreSQL 17. Merkezde bina, baca, kontrol ve rapor var; yeni baca için proje, montaj, sızdırmazlık zinciri onceki_kontrol_id ile bağlanıyor. 45 yabancı anahtar, 61 CHECK, 99 dizin, 64 satır düzeyi güvenlik politikası var. Kullanıcı rollerinin hiçbirinde silme yetkisi yok; onaylı kayıt değişmiyor, revizyon açılıyor. Birinci sunumdaki 29 tablodan 32ye çıktık; son eklenen hata_kaydi, reddedilen denemeleri tutuyor.', 'Veri tabanı');
   resim(s, img('docs/final_rapor/img/er_sekil_A.png'), 0.6, 1.45, 8.3, 5.2);
-  const m = [['44', 'yabancı anahtar'], ['96', 'dizin (trigram, kısmi benzersiz)'], ['63', 'RLS politikası, 4 rol'], ['0', 'DELETE: onaylı kayıt değişmez']];
+  const m = [['45', 'yabancı anahtar'], ['99', 'dizin (trigram, kısmi benzersiz)'], ['64', 'RLS politikası, 4 rol'], ['0', 'DELETE yetkisi: onaylı kayıt değişmez']];
   m.forEach(([n, e], i) => {
     kart(s, 9.2, 1.45 + i * 1.32, 3.55, 1.15, BUZ);
     s.addText(n, { x: 9.4, y: 1.5 + i * 1.32, w: 1.2, h: 1.05, fontSize: 32, bold: true, color: C.text2, valign: 'middle', margin: 0, isTextBox: true });
@@ -148,7 +148,7 @@ pres.addSection({ title: 'Veri tabanı' });
     s.addText(n, { x: 2.65, y, w: 3.4, h: 0.8, fontSize: 15, fontFace: 'Courier New', color: C.text2, valign: 'middle', margin: 0, isTextBox: true });
   });
   kart(s, 6.3, 1.5, 6.45, 0.95, BUZ);
-  s.addText([{ text: 'VT001–VT014', options: { bold: true, color: TURUNCU } }, { text: '  kullanıcı tanımlı hata kodları → arayüzde Türkçe ileti; aktarımda satır başına SAVEPOINT' }],
+  s.addText([{ text: 'VT001–VT015', options: { bold: true, color: TURUNCU } }, { text: '  kullanıcı tanımlı hata kodları → arayüzde Türkçe ileti; aktarımda satır başına SAVEPOINT' }],
     { x: 6.5, y: 1.5, w: 6.1, h: 0.95, fontSize: 14, color: C.text1, valign: 'middle', margin: 0, isTextBox: true });
   resim(s, img('docs/final_rapor/img/ekran_hata.png'), 6.3, 2.65, 6.45, 4.0);
 }
@@ -187,7 +187,7 @@ pres.addSection({ title: 'Arayüz ve demo' });
     s.addText(String(i + 1), { x: 0.6, y: 3.6 + i * 0.75, w: 0.5, h: 0.5, fontSize: 16, bold: true, color: NAVY, align: 'center', valign: 'middle', margin: 0, isTextBox: true });
     s.addText(t, { x: 1.3, y: 3.6 + i * 0.75, w: 10, h: 0.5, fontSize: 18, color: 'FFFFFF', valign: 'middle', margin: 0, isTextBox: true });
   });
-  s.addNotes('BURAK (1:30). Ekranı uygulamaya geçiriyorum. 1) Google ile giriş, yeni kullanıcı onay bekliyor, yönetici onaylıyor. 2) Yeni bina eklerken Atatürk Cd. yazınca sistem Atatürk Caddesi kaydını benzer bina olarak gösteriyor. 3) Kontrol listesini dolduruyorum, Boş olanları U yap, kaydet; rapor oluştur, onay mühendisiyle onayla. Aynı kişi onaylamaya çalışırsa hata verir. 4) Raporun QR kodu herkese açık doğrulama sayfasını açıyor. Yedek plan: ?demo=selim.aydin ile giriş gerektirmeyen demo modu.');
+  s.addNotes('BURAK (1:20). Ekranı uygulamaya geçiriyorum. 1) Google ile giriş; ilk kez giren kullanıcı onay bekler, yönetici Kullanıcılar ekranından onaylar. 2) Yeni bina eklerken Emek Mahallesi Lale Sokağı 14 yazınca sistem Lale Sk. No:14 kaydını benzer bina olarak gösteriyor. 3) Kontrol listesini dolduruyorum, Boş olanları U yap, kaydet; rapor oluştur, onay mühendisiyle onayla. Aynı kişi onaylamaya çalışırsa hata verir. 4) Raporun QR kodu herkese açık doğrulama sayfasını açıyor. Yedek plan: ?demo=selim.aydin ile giriş gerektirmeyen demo modu.');
 }
 
 // 10 ENTEGRASYONLAR
@@ -209,7 +209,7 @@ pres.addSection({ title: 'Entegrasyon ve sonuç' });
 
 // 11 DEVREYE ALMA
 {
-  const s = icerik('Devreye alma: alan adı, veri tabanı, yedek', 'Kıvanç', 'KIVANÇ (0:30). Uygulama dosyaları Hostinger üzerinde adilmuayeneyonetim.com alan adında; veri tabanı, kimlik doğrulama, dosya deposu ve e-posta fonksiyonu Supabase üzerinde. Kurulum tek bir SQL dosyasıyla, sonraki değişiklikler güncelleme yamalarıyla yapılıyor. Kod GitHubda; şifreli günlük yedek ve aylık geri yükleme iş akışları hazır.', 'Entegrasyon ve sonuç');
+  const s = icerik('Devreye alma: alan adı, veri tabanı, yedek', 'Kıvanç', 'KIVANÇ (0:30). Uygulama dosyaları Hostinger üzerinde adilmuayeneyonetim.com alan adında; veri tabanı, kimlik doğrulama, dosya deposu ve e-posta fonksiyonu Supabase üzerinde. Kurulum tek bir SQL dosyasıyla, sonraki değişiklikler güncelleme yamalarıyla yapılıyor. Kod GitHubda; şifreli günlük yedek ve aylık geri yükleme iş akışları hazır, henüz çalıştırılmadı.', 'Entegrasyon ve sonuç');
   const k = [['Tarayıcı / telefon', 'PWA · çevrimdışı taslak'], ['Hostinger', 'adilmuayeneyonetim.com · .htaccess'], ['Supabase', 'PostgreSQL 17 · Auth · Storage · Edge Function'], ['GitHub', 'Kod · şifreli yedek iş akışı']];
   k.forEach(([a, b], i) => {
     const x = 0.6 + i * 3.1;
@@ -218,14 +218,14 @@ pres.addSection({ title: 'Entegrasyon ve sonuç' });
     s.addText(b, { x: x + 0.2, y: 3.1, w: 2.3, h: 1.2, fontSize: 14, color: i === 2 ? 'FFFFFF' : '1B2430', margin: 0, valign: 'top', isTextBox: true });
     if (i < 3) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + 2.75, y: 3.2, w: 0.3, h: 0.4, fill: { color: '9AA1AB' }, line: { color: '9AA1AB' } });
   });
-  s.addText('Kurulum: tek SQL dosyası · Güncelleme: işlem içinde yama · Testler: 52 veri tabanı testi + 29 adımlık uçtan uca senaryo',
+  s.addText('Kurulum: tek SQL dosyası · Güncelleme: işlem içinde yama · Testler: 69 otomatik test + 29 adımlık uçtan uca senaryo',
     { x: 0.6, y: 5.2, w: 12.1, h: 0.8, fontSize: 16, color: C.text1, margin: 0, isTextBox: true });
 }
 
 // 12 ÖZDEĞERLENDİRME
 {
-  const s = icerik('Özdeğerlendirme', 'Kıvanç', 'KIVANÇ (0:40). Dersin on maddelik özdeğerlendirmesinde kendimize bu puanları verdik. Amaç değişmedi; veri yapısı, sorgular, tetikleyici ve yordamlar tam entegre. Eksik bıraktığımız tek entegrasyon SMS, onu teslimden sonra ekleyeceğiz. Firmaya teslim öncesi gerçek saha verisiyle kabul testi ve sunum için koyduğumuz test verisi sıfırlama düğmesinin kaldırılması kalıyor. Dinlediğiniz için teşekkürler.', 'Entegrasyon ve sonuç');
-  const et = ['Amaç-hedef korunması', 'Veri yapısı', 'Karmaşık sorgular', 'Yordam, tetikleyici, hata', 'Arayüz', 'Diğer entegrasyonlar', 'Tam entegre tamamlanma', 'Alanda kullanılabilirlik', 'Sunum', 'Rapor'];
+  const s = icerik('Özdeğerlendirme', 'Kıvanç', 'KIVANÇ (0:40). Dersin on maddelik özdeğerlendirmesinde kendimize bu puanları verdik. Başlangıç hedeflerimiz yüzde 10 oranında genişledi; veri yapısı, sorgular, tetikleyici ve yordamlar uygulamaya bağlı. Başarım ve eşzamanlılık canlıda ölçülmediği için bunlara 100 vermedik. Eksik bıraktığımız tek entegrasyon SMS, onu teslimden sonra ekleyeceğiz. Firmaya teslim öncesi gerçek saha verisiyle kabul testi ve sunum için koyduğumuz test verisi sıfırlama düğmesinin kaldırılması kalıyor. Dinlediğiniz için teşekkürler.', 'Entegrasyon ve sonuç');
+  const et = ['Amaç-hedef korunması (değişme %10)', 'Veri yapısı', 'Karmaşık sorgular', 'Yordam, tetikleyici, hata', 'Arayüz', 'Diğer entegrasyonlar', 'Tam entegre tamamlanma', 'Alanda kullanılabilirlik', 'Sunum', 'Rapor'];
   s.addChart(pres.charts.BAR, [{ name: 'Puan', labels: et, values: PUAN }], {
     x: 0.6, y: 1.4, w: 8.2, h: 5.3, barDir: 'bar', catAxisOrientation: 'maxMin', valAxisMaxVal: 100, valAxisMinVal: 0,
     chartColors: [NAVY], showValue: true, dataLabelPosition: 'outEnd', dataLabelColor: '1B2430', dataLabelFontSize: 12, dataLabelFontFace: '+mn-lt',

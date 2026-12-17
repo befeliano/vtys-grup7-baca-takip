@@ -17,8 +17,8 @@ Giriş ekranında bir demo kullanıcısı seçin (yönetici, muayene mühendisi,
 `?demo=ayse.demir` ile doğrudan o kullanıcı olarak açılır. Sağ üstteki **Sıfırla** demo verisini yeniden kurar.
 
 ```bash
-npm test           # 52 test: 27 veritabanı (iş kuralları, rol matrisi/RLS, kilitler, aktarım, çevrimdışı eşitleme),
-                   #   20 adres ayrıştırma / sütun eşleme birim testi, 5 arşiv aktarımı (Word→Excel çıktısı, tesisat/ilçe kuralları)
+npm test           # 69 test: 31 iş kuralı (rol matrisi/RLS, kilitler, eşitleme, sınıf sunumu, hata kaydı), 20 adres/sütun eşleme,
+                   #   5 dönüştürücü Excel'i aktarımı, 9 doğrudan Word (.docx) aktarımı, 4 veri tabanı nesneleri
 npm run e2e        # tarayıcıda uçtan uca senaryo (npm start açıkken; Windows + Edge)
 ```
 
@@ -88,13 +88,13 @@ Google ile ilk giren kişi `BEKLIYOR` olur; onaylanana kadar yalnız “onay bek
 
 ## Veritabanı tasarım notları
 
-* **31 tablo**, adlar `snake_case` (raporda camelCase gösterilen alanların karşılığı). Hiçbir tabloda `DELETE` yetkisi yoktur; kayıtlar `aktif_mi` / `IPTAL` ile kapatılır.
+* **32 tablo**, adlar `snake_case` (raporda camelCase gösterilen alanların karşılığı). Hiçbir tabloda `DELETE` yetkisi yoktur; kayıtlar `aktif_mi` / `IPTAL` ile kapatılır.
 * **Onaylı kayıt değişmez:** onay anında tüm içerik `rapor.veri_goruntusu` (JSONB) olarak kopyalanır; kontrol ve ayrıntı satırları tetikleyicilerle kilitlenir. Düzeltme = revizyon (aynı numara, `revizyon_no+1`).
 * **Sonuçlar elle girilmez:** çekiş hesabı genel sonucu yük satırlarından, sızdırmazlık sonucu ölçümden, kontrol sonucu madde cevaplarından türetilir.
-* **Süreç sırası:** yeni bacada proje → montaj → sızdırmazlık (tetikleyici, `VT001`). Hata kodları `VT001…VT014`.
+* **Süreç sırası:** yeni bacada proje → montaj → sızdırmazlık (tetikleyici, `VT001`). Hata kodları `VT001…VT015`.
 * **Tekrarlı bina:** adres kısaltmaları açılıp sadeleştirilir; `pg_trgm` benzerliği ≥ 0,85 ve rakamlar aynıysa aynı bina, 0,60–0,85 uyarı/elle eşleştirme. `no 5` ile `no 15` asla otomatik eşleşmez.
-* **Dizin ve politika sayıları:** public şemada **96 dizin** (birincil anahtar ve unique kısıtların dizinleri dahil; `0003_dizinler.sql`'de açıkça tanımlı 41),
-  **63 RLS politikası** public şemada + `0010_depolama.sql`'de `storage.objects` için 2.
+* **Dizin ve politika sayıları:** public şemada **99 dizin** (birincil anahtar ve unique kısıtların dizinleri dahil; `0003_dizinler.sql`'de açıkça tanımlı 41),
+  **64 RLS politikası** public şemada + `0010_depolama.sql`'de `storage.objects` için 2.
 * **Dizinler** `0003_dizinler.sql` içinde, her biri hangi sorguyu hızlandırdığıyla birlikte: trigram GIN (bulanık arama), yabancı anahtar dizinleri, kısmi benzersiz dizinler (tek geçerli rapor, tek açık kontrol, tek açık revizyon).
 * **Çevrimdışı:** `istemci_kimligi` (uuid) tekrar gönderimde kopya oluşmasını, `surum` sütunu aynı kaydın iki yerde ezilmesini önler (`VT013` / “çakışma” ekranı).
 

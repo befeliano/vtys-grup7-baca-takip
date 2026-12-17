@@ -269,8 +269,8 @@ Her adımda: **Konuşan**, **Ekran ve tıklama**, **Arkada çalışan** (nesne �
   (`tablo_adi = 'kontrol_ayrinti'`). Günlüğün kendisi `tg_01_degistirilemez` → `tg_log_degistirilemez` (0005) ile
   değiştirilemez (VT004). Günlüğü yalnız yönetici okur (politika `log_oku`, 0007).
 - **Hocaya (kapanış):** "Hiçbir tabloda DELETE yok, her değişiklik kimin yaptığıyla günlükte. Gösterdiğimiz her kural
-  `npm test` içindeki 52 testte ve 29 adımlık tarayıcı senaryosunda da var. E-posta gönderimi, Storage ve yedek iş
-  akışı hazır ama canlıda henüz denenmedi."
+  `npm test` içindeki 69 testte ve 29 adımlık tarayıcı senaryosunda da var. E-posta gönderimi ve dosya
+  yükleme canlıda denendi; yedek iş akışı hazır ama henüz çalıştırılmadı."
 
 ---
 
@@ -299,7 +299,7 @@ Soru gelirse bu tablodan cevap verilir. "Demoda" sütunu adım numarasıdır. "�
 | `sp_revizyon_ac` (0006) | Onaylı rapora revizyon | 6 |
 | `sp_arsiv_satiri_aktar` (0006) | Excel/CSV satırını SAVEPOINT içinde aktarma | 8 |
 | `sp_arsiv_elle_esle` (0006) | Bekleyen satırı seçilen binaya bağlama | 8 |
-| `sp_hatirlatma_planla` (0006) | Vadesi yaklaşan bacalar için e-posta kuyruğu, `UNIQUE NULLS NOT DISTINCT` ile tek kayıt | — (gönderim canlıda denenmedi) |
+| `sp_hatirlatma_planla` (0006) | Vadesi yaklaşan bacalar için e-posta kuyruğu, `UNIQUE NULLS NOT DISTINCT` ile tek kayıt | — (gönderim canlıda denendi) |
 
 ### 3.2 Sorgu ve yardımcı fonksiyonlar (seçme)
 
@@ -320,7 +320,7 @@ Soru gelirse bu tablodan cevap verilir. "Demoda" sütunu adım numarasıdır. "�
 | `fn_istatistik` (0006 + kırılımlar 0012) | İstatistik ekranı | 11 |
 | `fn_tamamlanmamis_yeni_baca`, `fn_olasi_mukerrer` (0012) | VG-88, VG-90 | 11 |
 
-### 3.3 Tetikleyiciler (57 tetikleyici, 24 tetikleyici fonksiyonu)
+### 3.3 Tetikleyiciler (59 tetikleyici, 25 tetikleyici fonksiyonu)
 
 | Tetikleyici fonksiyonu (dosya) | Bağlı olduğu tetikleyiciler | Kullanım örneği | Demoda |
 |---|---|---|---|
@@ -335,7 +335,7 @@ Soru gelirse bu tablodan cevap verilir. "Demoda" sütunu adım numarasıdır. "�
 | `tg_rapor_denetim` (0005) | `tg_03_denetim` on rapor | Tip uyumu, revizyon numarası, onay yalnız yordamla | 5, 6 |
 | `tg_rapor_tarih` (0011) | `tg_04_tarih` on rapor | Rapor tarihi gelecekte veya muayeneden önce olamaz | 8 |
 | `tg_rapor_onay_sonrasi` (0005) | `tg_92_onay_sonrasi` | Eski sürüm GEÇERSİZ; sızdırmazlık onayında baca MEVCUT | 6 |
-| `tg_imzali_pdf_bagla` (0012) | `tg_93_imzali_pdf` on ek_dosya, `tg_06_imzali_pdf` on rapor | İmzalı PDF onaylı rapora bağlanır | — (Storage canlıda denenmedi) |
+| `tg_imzali_pdf_bagla` (0012) | `tg_93_imzali_pdf` on ek_dosya, `tg_06_imzali_pdf` on rapor | İmzalı PDF onaylı rapora bağlanır | — (dosya yükleme canlıda denendi, imzalı PDF bağlama denenmedi) |
 | `tg_surum_denetimi` (0005) | `tg_02_surum` on kontrol, rapor | İyimser eşzamanlılık (VT013) | 10 |
 | `tg_bina_normalize`, `tg_musteri_normalize`, `tg_firma_normalize`, `tg_personel_normalize` (0005) | `tg_04_normalize` | Arama anahtarı, telefon/e-posta düzeltme | 3 |
 | `tg_guncelleme_zamani` (0005) | `tg_05_guncelleme` (11 tablo) | `guncelleme_zamani` | — |
@@ -404,7 +404,7 @@ select
   (select count(*) from pg_indexes  where schemaname = 'public')                     as dizin;
 ```
 
-Beklenen (PGlite, 17.12): `31 | 7 | 57 | 24 | 48 | 17 | 63 | 96`. Canlıda farklı bir sayı çıkarsa yama eksik
+Beklenen (PGlite, 17.12): `32 | 7 | 59 | 25 | 58 | 21 | 64 | 99`. Canlıda farklı bir sayı çıkarsa yama eksik
 uygulanmış olabilir. Sunumdan önce kontrol edin, sınıfta "aynı" diye iddia etmeyin.
 
 ### SQL 2 · Adres normalizasyonu ve trigram benzerliği (pg_trgm)

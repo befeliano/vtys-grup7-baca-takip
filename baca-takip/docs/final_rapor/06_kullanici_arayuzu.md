@@ -5,7 +5,7 @@
 * Barındırma, v3.1'de planlanan Cloudflare Pages yerine Hostinger olarak değiştirilmiştir. Bu nedenle `.htaccess` dosyası (HTTPS yönlendirmesi, dosya türleri, önbellek) ve demo SQL dosyalarının `.txt` uzantısıyla yayımlanması eklenmiştir.
 * Eklenen arayüz özellikleri: 360 px genişliğinde telefon düzeni, çevrimdışı eşitleme hatasının düzeltilmesi, istatistik ekranına yeni kırılımlar (mühendis bazında aylık sayı, çekiş uygunluğu, tamamlanmamış yeni baca süreçleri, olası mükerrer kayıtlar), kullanıcı listesinde Google hesabındaki adın gösterilmesi, aramada adres kısaltmalarının açılması, kontrol aramasında personel ve firma adı, onaylı rapora imzalı PDF bağlantısı ve 1000'er satırlık sayfalı dışa aktarım.
 * Arayüzün renk düzeni birinci sunumdaki (02.11.2026) taslaktan lacivert sol menü ve krem/beyaz yazıya geçirilmiş, uygulama simgesi firmanın amblemiyle değiştirilmiştir.
-* Ekran sayısı (22) değişmemiştir.
+* 17.12.2026'da eklenen: Veri tabanı nesneleri ekranı (ekran sayısı 22 → 23), İşlem günlüğünde "Reddedilen denemeler" sekmesi, Tanımlar'da il bazında açılan ilçe penceresi ve geçici sınıf sunumu kartı, aktarım ekranında Word (.docx) seçimi; bu ekranlar Bölüm 6.2.1'dedir.
 ```
 
 Bu bölümde arayüzün tasarım ilkeleri, ekranların roller ve gereksinimlerle ilişkisi, saha ihtiyaçlarına karşılık gelen arayüz çözümleri ve sistemin canlı ortamda devreye alınması anlatılmıştır.
@@ -35,7 +35,7 @@ const gorunen = MENU.filter(m => !m.roller || m.roller.includes(k.rol));
 
 ## 6.2 Ekranlar
 
-Uygulamada 22 ekran bulunmaktadır: yönlendiricide tanımlı 19 sayfa ile giriş, onay bekleniyor ve rapor doğrulama ekranları. Ekranların rollerle ilişkisi raporun Tablo 5.17'sindeki (VG-99) rol–erişim matrisine göredir.
+Uygulamada 23 ekran bulunmaktadır: yönlendiricide tanımlı 20 sayfa ile giriş, onay bekleniyor ve rapor doğrulama ekranları. Ekranların rollerle ilişkisi raporun Tablo 5.17'sindeki (VG-99) rol–erişim matrisine göredir.
 
 Tablo: Ekranlar, Roller ve Karşıladıkları Gereksinimler
 
@@ -54,11 +54,12 @@ Tablo: Ekranlar, Roller ve Karşıladıkları Gereksinimler
 | Kontrol formu (genel, çekiş hesabı, kontrol listesi, sızdırmazlık, standart/not, ek dosya, özet) | Muayene ve onay mühendisi yazar; diğerleri okur | FR-27, FR-29, FR-38, VG-109 |
 | Rapor önizleme (A4, QR, onay, revizyon, yazdır/PDF, JSON/XML) | Tümü; onay: Onay mühendisi | FR-44, FR-56, VG-98 |
 | Raporlar ve arşiv (arama, dönem ve talep kaynağı süzgeci, Excel/CSV) | Tümü | FR-53, FR-57, FR-58 |
-| Geçmiş rapor aktarımı | Büro (yönetici izler) | FR-49 – FR-52, VG-95 – VG-97, VG-111 |
+| Geçmiş rapor aktarımı (Excel, CSV, Word) | Büro (yönetici izler) | FR-49 – FR-52, VG-93, VG-95 – VG-97, VG-111 |
 | Firma ve personel (MYK belgeleri, onay yetkisi) | Yönetici, Büro | VG-99 |
 | Kullanıcılar (onay, ret, rol, pasife alma) | Yönetici | FR-59 – FR-64 |
 | Tanımlar (standartlar, kontrol maddeleri, not şablonları, kısaltmalar, ilçeler, parametreler) | Yönetici | FR-27, FR-38 |
-| İşlem günlüğü | Yönetici | VG-100 |
+| İşlem günlüğü (değişiklikler, reddedilen denemeler) | Yönetici | NFR-11, VG-38, VG-100 |
+| Veri tabanı nesneleri (yordam, fonksiyon ve tetikleyicilerin kullanıldığı yer ve kodu) | Yönetici | Bölüm 5.5 |
 | E-posta kayıtları | Yönetici, Büro | FR-65, FR-66 |
 | Çevrimdışı taslaklar (bekleyen ve çakışan kayıtlar) | Muayene mühendisi, Onay mühendisi | FR-67 – FR-72, VG-108 |
 | Rapor doğrulama (oturumsuz, QR koddan açılır) | Herkes | VG-98 |
@@ -96,6 +97,13 @@ Rol ayrımı arayüzde iki örnekle görülebilir. Yönetici, geçmiş rapor akt
 > Şekil 6.15 Geçmiş rapor aktarımı: sütun eşleme ve önizleme (ekran_aktarim.png)
 
 > Şekil 6.16 İşlem günlüğü (ekran_gunluk.png)
+
+### 6.2.1 17 Aralık'ta Eklenen Ekranlar
+
+* **Veri tabanı nesneleri.** Saklı yordam, fonksiyon ve tetikleyicileri veri tabanı kataloğundan okuyup nerede kullanıldıklarını ve kodlarını gösterir (Şekil 6.26; Bölüm 5.5).
+* **Reddedilen denemeler.** İşlem günlüğünün ikinci sekmesidir; veri tabanının geri çevirdiği işlemleri kullanıcı, işlem, hata kodu ve iletiyle listeler (Şekil 6.25; Bölüm 5.3.6).
+* **İlçe penceresi.** Beş ilin 78 ilçesi tek listede uzayacağından Tanımlar → İlçeler sekmesinde her il tek satırdır; "İlçeleri aç" düğmesi o ilin ilçelerini arama kutulu bir pencerede gösterir (Şekil 6.27).
+* **Sınıf sunumu kartı (geçici).** Yalnız yöneticiye görünür; uydurma test verisi yükler veya tüm iş verilerini siler. Sıfırlama düğmesi, onay metni tam yazılmadan açılmaz (Şekil 6.28). Kart şirkete teslimden önce kaldırılacaktır.
 
 ## 6.3 Saha İhtiyaçlarına Karşılık Gelen Arayüz Çözümleri
 
@@ -141,7 +149,8 @@ Tablo: Devreye Alma Adımları ve Durumları
 |---|---|---|
 | Web yayını | `web/` klasörü Hostinger `public_html` dizinine yüklendi; `.htaccess` ile HTTPS ve önbellek ayarı | Canlıda doğrulandı |
 | Veri tabanı | `kurulum_tek_dosya.sql` (o tarihte 0001–0010) Supabase SQL Editor'de çalıştırıldı (31 tablo) | Canlıda doğrulandı |
-| Güncelleme yaması | `2026-12-17_canli_guncelleme.sql` eski şemaya tek işlem olarak uygulanır | Yama PGlite'ta eski şema üzerinde sınandı; canlı veri tabanına 17.12.2026'da uygulandı |
+| Güncelleme yaması 1 (0011, 0012) | `2026-12-17_canli_guncelleme.sql` eski şemaya tek işlem olarak uygulanır | Yama PGlite'ta eski şema üzerinde sınandı; canlı veri tabanına 17.12.2026'da uygulandı |
+| Güncelleme yaması 2 (0013–0016) | `2026-12-18_canli_guncelleme_2.sql` tek işlem olarak uygulanır | PGlite'ta iki kez art arda sınandı; canlı veri tabanına 17.12.2026'da uygulandı |
 | İstemci ayarı | `config.js` içinde Supabase adresi ve publishable anahtar | Canlıda doğrulandı |
 | Google ile giriş | Google Cloud OAuth istemcisi, Supabase yönlendirme adresleri | Canlıda doğrulandı |
 | İlk yönetici | `sp_ilk_yonetici_ata` ile ilk yönetici; diğer kullanıcılar uygulamadan onaylanır | Canlıda doğrulandı |
@@ -155,7 +164,7 @@ Hostinger, Apache uyumlu bir sunucu kullandığından ayarlar `web/.htaccess` do
 
 * HTTP istekleri HTTPS'ye, `www` ile başlayan adres alan adının kendisine yönlendirilir; dizin listeleme kapatılmıştır.
 * PGlite'ın çalışması için `.wasm`, `.data`, `.mjs` ve `.webmanifest` dosyalarına doğru içerik türü tanımlanmıştır. Eklenti paketlerinin (`.tar.gz`) tarayıcı tarafından açılmaya çalışılmaması için sıkıştırma kodlaması kaldırılmıştır.
-* **Önbellek:** İlk yayında yapılan düzeltmelerin kullanıcıların tarayıcısında görünmediği fark edilmiştir. Bunun üzerine `html`, `js`, `css`, `json`, `webmanifest` ve `txt` dosyaları için `Cache-Control: no-cache` başlığı eklenmiştir; tarayıcı her açılışta sunucuya sorar, dosya değişmediyse kısa bir 304 yanıtı alır. Service Worker da ağ öncelikli çalışır: önce sunucudaki güncel dosyayı ister, ağ yoksa önbellekteki kopyayı kullanır. Önbellek adı (`baca-takip-v9`) her sürümde değiştirilerek eski kopyalar silinir.
+* **Önbellek:** İlk yayında yapılan düzeltmelerin kullanıcıların tarayıcısında görünmediği fark edilmiştir. Bunun üzerine `html`, `js`, `css`, `json`, `webmanifest` ve `txt` dosyaları için `Cache-Control: no-cache` başlığı eklenmiştir; tarayıcı her açılışta sunucuya sorar, dosya değişmediyse kısa bir 304 yanıtı alır. Service Worker da ağ öncelikli çalışır: önce sunucudaki güncel dosyayı ister, ağ yoksa önbellekteki kopyayı kullanır. Önbellek adı (`baca-takip-v10`) her sürümde değiştirilerek eski kopyalar silinir.
 * **`.sql` dosyalarının 403 hatası:** Demo modu, migrasyon dosyalarını sunucudan indirip tarayıcıdaki PostgreSQL'de çalıştırır. Hostinger, `.sql` uzantılı dosyalara dışarıdan erişimi güvenlik gereği 403 hatasıyla engellediği için demo modu canlı adreste açılamamıştır. Sorun sunucu ayarıyla değil, yayımlanan dosyanın uzantısıyla çözülmüştür: derleme betiği SQL dosyalarını `.txt` uzantısıyla kopyalar ve bir dizin dosyası (`index.json`) üretir; demo istemcisi dosya adlarını bu dizinden okur.
 
 ```js
@@ -169,9 +178,11 @@ writeFileSync(join(demo, 'index.json'),
 
 ### 6.4.2 Veri Tabanının Kurulması
 
-Canlı veri tabanı Supabase'in Avrupa bölgesindeki bir PostgreSQL 17 projesidir. Kurulumda on iki migrasyon dosyasını sırayla çalıştırmak yerine, derleme betiğinin ürettiği `supabase/kurulum_tek_dosya.sql` dosyası kullanılmıştır. Dosya, migrasyonları ve yönetici atamak için gereken ilk firma kaydını tek bir `BEGIN … COMMIT` bloğunda içerir; bir adım hata verirse hiçbir değişiklik kalmaz. Demo verisi (`seed.sql`) ve test ortamı için yazılmış `demo_taklit.sql` canlıda çalıştırılmaz. Dosyanın sonundaki denetim sorgusu tablo, tetikleyici, dizin ve politika sayılarını verir; canlıda 31 tablo görülmüştür. Dosya her derlemede yeniden üretildiğinden bugünkü hâli 0001–0012 migrasyonlarının tamamını içerir; yeni bir kurulum yalnız bu dosyayla yapılabilir.
+Canlı veri tabanı Supabase'in Avrupa bölgesindeki bir PostgreSQL 17 projesidir. Kurulumda migrasyon dosyalarını sırayla çalıştırmak yerine, derleme betiğinin ürettiği `supabase/kurulum_tek_dosya.sql` dosyası kullanılmıştır. Dosya, migrasyonları ve yönetici atamak için gereken ilk firma kaydını tek bir `BEGIN … COMMIT` bloğunda içerir; bir adım hata verirse hiçbir değişiklik kalmaz. Demo verisi (`seed.sql`) ve test ortamı için yazılmış `demo_taklit.sql` canlıda çalıştırılmaz. Dosyanın sonundaki denetim sorgusu tablo, tetikleyici, dizin ve politika sayılarını verir; canlıda 31 tablo görülmüştür. Dosya her derlemede yeniden üretildiğinden bugünkü hâli 0001–0016 migrasyonlarının tamamını içerir; yeni bir kurulum yalnız bu dosyayla yapılabilir.
 
 Canlı kurulum 16.12.2026'da, o günkü denetimden önce 0001–0010 migrasyonlarıyla yapılmıştır. Sonraki değişiklikler (çevrimdışı eşitleme düzeltmesi, 0011 bütünlük kuralları, 0012 tamamlamaları) mevcut veri silinmeden uygulanabilmesi için ayrı bir yama dosyasında toplanmıştır: `supabase/guncellemeler/2026-12-17_canli_guncelleme.sql`. Yama da tek işlemdir ve SQL Editor'de bir kez çalıştırılır. Yamanın eski şemaya uygulandığında sıfırdan kurulumla aynı tablo, sütun, tetikleyici, dizin, politika ve fonksiyon sayılarını verdiği PGlite üzerinde denetlenmiş, yama 17.12.2026'da canlı veri tabanında çalıştırılmıştır.
+
+Aynı gün 0013–0016 migrasyonları ikinci bir yamayla (`2026-12-18_canli_guncelleme_2.sql`) uygulanmıştır. İlk çalıştırma, 0015'teki geçici tablonun SQL Editor'de sonraki blokta bulunamaması nedeniyle 42P01 hatası vermiştir. Açıklama sözlüğü geçici tablo yerine tek bir `DO` bloğunun içinde tutulacak biçimde düzeltilmiş, yama ikinci denemede hatasız tamamlanmıştır. Sondaki denetim sorgusu canlıda `hata_kaydi` tablosunu, dört yeni yordamı, `tr_siralama` harmanlamasını, yedi görünümün yedisinin de okunabildiğini ve 78 ilçeyi göstermiştir.
 
 ### 6.4.3 İstemci Ayarı ve Anahtarlar
 
@@ -216,8 +227,22 @@ if (!gercek) return (await import('./demo.js')).demoIstemciOlustur(ilerleme);
 
 ### 6.4.6 Canlı Ortamdan Görüntüler
 
-Aşağıdaki görüntüler 17.12.2026'da https://adilmuayeneyonetim.com adresinden, Google ile giriş yapılmış yönetici hesabıyla alınmıştır. Canlı veri tabanına henüz firma verisi girilmediği için sayaçlar sıfırdır; önceki şekillerdeki dolu ekranlar aynı uygulamanın demo verisiyle çalışan hâlidir. Kullanıcılar ekranında e-posta adresi gizlilik nedeniyle maskelenmiştir.
+Aşağıdaki görüntüler 17.12.2026'da https://adilmuayeneyonetim.com adresinden, Google ile giriş yapılmış yönetici hesabıyla alınmıştır. Görüntüler test verisi yüklenmeden önce alındığından sayaçlar sıfırdır; önceki şekillerdeki dolu ekranlar aynı uygulamanın demo verisiyle çalışan hâlidir. Kullanıcılar ekranında e-posta adresi gizlilik nedeniyle maskelenmiştir.
 
 > Şekil 6.22 Canlı ortamda yönetici paneli (ekran_canli_panel.png)
 > Şekil 6.23 Canlı ortamda kullanıcılar ve onay ekranı; Google ile ilk giren yönetici, sp_ilk_yonetici_ata ile atanmıştır (ekran_canli_kullanicilar.png)
 > Şekil 6.24 Canlı ortamda herkese açık rapor doğrulama; kayıtlı olmayan bir kod için kişisel veri göstermeden "bulunamadı" yanıtı (ekran_canli_dogrulama.png)
+
+Aynı gün canlı veri tabanına sınıf sunumu için uydurma test verisi yüklenmiştir. Panelde 3 açık kontrol, 2 onay bekleyen rapor, 30 gün içinde vadesi dolan 2 ve vadesi geçmiş 2 baca ile son 12 ayda onaylanan 15 rapor görülmüştür.
+
+### 6.4.7 17 Aralık'ta Eklenen Ekranların Görüntüleri
+
+Aşağıdaki görüntüler demo modunda alınmıştır.
+
+> Şekil 6.25 İşlem günlüğünde reddedilen denemeler: gelecek tarihli muayene VT002 ile reddedilmiştir (ekran_reddedilen.png)
+
+> Şekil 6.26 Veri tabanı nesneleri ekranı: sp_raporu_onayla yordamının kullanıldığı yer ve kodu (ekran_vt_nesneleri.png)
+
+> Şekil 6.27 Tanımlar ekranında ilçe penceresi (ekran_ilceler.png)
+
+> Şekil 6.28 Sınıf sunumu için geçici test verisi ve sıfırlama kartı (ekran_sinif_sunumu.png)

@@ -5,6 +5,7 @@
 * Eklenen: Google hesabındaki adın `kullanici.ad_soyad` sütununa yazılması (0012), e-posta gönderiminde aynı satırın iki kez gönderilmesini önleyen satır sahiplenme, günlük zamanlama için pg_cron şablonu (`eposta_zamanlama.sql`), dışa aktarımın 1000'er satırlık sayfalarla tamamını alması, istatistiklerin on bir sayfalı Excel dosyası, Windows-1254 kodlu CSV'nin okunması, arşiv aktarımında muayeneyi yapan personel ve talep kaynağı eşleşmesi.
 * Değişen: v3.1'de CSV yalnız UTF-8 okunuyordu; Türkçe Excel'in varsayılan CSV kaydı (Windows-1254) da okunur hâle getirilmiştir. Barındırma Cloudflare Pages yerine Hostinger'dır (Bölüm 6.4).
 * Çıkarılan: v3.1'deki "final öncesi denenecek" ifadeleri, denenenler için sonuçla, denenmeyenler için "canlıda denenmedi" ifadesiyle değiştirilmiştir. Birinci sunumda (02.11.2026) seçenek olarak anılan GSM/SMS bildirimi kapsam dışında bırakılmıştır.
+* 17.12.2026'da eklenen: Word (.docx) raporlarının uygulamaya doğrudan yüklenmesi (tarayıcıda okuma, `web/js/lib/word-oku.js`); aktarımda cihaz, hat ölçüsü, rakım ve imalatçı/montajcı firmanın da yazılması (0013, VG-93). Storage'a dosya yükleme canlıda denendi; yedekleme için iki dosyalı iş akışı seti tutuldu.
 * Veri tabanı hata yönetimi ve çevrimdışı çalışma, v3.1'de bu bölümdeydi; finalde sırasıyla Beşinci ve Altıncı Bölüm'de anlatılmıştır.
 ```
 
@@ -18,10 +19,10 @@ Tablo: Entegrasyonların Genel Durumu
 | E-posta hatırlatması | `sp_hatirlatma_planla`, Edge Function, Brevo, pg_cron | Canlıda gönderim doğrulandı |
 | GSM/SMS | — | Kapsam dışı |
 | JSON / XML / XLSX / CSV dışa aktarım | SheetJS, tarayıcı | Hazır; demo ve canlı arayüzde çalışıyor |
-| Geçmiş rapor içe aktarımı | SheetJS, `sp_arsiv_satiri_aktar`, Python dönüştürücü | Hazır; 25 otomatik test, canlıda toplu aktarım yapılmadı |
+| Geçmiş rapor içe aktarımı (Word, Excel, CSV) | SheetJS, `word-oku.js`, `sp_arsiv_satiri_aktar` | Hazır; 34 otomatik test, canlıda toplu aktarım yapılmadı |
 | QR ile rapor doğrulama | `fn_rapor_dogrula`, QR üreteci | Doğrulama fonksiyonu canlıda doğrulandı |
-| Ek dosyalar | Supabase Storage | Hazır; canlıda yükleme denenmedi |
-| Yedekleme | GitHub Actions, `pg_dump`, gpg | Hazır; çalıştırılmadı |
+| Ek dosyalar | Supabase Storage | Canlıda yükleme denendi |
+| Yedekleme | GitHub Actions, `pg_dump`, gpg | Hazır; gizli değişkenler tanımlanınca çalışır |
 
 ## 7.1 Sosyal Medya Hesabıyla Giriş (Google)
 
@@ -157,11 +158,15 @@ Liste dışa aktarım düğmeleri Şekil 6.14'te, JSON ve XML düğmelerinin bul
 
 **Amaç.** Firmanın sistemden önce düzenlediği raporlar Word belgeleri ve dağınık Excel dosyaları hâlindedir. Bu raporların sisteme alınması, bina geçmişinin ve periyodik vadelerin baştan doğru hesaplanması için gereklidir (FR-49 – FR-52, VG-93 – VG-97, VG-111). Aktarımı büro personeli yapar; yönetici yalnız izler.
 
-**Word → Excel dönüştürücü.** `tools/word_xlsx` klasöründeki Python aracı (python-docx, openpyxl) Proje, Montaj, Periyodik ve Sızdırmazlık raporlarını okur ve tek bir aktarım Excel'i üretir. Rapor türü dosya adından değil, rapor içeriğinden belirlenir. Excel dört sayfadan oluşur: Veri (her rapor bir satır), Uyarı Özeti, Uyarılar ve Hatalar (açılamayan dosyalar). Araç tahmin yapmaz; anlayamadığı değeri boş bırakıp uyarı yazar. Üretilen dosya, uygulamanın aktarım ekranına doğrudan yüklenir.
+**Word raporlarının doğrudan aktarımı.** Aktarım ekranındaki dosya seçici bir veya birden çok Word (.docx) raporu kabul eder. Dosyalar sunucuya gönderilmeden tarayıcıda okunur (`web/js/lib/word-oku.js`): .docx bir zip arşivi olduğundan SheetJS'in zip okuyucusuyla açılır, gövde, üst bilgi ve alt bilgi XML'i ayrıştırılır; birleştirilmiş hücreler, köprü içindeki metin ve önceki bölümden devralınan üst bilgi de okunur. Rapor türü dosya adından değil, rapor içeriğinden (rapor numarası öneki veya şablon kodu) belirlenir. Her rapor bir satıra çevrilir ve Excel dosyasıyla aynı önizleme, eşleme ve aktarım akışına girer. Okunamayan dosyalar ve değer uyarıları ("Word:" önekiyle) ekranda gösterilir; okunan satırlar istenirse Excel olarak indirilebilir. Okuyucu tahmin yapmaz; anlayamadığı değeri boş bırakıp uyarı yazar. Eski .doc biçimi desteklenmez.
+
+Okuyucu, ekipteki entegrasyon sorumlusunun yazdığı Python dönüştürücünün (`tools/word_xlsx`, python-docx ve openpyxl) kurallarının JavaScript'e aktarılmış hâlidir. İki uygulamanın aynı belgeler için alan alan aynı sonucu ürettiği otomatik testle denetlenir. Python aracı çok sayıda belgeyi toplu olarak tek bir Excel'e çevirmek için kullanılmaya devam edebilir.
+
+**Aktarılan alanlar (VG-93).** Müşteri, adres, rapor numarası ve tarihleri, sonuç ve kontrol listesinin yanında cihaz (marka, model, yakıt, ısıl güç, atık gaz sıcaklığı, çıkış çapı, brülör tipi, seri no), yatay ve dikey hat (üretici, çap, etkili yükseklik, toplam uzunluk), rakım ve imalatçı/montajcı firma da yazılır. Uzunluk birimleri çevrilir (çapta cm → mm; rakım ve hat uzunluğunda cm ve mm → m); ısıl güç, girilen birimiyle (kW veya kcal/h) saklanır, birimi okunamazsa uyarı verilir. Yordam var olan bilgiyi ezmez: cihaz yalnız bacada aktif cihaz yoksa, hat yalnız o tipte aktif hat yoksa, rakım ve firmalar yalnız boşsa yazılır. Bozuk veya eksik isteğe bağlı bir değer satırı düşürmez; satır başarılı sayılır ve durum "Not: …" olarak satırın açıklamasına yazılır. Firma unvanı sadeleştirilerek sistemdeki firmalarla eşlenir, bulunamazsa açılır.
 
 **Uygulamada aktarım.**
 
-1. **Dosya okuma.** XLSX ve CSV dosyaları tarayıcıda SheetJS ile okunur. CSV önce UTF-8 olarak çözülür; geçersiz bayt dizisi varsa Türkçe Excel'in varsayılan "CSV" kaydı olan Windows-1254 kodlamasıyla yeniden okunur. Çözülemeyen bozuk karakterler sunucuda yakalanır ve satır HATALI kaydedilir (VG-111).
+1. **Dosya okuma.** XLSX ve CSV dosyaları tarayıcıda SheetJS ile, Word dosyaları yukarıda anlatılan okuyucuyla okunur. CSV önce UTF-8 olarak çözülür; geçersiz bayt dizisi varsa Türkçe Excel'in varsayılan "CSV" kaydı olan Windows-1254 kodlamasıyla yeniden okunur. Çözülemeyen bozuk karakterler sunucuda yakalanır ve satır HATALI kaydedilir (VG-111).
 2. **Sütun eşleme.** Başlıklar eş anlamlı adlarla eşlenir ("Müşteri", "Ad Soyad", "Unvan" → müşteri adı); dönüştürücünün başlıkları da tanınır. Eşleme sütun sırasına bağlı değildir. Zorunlu sütun yoksa aktarım başlamaz. Kullanıcı ilk 12 satırın önizlemesini ve satır bazında hata/uyarıları görür; indirilebilir bir şablon vardır.
 3. **Adres ayrıştırma.** Mahalle sütunu yoksa tek sütun adres kurallarla mahalle, cadde-sokak, dış ve iç kapı numarası, bina adı, ilçe ve il parçalarına ayrılır (`web/js/lib/adres.js`). Mahalle bulunamazsa veya birden fazla "NO:" varsa ayrıştırıcı tahmin yapmaz; satır HATALI olur.
 4. **Satır satır aktarım.** Her satır `sp_arsiv_satiri_aktar` yordamına gönderilir. Yordam satırı bir `BEGIN … EXCEPTION` bloğunda işler; PL/pgSQL bu bloğu SAVEPOINT olarak çalıştırır. Hatalı satır yalnız kendi değişikliklerini geri alır, hata iletisiyle `aktarim_satiri` tablosuna yazılır ve aktarım sonraki satırla sürer (VG-97).
@@ -194,16 +199,17 @@ try { metin = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
 catch { metin = new TextDecoder('windows-1254').decode(buf); }
 ```
 
-**Uygulama.** Ayrıştırma, sütun eşleme ve aktarım kuralları 25 otomatik testle denetlenmektedir (20 aktarım eşleme, 5 Word aktarım testi). Word aktarım testleri, dönüştürücü biçimindeki uydurma verili örnek dosyayı (`supabase/tests/veri/word_aktarim_ornek.xlsx`) PGlite üzerinde `sp_arsiv_satiri_aktar` ile aktarır. v3.1 döneminde firmanın gerçek bir eski raporu demo ortamında dönüştürücüden geçirilip aktarılmış; adresinde iki "NO:" bulunduğu için satır HATALI işaretlenmiş, adres düzeltilince aktarılmıştır. Gizlilik nedeniyle gerçek belgeler depoya ve bu rapora alınmamıştır. Canlı veri tabanına toplu geçmiş rapor aktarımı henüz yapılmamıştır.
+**Uygulama.** Ayrıştırma, sütun eşleme ve aktarım kuralları 34 otomatik testle denetlenmektedir (20 aktarım eşleme, 5 dönüştürücü Excel'i aktarımı, 9 doğrudan Word aktarımı). Doğrudan Word testleri, beş uydurma raporu (periyodik, montaj, proje, sızdırmazlık ve tanınmayan biçim) program içinde üretir; JavaScript okuyucunun çıktısını Python dönüştürücünün çıktısıyla karşılaştırır, ardından PGlite üzerinde cihaz, hat ve firma yazımını ve var olan bilginin ezilmediğini denetler. Word aktarım testleri, dönüştürücü biçimindeki uydurma verili örnek dosyayı (`supabase/tests/veri/word_aktarim_ornek.xlsx`) PGlite üzerinde `sp_arsiv_satiri_aktar` ile aktarır. v3.1 döneminde firmanın gerçek bir eski raporu demo ortamında dönüştürücüden geçirilip aktarılmış; adresinde iki "NO:" bulunduğu için satır HATALI işaretlenmiş, adres düzeltilince aktarılmıştır. Gizlilik nedeniyle gerçek belgeler depoya ve bu rapora alınmamıştır. Canlı veri tabanına toplu geçmiş rapor aktarımı henüz yapılmamıştır.
 
 Tablo: İçe Aktarım Durumu
 
 | Parça | Durum |
 |---|---|
+| Word (.docx) doğrudan aktarım (tarayıcı) | Hazır; uydurma örneklerle test ve demo; gerçek raporlarla canlıda denenmedi |
 | Word → Excel dönüştürücü (Python) | Hazır; gerçek bir rapor ve uydurma örneklerle denendi |
 | XLSX / CSV (UTF-8, Windows-1254) okuma, sütun eşleme, önizleme | Hazır; birim testleri ve demo |
 | Adres ayrıştırma, benzerlik, elle eşleştirme | Hazır; testte ve demoda doğrulandı |
-| `sp_arsiv_satiri_aktar` (SAVEPOINT), muayeneyi yapan / talep kaynağı eşleşmesi | Hazır; testte doğrulandı |
+| `sp_arsiv_satiri_aktar` (SAVEPOINT), muayeneyi yapan / talep kaynağı eşleşmesi, cihaz/hat/firma yazımı | Hazır; testte doğrulandı |
 | Canlı veri tabanına toplu aktarım | Canlıda denenmedi |
 
 Aktarım ekranının sütun eşleme ve önizleme bölümü Şekil 6.15'te verilmiştir.
@@ -216,7 +222,7 @@ Onaylanan her rapora `sp_rapor_olustur` yordamı bir doğrulama kodu verir. Rapo
 
 ### 7.4.2 Ek Dosyalar (Supabase Storage)
 
-Kontrol formundaki Ek dosyalar sekmesinden fotoğraf ve belge yüklenebilir; onaylı rapora e-imzalı PDF bağlanabilir (FR-44). Dosyalar herkese kapalı `ek-dosyalar` deposuna yüklenir. Depo yalnız PDF, JPG ve PNG türlerini ve en çok 20 MB'lık dosyaları kabul eder; aynı kural `ek_dosya` tablosunda CHECK kısıtıyla da yazılmıştır (VG-112). Yükleme sırasında tarayıcı dosyanın SHA-256 özetini hesaplar ve `ek_dosya.sha256_ozeti` sütununa yazar; böylece dosyanın sonradan değişip değişmediği denetlenebilir. Dosyalar 120 saniye geçerli imzalı bağlantıyla açılır. Depo ve iki erişim politikası `0010_depolama.sql` ile kurulur. Storage'a dosya yükleme canlıda denenmemiştir; demo modunda Storage bulunmadığından bu özellik yalnız kod düzeyinde hazırdır.
+Kontrol formundaki Ek dosyalar sekmesinden fotoğraf ve belge yüklenebilir; onaylı rapora e-imzalı PDF bağlanabilir (FR-44). Dosyalar herkese kapalı `ek-dosyalar` deposuna yüklenir. Depo yalnız PDF, JPG ve PNG türlerini ve en çok 20 MB'lık dosyaları kabul eder; aynı kural `ek_dosya` tablosunda CHECK kısıtıyla da yazılmıştır (VG-112). Yükleme sırasında tarayıcı dosyanın SHA-256 özetini hesaplar ve `ek_dosya.sha256_ozeti` sütununa yazar; böylece dosyanın sonradan değişip değişmediği denetlenebilir. Dosyalar 120 saniye geçerli imzalı bağlantıyla açılır. Depo ve iki erişim politikası `0010_depolama.sql` ile kurulur. Storage'a yükleme 17.12.2026'da canlıda denenmiştir: muayene mühendisi rolüyle bir kontrolün Ek dosyalar sekmesinden 1 sayfalık deneme PDF'i yüklenmiş, dosya listede türü, boyutu ve yüklenme zamanıyla görünmüş, dosya adına tıklanınca imzalı bağlantı üretilmiştir. Yönetici rolünde yükleme düğmesi görünmez (Tablo 5.17).
 
 ### 7.4.3 Yedekleme (GitHub Actions)
 
@@ -239,7 +245,7 @@ Tablo: Diğer Entegrasyonların Durumu
 | Entegrasyon | Durum |
 |---|---|
 | QR kod ve `fn_rapor_dogrula` | Canlıda doğrulandı (oturumsuz çağrı) |
-| Ek dosya yükleme, SHA-256 özeti, imzalı bağlantı | Hazır; canlıda denenmedi |
+| Ek dosya yükleme, SHA-256 özeti, imzalı bağlantı | Canlıda yükleme ve imzalı bağlantı denendi |
 | Günlük şifreli yedek ve aylık geri yükleme | Hazır; GitHub gizli değişkenleri tanımlanınca çalışır |
 
 Doğrulama sayfası Şekil 6.19'da verilmiştir.

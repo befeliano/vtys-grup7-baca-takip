@@ -3,11 +3,12 @@
 ```degisiklik
 * v3.1'deki Altıncı Bölüm (E/R diyagramı) ile Sekizinci Bölüm'ün tablo, kısıt, dizin, görünüm ve satır düzeyi güvenlik kısımları bu bölümde birleştirilmiş ve final şemaya göre güncellenmiştir.
 * Eklenen: 0011_butunluk.sql ile tek aktif hat dizini (ux_hat_aktif) ve ek dosya türü kısıtı (ck_ek_dosya_tur); 0012_tamamlama.sql ile kullanici.ad_soyad sütunu (Google hesabındaki ad) ve RLS politikalarının sorgu başına bir kez çalışan (select fn_aktif_mi()) biçimine alınması.
-* Değişen sayılar (v3.1 → final): sütun 305 → 306, dizin 95 → 96. Tablo (31), görünüm (7), ENUM (32), yabancı anahtar (44) ve RLS politikası (63) sayıları değişmemiştir. Adres–kişi–kurum diyagramı ile genel bakış diyagramı yeni sütunla yeniden üretilmiştir.
+* 17.12.2026'da eklenen: 0014 ile `hata_kaydi` tablosu (reddedilen denemeler), ad/adres sütunlarında ICU `tr_siralama` harmanlaması (Türkçe sıralama), kısaltma değişince adres anahtarını yenileyen tetikleyici; 0016 ile Ankara, Afyonkarahisar, Bilecik ve Kütahya ilçeleri (toplam 78 ilçe).
+* Değişen sayılar (v3.1 → final, 0012 itibarıyla): sütun 305 → 306, dizin 95 → 96; 0013–0016 sonrası sayılar Tablo 3.1'dedir. Tablo (31), görünüm (7), ENUM (32), yabancı anahtar (44) ve RLS politikası (63) sayıları değişmemiştir. Adres–kişi–kurum diyagramı ile genel bakış diyagramı yeni sütunla yeniden üretilmiştir.
 * v3.0'a ve birinci sunuma göre: taslak tasarımdaki camelCase adlar snake_case'e, varchar ile tutulan değer kümeleri 32 ENUM tipine çevrilmiş; hesaplanan sütunlar, revizyon ve süreç zinciri alanları ile üç yeni ilişki (41 → 44) eklenmiştir. Tablo sayısı v3.0'dan beri 31'dir.
 ```
 
-Bu bölümde veri tabanının final hâli verilmiştir. Sayılar ve diyagramlar elle hazırlanmamış, 0001–0012 migrasyon dosyaları boş bir PostgreSQL motoruna kurularak sistem kataloğundan (`pg_class`, `pg_constraint`, `pg_indexes`, `pg_trigger`, `pg_policies`) okunmuştur. Böylece raporla kod arasında fark kalmaması amaçlanmıştır.
+Bu bölümde veri tabanının final hâli verilmiştir. Sayılar ve diyagramlar elle hazırlanmamış, 0001–0016 migrasyon dosyaları boş bir PostgreSQL motoruna kurularak sistem kataloğundan (`pg_class`, `pg_constraint`, `pg_indexes`, `pg_trigger`, `pg_policies`) okunmuştur. Böylece raporla kod arasında fark kalmaması amaçlanmıştır.
 
 ## 3.1 Veri Tabanı Teknolojisi
 
@@ -29,21 +30,23 @@ Tablo: Veri Tabanı Nesnelerinin Sayıları
 
 | Nesne | v3.1 (04.12.2026) | Final (17.12.2026) | Tanımlandığı migrasyon |
 |---|---|---|---|
-| Tablo | 31 | 31 | 0002 |
-| Sütun | 305 | 306 | 0002, 0012 |
+| Tablo | 31 | 32 | 0002, 0014 (`hata_kaydi`) |
+| Sütun | 305 | 313 | 0002, 0012, 0014 |
 | Görünüm | 7 | 7 | 0008, 0012 (yeniden tanım) |
 | ENUM tipi | 32 | 32 | 0001 |
-| Yabancı anahtar | 44 | 44 | 0002 |
+| Yabancı anahtar | 44 | 45 | 0002, 0014 |
 | CHECK kısıtı | 60 | 61 | 0002, 0003, 0011 |
 | UNIQUE kısıtı | 23 | 23 | 0002 |
-| Dizin (PK ve UNIQUE dizinleri dahil) | 95 | 96 | 0002, 0003, 0011 |
-| Tetikleyici (public şeması) | 53 | 57 (+1 `auth.users` üzerinde) | 0005, 0011, 0012 |
-| Tetikleyici fonksiyonu | 20 | 24 | 0005, 0011, 0012 |
-| Fonksiyon ve saklı yordam | 45 | 48 (17'si `sp_` yordamı) | 0004, 0006, 0012 |
-| RLS politikası | 63 (+2 Storage) | 63 (+2 Storage) | 0007, 0010 |
-| Uygulamaya özgü hata kodu | VT001–VT014 | VT001–VT014 | 0004 |
+| Dizin (PK ve UNIQUE dizinleri dahil) | 95 | 99 | 0002, 0003, 0011, 0014 |
+| Tetikleyici (public şeması) | 53 | 59 (+1 `auth.users` üzerinde) | 0005, 0011, 0012, 0014 |
+| Tetikleyici fonksiyonu | 20 | 25 | 0005, 0011, 0012, 0014 |
+| Fonksiyon ve saklı yordam | 45 | 58 (21'i `sp_` yordamı) | 0004, 0006, 0012, 0014, 0015 |
+| RLS politikası | 63 (+2 Storage) | 64 (+2 Storage) | 0007, 0010, 0014 |
+| Uygulamaya özgü hata kodu | VT001–VT014 | VT001–VT015 | 0004, 0014 |
 
-v3.1'deki CHECK sayısı, final sayısından 0011'de eklenen `ck_ek_dosya_tur` kısıtı çıkarılarak verilmiştir.
+v3.1'deki CHECK sayısı, final sayısından 0011'de eklenen `ck_ek_dosya_tur` kısıtı çıkarılarak verilmiştir. Final sütunundaki sayılar 0001–0016 migrasyonlarına göredir. Bunlara sınıf sunumu için eklenen ve şirkete teslimden önce kaldırılacak beş geçici fonksiyon (`sp_test_verisi_yukle`, `sp_tum_verileri_sifirla` ve üç yardımcı `fn_test_…` fonksiyonu) dahildir; kaldırıldıktan sonra fonksiyon sayısı 53, `sp_` yordamı 19 olur.
+
+0014 ile eklenen `hata_kaydi` tablosu (`hata_id`, `kullanici_id`, `islem`, `sqlstate`, `ileti`, `ayrinti` jsonb, `hata_zamani`) hata verip geri alınan işlem denemelerini tutar. Tek yabancı anahtarı `kullanici` tablosunadır; iki dizini (zamana ve kullanıcıya göre), yalnız yöneticinin okuduğu bir RLS politikası ve güncelleme/silmeyi engelleyen `tg_log_degistirilemez` tetikleyicisi vardır. Doğrudan yazma yetkisi yoktur; kayıt yalnız `sp_hata_kaydet` yordamıyla yazılır (Bölüm 5.3.6). E/R diyagramları 0012 itibarıyla üretilmiştir ve bu tabloyu içermez.
 
 ## 3.3 E/R Diyagramları
 
@@ -109,7 +112,7 @@ Toplam sütun sayısı 306'dır. `musteri` için tekillik bir kısıt değil, if
 
 ## 3.5 İlişkiler
 
-Şemada 44 yabancı anahtar bulunmaktadır. Silme kuralı, işlem günlüğünün kullanıcı bağı (`ON DELETE SET NULL`) dışında her ilişkide `RESTRICT`'tir. Uygulamada hiçbir role DELETE yetkisi verilmediğinden bu kurallar ikinci bir güvencedir. İlişkiler aşağıdaki tabloda ana tabloya göre gruplanmıştır; kardinalite belirtilmeyenler 1 : N'dir.
+Şemada 45 yabancı anahtar bulunmaktadır. Silme kuralı, işlem günlüğünün kullanıcı bağı (`ON DELETE SET NULL`) dışında her ilişkide `RESTRICT`'tir. Uygulamada hiçbir role DELETE yetkisi verilmediğinden bu kurallar ikinci bir güvencedir. İlişkiler aşağıdaki tabloda ana tabloya göre gruplanmıştır; kardinalite belirtilmeyenler 1 : N'dir.
 
 Tablo: Yabancı Anahtar İlişkileri (Ana Tabloya Göre)
 
@@ -196,7 +199,7 @@ sonuc varchar(10) generated always as (
 
 ## 3.8 Dizinler
 
-Şemada 96 dizin bulunmaktadır: 31'i birincil anahtar, 23'ü UNIQUE kısıtı dizinidir; 42 dizin açıkça tanımlanmıştır (`0003_dizinler.sql`'de 41, `0011_butunluk.sql`'de 1). PostgreSQL yabancı anahtarlar için dizini kendisi kurmadığından, sık birleştirilen yabancı anahtar sütunları ayrıca dizinlenmiştir. Açık dizinlerin 17'si kısmi (`WHERE` koşullu) dizindir.
+Şemada 99 dizin bulunmaktadır: 32'si birincil anahtar, 23'ü UNIQUE kısıtı dizinidir; 44 dizin açıkça tanımlanmıştır (`0003_dizinler.sql`'de 41, `0011_butunluk.sql`'de 1, `0014_sinif_demo_ve_kalite.sql`'de 2). PostgreSQL yabancı anahtarlar için dizini kendisi kurmadığından, sık birleştirilen yabancı anahtar sütunları ayrıca dizinlenmiştir. Açık dizinlerin 17'si kısmi (`WHERE` koşullu) dizindir.
 
 Tablo: Dizin Türleri
 
@@ -247,7 +250,7 @@ Bilinçli olarak yapılan denormalizasyonlar şunlardır:
 
 ## 3.11 Satır Düzeyi Güvenlik ve Rol Matrisi
 
-Tüm tablolarda satır düzeyi güvenlik (RLS) açıktır. `public` şemasında 63 politika tanımlıdır; ek dosya deposu için `storage.objects` tablosuna 2 politika daha eklenir. İstemci veri tabanına PostgREST üzerinden, oturumdaki JWT'ye göre `anon` veya `authenticated` rolüyle bağlanır. Politikalar, kullanıcının onay durumunu ve rolünü `fn_aktif_mi()`, `fn_rol_var(...)` ve `fn_yonetici_mi()` yardımcı fonksiyonlarıyla denetler. Onay bekleyen kullanıcı için okuma politikaları hiçbir satır döndürmez.
+Tüm tablolarda satır düzeyi güvenlik (RLS) açıktır. `public` şemasında 64 politika tanımlıdır; ek dosya deposu için `storage.objects` tablosuna 2 politika daha eklenir. İstemci veri tabanına PostgREST üzerinden, oturumdaki JWT'ye göre `anon` veya `authenticated` rolüyle bağlanır. Politikalar, kullanıcının onay durumunu ve rolünü `fn_aktif_mi()`, `fn_rol_var(...)` ve `fn_yonetici_mi()` yardımcı fonksiyonlarıyla denetler. Onay bekleyen kullanıcı için okuma politikaları hiçbir satır döndürmez.
 
 Tablo: RLS Politikalarının Dağılımı
 

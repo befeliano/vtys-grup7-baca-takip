@@ -3,7 +3,8 @@
 ```degisiklik
 * v3.1'e göre: v3.1'in Üçüncü, Dördüncü ve Beşinci Bölüm'ündeki gereksinim metinleri bu bölümde tek satırlık kısa biçimleriyle ve her biri için karşılanma durumu ile verilmiştir. Gereksinimlerin tam metni ve öncelik gerekçeleri v3.1'deki hâliyle geçerlidir; final sürümünde yeni gereksinim kimliği eklenmemiş, hiçbir gereksinim çıkarılmamıştır.
 * v3.1'e göre eklenen: "Durum" ve "Nerede" sütunları; 16–17.12.2026 kapsam denetiminde düzeltilen gereksinimler (0011 ve 0012 migrasyonları); karşılanma özeti tablosu (Tablo 2.10).
-* v3.1'e göre değişen: VG-111, yalnız UTF-8 yerine UTF-8 ve Windows-1254 (Türkçe Excel CSV'si) kodlamalarını kabul edecek biçimde uygulanmıştır. Başarım, yedekleme, e-posta ve eşzamanlılık gereksinimleri canlı ortamda ölçülmediği için "Kısmen" veya "Canlıda denenmedi" olarak işaretlenmiştir.
+* v3.1'e göre değişen: VG-111, yalnız UTF-8 yerine UTF-8 ve Windows-1254 (Türkçe Excel CSV'si) kodlamalarını kabul edecek biçimde uygulanmıştır. Başarım, yedekleme ve eşzamanlılık gereksinimleri canlı ortamda ölçülmediği için "Kısmen" veya "Canlıda denenmedi" olarak işaretlenmiştir.
+* 17.12.2026 eklemeleriyle karşılanan: VG-33 ve VG-93 (0013, 0014), NFR-11 ve VG-38 (reddedilen denemelerin kaydı), NFR-14 (Türkçe sıralama); VG-06 kapsamı genişletildi (0016). E-posta, zamanlanmış görev ve Storage canlıda denendi.
 * 1. sunuma (v2.1) göre: 14 fonksiyonel, 3 fonksiyonel olmayan ve 9 veri tabanı gereksinimi eklenmiş, 6 düşünülmeyen kısıt eklenmiş, tablo sayısı 29'dan 31'e çıkmıştır (Tablo 2.1).
 * Çıkarılan: v3.1'deki gereksinim izlenebilirlik tabloları (Tablo 5.18, Tablo 6.4) yinelenmemiş; bunların yerine her gereksinimin karşılandığı tablo, fonksiyon veya ekran "Nerede" sütununda verilmiştir.
 ```
@@ -36,7 +37,7 @@ Tablo: Sürümlere Göre Gereksinim Sayıları
 | Fonksiyonel olmayan (NFR) | 16 | 19 (NFR-01 – NFR-19) | 19 |
 | Veri tabanı (VG) | 105 | 114 (VG-01 – VG-113, VG-37a/b) | 114 |
 | Kısıt (tip kısıtları + düşünülmeyen) | 26 (18 + 8) | 32 (18 + 14) | 32 (18 + 14) |
-| Veri tabanı tabloları | 29 | 31 | 31 |
+| Veri tabanı tabloları | 29 | 31 | 32 |
 
 v3.1'den finale gereksinim sayısı değişmemiş, ancak gereksinimleri karşılayan veri tabanı nesneleri artmıştır. Bu değişim Tablo 2.2'de verilmiştir.
 
@@ -44,11 +45,11 @@ Tablo: v3.1'den Finale Veri Tabanı Nesnelerindeki Değişim
 
 | Nesne | v3.1 | Final | Başlıca neden |
 |---|---|---|---|
-| Tetikleyici (public şeması) | 53 | 57 | Statü kilidi, kontrol bütünlüğü, rapor tarihi, imzalı PDF bağlama |
-| Tetikleyici fonksiyonu | 20 | 24 | tg_baca_statu_kilit, tg_kontrol_butunluk, tg_rapor_tarih, tg_imzali_pdf_bagla |
-| Fonksiyon ve saklı yordam | 45 | 48 | fn_tamamlanmamis_yeni_baca, fn_olasi_mukerrer, fn_kontrol_detay_ozeti |
-| Dizin | 95 | 96 | ux_hat_aktif (tek aktif hat) |
-| Migrasyon dosyası | 0001–0010 | 0001–0012 | 0011_butunluk, 0012_tamamlama |
+| Tetikleyici (public şeması) | 53 | 59 | Statü kilidi, kontrol bütünlüğü, rapor tarihi, imzalı PDF bağlama, kısaltma → adres anahtarı, hata kaydı koruması |
+| Tetikleyici fonksiyonu | 20 | 25 | tg_baca_statu_kilit, tg_kontrol_butunluk, tg_rapor_tarih, tg_imzali_pdf_bagla, tg_kisaltma_degisti |
+| Fonksiyon ve saklı yordam | 45 | 58 | fn_tamamlanmamis_yeni_baca, fn_olasi_mukerrer, fn_kontrol_detay_ozeti, sp_hata_kaydet, sp_adres_anahtarlarini_yenile, fn_vt_nesneleri, sınıf sunumu yordamları (geçici) |
+| Dizin | 95 | 99 | ux_hat_aktif (tek aktif hat), hata_kaydi dizinleri |
+| Migrasyon dosyası | 0001–0010 | 0001–0016 | 0011_butunluk, 0012_tamamlama, 0013_aktarim_alanlari, 0014_sinif_demo_ve_kalite, 0015_vt_nesneleri, 0016_il_ilce |
 
 ## 2.2 Final Gereksinim Analizi
 
@@ -103,7 +104,7 @@ Tablo: Fonksiyonel Gereksinimler – Kontrol ve Ölçümler (FR-20 – FR-41)
 | FR-25 | Periyodik yalnız mevcut bacada, aktif bileşenlerle | Y | **Karşılandı** | `tg_kontrol_denetim`, `tg_baca_statu_kilit` (statü elle değiştirilemez) |
 | FR-26 | Notlar şablondan veya serbest, sıra numarasıyla | O | **Karşılandı** | `kontrol_notu`, `not_sablonu` |
 | FR-27 | Kontrol standartları; türe göre varsayılanlar otomatik | Y | **Karşılandı** | `kontrol_standart`, `standart`, `sp_kontrol_kaydet` |
-| FR-28 | Ek dosyalar konum, tür, boyut, özetle; dosya veri tabanı dışında | O | **Canlıda denenmedi** | `ek_dosya`, Supabase Storage; üst veri demoda çalışır, Storage'a yükleme canlıda denenmedi |
+| FR-28 | Ek dosyalar konum, tür, boyut, özetle; dosya veri tabanı dışında | O | **Karşılandı** | `ek_dosya`, Supabase Storage (`ek-dosyalar` deposu); canlıda PDF yükleme ve imzalı bağlantı üretimi 17.12.2026'da denendi |
 | FR-29 | Çekiş hesabı girdi/sonuçları saklanır; periyodikte zorunlu | Y | **Karşılandı** | `cekis_hesabi`, `tg_rapor_denetim` (arşiv muaf) |
 | FR-30 | Yazılım, standart, tesisat, güzergâh, zeta vb. | Y | **Karşılandı** | `cekis_hesabi` |
 | FR-31 | Çevre koşulları ve kabul edilen sıcaklıklar | Y | **Karşılandı** | `cekis_hesabi` |
@@ -144,7 +145,7 @@ Tablo: Fonksiyonel Gereksinimler – Rapor, Aktarım, Sorgu ve Entegrasyonlar (F
 | FR-59 | Google hesabıyla giriş | Y | **Karşılandı** | Supabase Auth, Giriş ekranı (canlıda denendi) |
 | FR-60 | İlk girişte "bekliyor" kaydı; veri gösterilmez | Y | **Karşılandı** | `tg_auth_yeni_kullanici`, `fn_aktif_mi`, RLS (canlıda denendi) |
 | FR-61 | Yönetici onaylar (personel + rol) veya reddeder | Y | **Karşılandı** | `sp_kullanici_onayla`, `sp_kullanici_reddet`, Kullanıcılar ekranı |
-| FR-62 | Yetkilendirme veri tabanı düzeyinde | Y | **Karşılandı** | 63 RLS politikası, `fn_yetki_zorunlu` |
+| FR-62 | Yetkilendirme veri tabanı düzeyinde | Y | **Karşılandı** | 64 RLS politikası, `fn_yetki_zorunlu` |
 | FR-63 | Pasif kullanıcının erişimi derhal kesilir | O | **Karşılandı** | `sp_kullanici_durum_ayarla`, `fn_aktif_mi` |
 | FR-64 | Onay, red, rol, personel bağlama günlükte | Y | **Karşılandı** | `islem_logu` (`tg_islem_logu`) |
 | FR-65 | Vadesi yaklaşan bacalar için günlük e-posta | O | **Karşılandı** | `sp_hatirlatma_planla`, Edge Function `eposta-gonder`, pg_cron; Brevo ile gönderim canlıda doğrulandı |
@@ -167,21 +168,21 @@ Tablo: Fonksiyonel Olmayan Gereksinimler
 | NFR-01 | Tek rapor sorgusu ≤ 0,5 s (150.000 kontrol) | – | **Kısmen** | PGlite'ta doğrulama sorgusu 3 ms; canlıda ölçülmedi |
 | NFR-02 | Benzer adres araması ≤ 2 s (50.000 adres) | – | **Kısmen** | trigram dizini; PGlite'ta metin araması saniyeler düzeyinde; canlıda ölçülmedi |
 | NFR-03 | Geçmiş kontrol sorguları ≤ 2 s | – | **Kısmen** | PGlite'ta tarih aralığı 129 ms, bina geçmişi 2 ms; tam sayım RLS iyileştirmesiyle 13 s'den ~1 s'ye indi (0012); canlıda ölçülmedi |
-| NFR-04 | 10 yıllık veri (150.000 kontrol) başarım kaybı olmadan | – | **Kısmen** | 96 dizin; yalnız PGlite'ta 150.000 kontrolle denendi |
+| NFR-04 | 10 yıllık veri (150.000 kontrol) başarım kaybı olmadan | – | **Kısmen** | 99 dizin; yalnız PGlite'ta 150.000 kontrolle denendi |
 | NFR-05 | 10 eşzamanlı kullanıcı, mükerrer numara 0 | – | **Canlıda denenmedi** | sayaç satır kilidi ve `surum` hazır; çok kullanıcılı deneme yapılmadı |
-| NFR-06 | Bütünlük kuralları veri tabanı düzeyinde | – | **Karşılandı** | 61 CHECK, 23 UNIQUE, 44 yabancı anahtar, 57 tetikleyici; 52 test |
+| NFR-06 | Bütünlük kuralları veri tabanı düzeyinde | – | **Karşılandı** | 61 CHECK, 23 UNIQUE, 45 yabancı anahtar, 59 tetikleyici; 69 otomatik test |
 | NFR-07 | Çok adımlı işlemler bölünmez | – | **Karşılandı** | `sp_` yordamları tek işlemde; aktarımda satır başına SAVEPOINT |
 | NFR-08 | Parola saklanmaz; bağlantı ve yedek şifreli | – | **Kısmen** | parola yok, bağlantı TLS; gpg ile şifreli yedek iş akışı canlıda çalıştırılmadı |
 | NFR-09 | Her rol yalnız Tablo 5.17'deki erişime sahip | – | **Karşılandı** | RLS politikaları, `fn_rol_var`; yetki testleri |
 | NFR-10 | KVKK: TC kimlik no yok; günlük yalnız yöneticiye açık | – | **Karşılandı** | şemada TC kimlik alanı yok; `islem_logu` RLS |
-| NFR-11 | Her değişiklik kullanıcı, zaman, önceki/sonraki hâliyle kayıtlı | – | **Kısmen** | `tg_islem_logu` (satır günlüğü) ve kontrol ayrıntısı için özet satırı (`tablo_adi = 'kontrol_ayrinti'`). Not: geri alınan (başarısız) denemeler işlemle birlikte geri alındığından günlükte yer almaz |
+| NFR-11 | Her değişiklik kullanıcı, zaman, önceki/sonraki hâliyle kayıtlı | – | **Karşılandı** | `tg_islem_logu` (satır günlüğü), kontrol ayrıntısı özet satırı; hata verip geri alınan denemeler `hata_kaydi` tablosuna `sp_hata_kaydet` ile ayrıca yazılır (0014; İşlem günlüğü → Reddedilen denemeler) |
 | NFR-12 | Günlük tam yedek, 30 gün saklama | – | **Canlıda denenmedi** | GitHub Actions iş akışı hazır; sırlar tanımlanmadı |
 | NFR-13 | Aylık geri yükleme denemesi | – | **Canlıda denenmedi** | aylık geri yükleme iş akışı hazır; çalıştırılmadı |
-| NFR-14 | Türkçe saklama, sıralama, büyük/küçük harf; GG.AA.YYYY, virgül | – | **Kısmen** | UTF-8 saklama, `fn_tr_sade`, arayüzde tarih/sayı biçimi var; veri tabanında Türkçe sıralama (collation) yok, dışa aktarımda tarih ISO |
-| NFR-15 | Hata iletileri Türkçe ve açıklayıcı | – | **Karşılandı** | VT001–VT014 kodları; tüm CHECK kısıtları için Türkçe ileti |
-| NFR-16 | Betiklerle boş sunucuya kurulum | – | **Karşılandı** | 0001–0012 migrasyonları; canlı Supabase'e kurulum yapıldı |
+| NFR-14 | Türkçe saklama, sıralama, büyük/küçük harf; GG.AA.YYYY, virgül | – | **Karşılandı** | UTF-8 saklama, `fn_tr_sade`, ad/adres sütunlarında ICU `tr_siralama` harmanlaması (0014, canlıda kuruldu); arayüzde GG.AA.YYYY ve virgül; makine okuması için JSON/XML dışa aktarımda tarih ISO biçimindedir |
+| NFR-15 | Hata iletileri Türkçe ve açıklayıcı | – | **Karşılandı** | VT001–VT015 kodları; tüm CHECK kısıtları için Türkçe ileti |
+| NFR-16 | Betiklerle boş sunucuya kurulum | – | **Karşılandı** | 0001–0016 migrasyonları; canlı Supabase'e kurulum ve iki güncelleme yapıldı |
 | NFR-17 | Çevrimdışı taslak kopma/kapanmada kaybolmaz | – | **Karşılandı** | IndexedDB; her gönderim kendi `esitleme_kimligi` ile (aynı kontrolde ikinci düzenleme hatası düzeltildi); e2e senaryosu |
-| NFR-18 | Chrome, Edge, Safari; masaüstü ve 360 px telefon | – | **Kısmen** | 360 px düzeni var; yalnız Edge ile sınandı, Chrome/Safari denenmedi |
+| NFR-18 | Chrome, Edge, Safari; masaüstü ve 360 px telefon | – | **Kısmen** | 360 px düzeni var; Edge ve Chromium tabanlı tarayıcılarla sınandı, Safari denenmedi |
 | NFR-19 | Günde bir zamanlı görev, vade başına tek e-posta | – | **Karşılandı** | pg_cron işi (her gün 09.00) canlıda kuruldu ve çağrının başarılı döndüğü doğrulandı; aynı vadeye tek e-posta tekillik kısıtıyla |
 
 ### 2.2.3 Veri tabanı gereksinimleri
@@ -197,7 +198,7 @@ Tablo: Veri Tabanı Gereksinimleri – Saklanacak Veriler (VG-01 – VG-38)
 | VG-03 | Adres parçaları ve rakım | Y | **Karşılandı** | `bina` |
 | VG-04 | Özgün adres metni değiştirilmeden | Y | **Karşılandı** | `bina.adres_ham` |
 | VG-05 | Kısaltmaları açılmış standart adres | Y | **Karşılandı** | `bina.adres_normalize`, `fn_bina_anahtar` |
-| VG-06 | Türkiye il/ilçe listesi hazır | Y | **Kısmen** | `il` (81 il), `ilce` yalnız Eskişehir'in 14 ilçesi; diğerleri Tanımlar ekranından eklenir |
+| VG-06 | Türkiye il/ilçe listesi hazır | Y | **Kısmen** | `il` (81 il); `ilce` Eskişehir ve komşu dört ilin (Ankara, Afyonkarahisar, Bilecik, Kütahya) 78 ilçesi (0016); diğer illerin ilçeleri Tanımlar → İlçeler ekranından eklenir |
 | VG-07 | Baca bilgileri (yapı, tanım, tesisat, tür, konum, statü, firmalar, MYK) | Y | **Karşılandı** | `baca` |
 | VG-08 | Yakıcı cihaz bilgileri | Y | **Karşılandı** | `yakici_cihaz` |
 | VG-09 | Isıl güç birimiyle; kcal/h otomatik | Y | **Karşılandı** | hesaplanan sütun `isil_guc_kcal_h` |
@@ -224,13 +225,13 @@ Tablo: Veri Tabanı Gereksinimleri – Saklanacak Veriler (VG-01 – VG-38)
 | VG-30 | Rapor no, tip, tarih, revizyon, durum, QR, imzalı dosya, kaynak | Y | **Karşılandı** | `rapor`, `tg_imzali_pdf_bagla` (0012) |
 | VG-31 | Onay anındaki değişmez kopya | Y | **Karşılandı** | `rapor.veri_goruntusu` |
 | VG-32 | Tip ve yıl başına son sıra numarası | Y | **Karşılandı** | `rapor_numara_sayaci` |
-| VG-33 | Adres kısaltmaları genişletilebilir liste | Y | **Kısmen** | `adres_kisaltma`, Tanımlar ekranı; liste değişince eski binaların anahtarı yeniden hesaplanmaz |
+| VG-33 | Adres kısaltmaları genişletilebilir liste | Y | **Karşılandı** | `adres_kisaltma`, Tanımlar ekranı; kısaltma eklenince/değişince `tg_95_anahtar_yenile` var olan binaların adres anahtarını yeniden hesaplar, çakışanı mükerrer adayı olarak bildirir (0014) |
 | VG-34 | Standartlar ve varsayılan oldukları türler | Y | **Karşılandı** | `standart` |
 | VG-35 | Hazır not metinleri | O | **Karşılandı** | `not_sablonu` |
 | VG-36 | Ayarlanabilir sistem değerleri (periyot, hatırlatma, eşikler, kalibrasyon) | O | **Karşılandı** | `sistem_parametresi`, `fn_param_sayi` |
 | VG-37a | Aktarım işlemi başına dosya, kullanıcı, zaman | Y | **Karşılandı** | `aktarim_kaydi` |
 | VG-37b | Aktarım satırı sonucu, hata, eşleşen bina, benzerlik | Y | **Karşılandı** | `aktarim_satiri` |
-| VG-38 | Her değişikliğin önceki/sonraki hâli, kullanıcı ve zaman | Y | **Kısmen** | `islem_logu`; kontrol ayrıntısı özet satırı. Not: geri alınan denemeler günlükte yok (bkz. NFR-11) |
+| VG-38 | Her değişikliğin önceki/sonraki hâli, kullanıcı ve zaman | Y | **Karşılandı** | `islem_logu`; kontrol ayrıntısı özet satırı; reddedilen denemeler `hata_kaydi` (bkz. NFR-11) |
 
 İlişki, bütünlük, veri kalitesi ve veri geçmişi gereksinimleri Tablo 2.8'de verilmiştir.
 
@@ -269,7 +270,7 @@ Tablo: Veri Tabanı Gereksinimleri – İlişkiler, Bütünlük ve Veri Geçmiş
 | VG-67 | Şahsi talep değilse talep eden firma zorunlu | Y | **Karşılandı** | CHECK (`kontrol`) |
 | VG-68 | Telefon 0 ile 11 hane; e-posta biçimi | O | **Karşılandı** | CHECK kısıtları |
 | VG-69 | Kapalı değer kümeleri | Y | **Karşılandı** | 32 ENUM tipi |
-| VG-70 | İhlalde tam geri alma ve Türkçe ileti | Y | **Karşılandı** | VT001–VT014, CHECK iletileri |
+| VG-70 | İhlalde tam geri alma ve Türkçe ileti | Y | **Karşılandı** | VT001–VT015, CHECK iletileri |
 | VG-71 | Aynı standart adresle ikinci bina yok | Y | **Karşılandı** | tekil dizin (`adres_normalize`) |
 | VG-72 | Benzer adresler olası mükerrer olarak listelenir | Y | **Karşılandı** | `fn_benzer_bina_bul`, yeni bina formu uyarısı |
 | VG-73 | Aynı müşteri/firmanın farklı yazımı engellenir veya uyarılır | O | **Karşılandı** | `ad_normalize`, `tg_firma_normalize`, `fn_olasi_mukerrer` (0012) |
@@ -299,13 +300,13 @@ Tablo: Veri Tabanı Gereksinimleri – Sorgu, Aktarım, Güvenlik ve Eklenenler 
 | VG-90 | Olası mükerrer adres ve müşteri kayıtları | O | **Karşılandı** | `fn_olasi_mukerrer` (0012) |
 | VG-91 | Doğrulama koduyla geçerlilik ve özet | O | **Karşılandı** | `fn_rapor_dogrula` |
 | VG-92 | Gaz dağıtım şirketi talepli, dönemde onaylanan kontroller | D | **Karşılandı** | Kontroller ekranı filtresi, `fn_istatistik` (`talep_kaynagi`); arşivde talep kaynağı/firma |
-| VG-93 | Aktarım şablonunda en az belirtilen alanlar | Y | **Kısmen** | `aktarim_satiri`, `sp_arsiv_satiri_aktar`; şablon cihaz, hat ölçüsü, rakım ve firma bilgilerini almaz |
+| VG-93 | Aktarım şablonunda en az belirtilen alanlar | Y | **Karşılandı** | `aktarim_satiri`, `sp_arsiv_satiri_aktar`; Excel/CSV şablonu ve doğrudan Word (.docx) aktarımı cihaz, hat ölçüsü, rakım ve imalatçı/montajcı firmayı da yazar (0013) |
 | VG-94 | Benzerlik eşiklerine göre bağla/elle onay/yeni adres | Y | **Karşılandı** | `sp_arsiv_satiri_aktar`, `benzerlik_ayni_esigi`, `benzerlik_uyari_esigi` |
 | VG-95 | Arşiv raporu onaylı ve arşiv kaynaklı; özgün no korunur | Y | **Karşılandı** | `rapor.kaynak = 'ARSIV'` |
 | VG-96 | Aktarım sonrası sıra arşivdeki en büyük numaradan devam eder | Y | **Karşılandı** | `rapor_numara_sayaci` (`greatest`) |
 | VG-97 | Hatalı satır aktarımı durdurmaz | Y | **Karşılandı** | satır başına SAVEPOINT |
 | VG-98 | XLSX/CSV liste, JSON/XML tek rapor; ısıl güç kcal/h | O | **Karşılandı** | `lib/xlsx-io.js`, `lib/liste.js` (sayfalı dışa aktarım) |
-| VG-99 | Rol tabanlı erişim (Tablo 5.17) | Y | **Karşılandı** | 63 RLS politikası (+2 Storage) |
+| VG-99 | Rol tabanlı erişim (Tablo 5.17) | Y | **Karşılandı** | 64 RLS politikası (+2 Storage) |
 | VG-100 | Hiçbir rolde silme yetkisi yok | Y | **Karşılandı** | DELETE politikası ve yetkisi yok |
 | VG-101 | Onay, revizyon, arşiv aktarımı yalnız yetkili rolde ve kurallarla | Y | **Karşılandı** | `sp_raporu_onayla`, `sp_revizyon_ac`, `sp_arsiv_satiri_aktar`, `fn_yetki_zorunlu` |
 | VG-102 | Google ile giriş, parola yok; bağlantı ve yedek şifreli | Y | **Kısmen** | parola yok, TLS bağlantı; şifreli yedek canlıda çalıştırılmadı |
@@ -329,11 +330,11 @@ Tablo: Gereksinimlerin Karşılanma Durumu Özeti
 
 | Gereksinim türü | Karşılandı | Kısmen | Canlıda denenmedi | Gelecek çalışma | Toplam |
 |---|---|---|---|---|---|
-| Fonksiyonel (FR) | 68 | 0 | 4 | 0 | 72 |
-| Fonksiyonel olmayan (NFR) | 7 | 8 | 4 | 0 | 19 |
-| Veri tabanı (VG) | 105 | 5 | 4 | 0 | 114 |
-| Toplam | 180 | 13 | 12 | 0 | 205 |
+| Fonksiyonel (FR) | 71 | 0 | 1 | 0 | 72 |
+| Fonksiyonel olmayan (NFR) | 10 | 6 | 3 | 0 | 19 |
+| Veri tabanı (VG) | 110 | 2 | 2 | 0 | 114 |
+| Toplam | 191 | 8 | 6 | 0 | 205 |
 
-Gereksinimlerin 180'i (%87,8) karşılanmıştır. "Kısmen" olarak işaretlenen 13 gereksinimin altısı başarım ve uyumluluk gibi ölçüm gerektiren fonksiyonel olmayan gereksinimlerdir (NFR-01–NFR-04, NFR-14, NFR-18); bunlar yalnız PGlite ve Edge üzerinde sınanmıştır. NFR-11 ve VG-38'de değişiklikler günlüğe yazılmakta, ancak hata verip geri alınan denemeler işlemle birlikte geri alındığından günlükte yer almamaktadır. NFR-08 ve VG-102'de şifreli yedek hazırdır, canlıda çalıştırılmamıştır. Diğer üçü (VG-06, VG-33, VG-93) bilinen sınırlılıklardır ve Dokuzuncu Bölüm'de gelecek çalışma olarak ele alınmıştır.
+Gereksinimlerin 191'i (%93,2) karşılanmıştır. "Kısmen" olarak işaretlenen 8 gereksinimin beşi ölçüm gerektiren fonksiyonel olmayan gereksinimlerdir: başarım hedefleri (NFR-01–NFR-04) yalnız PGlite üzerinde, tarayıcı uyumluluğu (NFR-18) yalnız Edge ve Chromium tabanlı tarayıcılarla sınanmıştır. NFR-08 ve VG-102'de şifreli yedek iş akışı hazırdır, canlıda çalıştırılmamıştır. VG-06'da 81 il ile Eskişehir ve komşu dört ilin ilçeleri tanımlıdır; diğer illerin ilçeleri Tanımlar ekranından eklenir.
 
-"Canlıda denenmedi" olarak işaretlenen 12 gereksinim üç gruptadır: e-posta bildirimi (FR-65, FR-66, NFR-19, VG-106, VG-107), yedekleme ve geri yükleme (NFR-12, NFR-13, VG-104) ile eşzamanlılık ve dosya yükleme (FR-28, FR-43, NFR-05, VG-52). Bu gereksinimlerin kodu ve yapılandırması hazırdır; canlı ortamdaki uçtan uca denemeleri yapılacaktır.
+"Canlıda denenmedi" olarak işaretlenen 6 gereksinim iki gruptadır: yedekleme ve geri yükleme (NFR-12, NFR-13, VG-104) ile eşzamanlı rapor numarası üretimi (FR-43, NFR-05, VG-52). Yedekleme iş akışları GitHub gizli değişkenleri tanımlanınca çalışır; eşzamanlılık için sayaç satır kilidi kullanılmaktadır, ancak çok kullanıcılı yük testi yapılmamıştır. E-posta bildirimi (FR-65, FR-66, NFR-19, VG-106, VG-107) ve Storage'a dosya yükleme (FR-28) 17.12.2026'da canlıda denenerek "Karşılandı" durumuna alınmıştır.
