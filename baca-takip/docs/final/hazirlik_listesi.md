@@ -26,7 +26,7 @@ Sorumlular öneridir; ekip toplantısında kesinleştirin.
 | `npm test` 52/52, `npm run e2e` 29/29 (PGlite / Edge) | Yapıldı (17.12) |
 | Brevo ile gerçek e-posta, günlük zamanlama (`guncellemeler/eposta_zamanlama.sql`) | Hazır, **canlıda denenmedi** |
 | Storage'a dosya yükleme, imzalı PDF bağlama | Hazır, **canlıda denenmedi** |
-| GitHub Actions yedek / geri yükleme | Hazır, sırlar tanımlanmadı, **denenmedi**. Depoda iki set var (`yedek.yml` ve `gunluk-yedek.yml` + `aylik-geri-yukleme.yml`), **ekip kararı bekliyor** |
+| GitHub Actions yedek / geri yükleme | Hazır, sırlar tanımlanmadı, **denenmedi**. Set: `gunluk-yedek.yml` + `aylik-geri-yukleme.yml` (eski `yedek.yml` silindi). |
 | Çok kullanıcılı eşzamanlılık, büyük veri başarımı (canlıda), Chrome/Safari | Denenmedi (başarım yalnız PGlite'ta ölçüldü) |
 | SMS/GSM | Yok (kapsam dışı; ücretli) |
 
@@ -47,7 +47,7 @@ Sorumlular öneridir; ekip toplantısında kesinleştirin.
 | H-07 | **Çevrimdışı akış canlıda bir kez denenir:** F12 → Network → Offline → kontrolde Kaydet → "Bağlantı yok…" → Online → "Çevrimdışı taslaklar" rozeti 0. Ardından SQL Editor'de `select sonuc, mesaj, sunucu_zamani from esitleme_kaydi order by esitleme_id desc limit 3;` ile kayıt görülür. Denenmezse sınıfta "canlıda ilk kez" denir. | Burak | ☐ |
 | H-08 | **QR:** onaylı bir raporun QR'ı telefonla okutulur, `https://adilmuayeneyonetim.com/#/dogrula/<kod>` açılmalı (`web/config.js` → `dogrulamaTabanUrl`). | Kıvanç | ☐ |
 | H-09 | **SQL Editor'de rol taklidi:** `sinif_demosu.md` §6 SQL 4 (`set local role authenticated` + `request.jwt.claim.sub` / `request.jwt.claims`) canlıda denenir. VT001 dönmeli. `UPDATE 0` dönüyorsa taklit çalışmıyordur: SQL Editor'ün üstündeki rol seçiciyle (authenticated + kullanıcı) denenir. O da olmazsa sınıfta SQL 4 atlanır, kural `npm test`'teki "Bütünlük (0011)" testiyle gösterilir. SQL 3 ve SQL 5 taklit gerektirmez. | Eren | ☐ |
-| H-10 | **Yedek iş akışı kararı:** iki setten biri seçilir, diğeri depodan kaldırılır (rapor da buna göre). Sırlar (`SUPABASE_DB_URL`, `YEDEK_PAROLASI`) girilmeyecekse raporda ve sunumda "hazır, çalıştırılmadı" denir. | Kıvanç + Mustafa | ☐ |
+| H-10 | **Yedek iş akışı:** karar verildi (Kıvanç'ın seti). Sırlar (`SUPABASE_DB_URL`, `YEDEK_PAROLASI`) girilmeyecekse raporda ve sunumda "hazır, çalıştırılmadı" denir. | Kıvanç + Mustafa | ☐ |
 
 ### 1.2 Belge ve teslim (20 Aralık 17.00)
 
@@ -220,8 +220,7 @@ hatırlatma e-postası (Edge Function `eposta-gonder` + `pg_cron` betiği), Stor
 (ücretli, kapsam dışı). (Kıvanç)
 
 **18. Yedekleme planınız?**
-GitHub Actions ile günlük şifreli `pg_dump` ve aylık geri yükleme denemesi yazıldı. Depoda iki set var, ekip biri
-üzerinde karar verecek. Sırlar tanımlanmadığı için henüz hiç çalışmadı; bunu "hazır, çalıştırılmadı" olarak
+GitHub Actions ile günlük şifreli `pg_dump` ve aylık geri yükleme denemesi yazıldı. Kıvanç'ın iki dosyalı seti kullanılıyor. Sırlar tanımlanmadığı için henüz hiç çalışmadı; bunu "hazır, çalıştırılmadı" olarak
 söylüyoruz. (Kıvanç)
 
 **19. KVKK açısından veri yurt dışında tutulabilir mi?**

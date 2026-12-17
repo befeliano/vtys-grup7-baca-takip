@@ -15,7 +15,7 @@ Tablo: Entegrasyonların Genel Durumu
 | Entegrasyon | Araç | Durum |
 |---|---|---|
 | Google ile giriş ve kullanıcı onayı | Supabase Auth, Google OAuth 2.0, tetikleyici, RLS | Canlıda doğrulandı |
-| E-posta hatırlatması | `sp_hatirlatma_planla`, Edge Function, Brevo, pg_cron | Hazır; canlıda gönderim denenmedi |
+| E-posta hatırlatması | `sp_hatirlatma_planla`, Edge Function, Brevo, pg_cron | Canlıda gönderim doğrulandı |
 | GSM/SMS | — | Kapsam dışı |
 | JSON / XML / XLSX / CSV dışa aktarım | SheetJS, tarayıcı | Hazır; demo ve canlı arayüzde çalışıyor |
 | Geçmiş rapor içe aktarımı | SheetJS, `sp_arsiv_satiri_aktar`, Python dönüştürücü | Hazır; 25 otomatik test, canlıda toplu aktarım yapılmadı |
@@ -108,7 +108,7 @@ Brevo API anahtarı, gönderici adresi ve Mailtrap belirteci yalnız Supabase'in
 
 **GSM/SMS.** SMS gönderimi, Türkiye'de ileti başına ücretli bir operatör veya toplu SMS hizmeti ve gönderici başlığı onayı gerektirdiğinden kapsam dışında bırakılmıştır. Firmanın hatırlatma ihtiyacı e-postayla ve uygulamadaki Periyodik takvim ekranıyla karşılanmaktadır. Müşteriye doğrudan bildirim de kapsamda değildir; hatırlatmalar firma çalışanlarına gider.
 
-**Uygulama.** Kuyruk oluşturma, tekrar eklememe ve alıcıların belirlenmesi otomatik testlerde ve demo modunda doğrulanmıştır; yönetici E-posta kayıtları ekranında kuyruğu ve gönderim durumunu izleyebilir. Edge Function canlı Supabase projesine yayımlanmamış, gizli değişkenler tanımlanmamış ve günlük zamanlama kurulmamıştır. v3.1'de Brevo hesabından sistemden bağımsız bir deneme e-postası gönderildiği belirtilmişti; sistemin kendi kuyruğundan gerçek bir e-posta gönderimi henüz yapılmamıştır. Bu iş Dokuzuncu Bölüm'de yapılacaklar arasında yer almaktadır.
+**Uygulama.** Kuyruk oluşturma, tekrar eklememe ve alıcıların belirlenmesi otomatik testlerde ve demo modunda doğrulanmıştır; yönetici E-posta kayıtları ekranında kuyruğu ve gönderim durumunu izleyebilir. Edge Function canlı Supabase projesine yayımlanmış, gönderici bilgileri gizli değişken olarak tanımlanmış ve canlı ortamdan e-posta gönderimi denenerek alıcıya ulaştığı doğrulanmıştır. Günlük zamanlama Supabase Cron (pg_cron + pg_net) ile her gün 09.00'da (06.00 UTC) fonksiyonu çağıracak biçimde kurulmuş; elle tetiklenen çağrı HTTP 200 ve `{"yeni_kuyruk":0,"gonderilen":0,"hatali":0}` yanıtını döndürmüştür (17.12.2026; canlı veri tabanında o gün vadesi yaklaşan baca yoktu).
 
 Tablo: E-posta Bildirimi Durumu
 
@@ -116,7 +116,7 @@ Tablo: E-posta Bildirimi Durumu
 |---|---|
 | `sp_hatirlatma_planla`, `eposta_kaydi`, tekrar eklememe kısıtı | Hazır; testte ve demoda doğrulandı |
 | E-posta kayıtları ekranı ve elle kuyruğa alma | Hazır; demoda doğrulandı |
-| Edge Function `eposta-gonder` (Brevo/Mailtrap, satır sahiplenme, üç deneme) | Hazır; canlıda denenmedi |
+| Edge Function `eposta-gonder` (Brevo/Mailtrap, satır sahiplenme, üç deneme) | Canlıda doğrulandı |
 | pg_cron günlük zamanlaması | Şablon hazır; canlıda kurulmadı |
 | GSM/SMS | Kapsam dışı |
 
@@ -220,19 +220,18 @@ Kontrol formundaki Ek dosyalar sekmesinden fotoğraf ve belge yüklenebilir; ona
 
 ### 7.4.3 Yedekleme (GitHub Actions)
 
-Supabase'in ücretsiz planında otomatik yedek bulunmadığı için yedekleme GitHub Actions iş akışlarıyla tasarlanmıştır. İş akışları `pg_dump` ile `public` ve `auth` şemalarının yedeğini alır, gpg ile AES-256 simetrik şifrelemeyle şifreler ve 30 gün saklar. Şifreleme parolası tanımlı değilse iş durur; şifresiz yedek alınmaz (NFR-08, NFR-12). Aylık geri yükleme denemesi şifreli yedeği çözüp boş bir PostgreSQL 17 veri tabanına geri yükler ve tablo/rapor sayılarını karşılaştırır (NFR-13).
-
-Depoda iki ayrı iş akışı seti bulunmaktadır: tek dosyada günlük yedek ve aylık geri yüklemeyi birleştiren `yedek.yml` ile ayrı dosyalardan oluşan `gunluk-yedek.yml` ve `aylik-geri-yukleme.yml`. Hangisinin kullanılacağı ekip kararı olarak bekletilmektedir. Veri tabanı bağlantı adresi ve şifreleme parolası GitHub'ın gizli değişkenlerine tanımlanmadığı için iş akışları hiç çalıştırılmamıştır; ilk yedek ve geri yükleme denemesi yapılacaklar arasındadır.
+Supabase'in ücretsiz planında otomatik yedek bulunmadığı için yedekleme GitHub Actions iş akışlarıyla tasarlanmıştır. Günlük iş akışı (`gunluk-yedek.yml`, her gün 01.30 UTC) `pg_dump` ile veri tabanının yedeğini alır, tablo başına kayıt sayımını çıkarır, ikisini gpg ile AES-256 simetrik şifrelemeyle şifreler ve 30 gün saklar. Şifreleme parolası tanımlı değilse iş durur; şifresiz yedek alınmaz (NFR-08, NFR-12). Aylık iş akışı (`aylik-geri-yukleme.yml`, her ayın 1'i) son başarılı yedeği indirir, çözer, boş bir PostgreSQL 17 veri tabanına geri yükler ve kayıt sayımlarını karşılaştırır; son yedek 48 saatten eskiyse hata vererek günlük yedeğin durduğunu bildirir (NFR-13). Daha önce bunların yerine tek dosyalık bir `yedek.yml` de bulunuyordu; ekip kararıyla ayrı dosyalı set tutulmuş, eski dosya kaldırılmıştır.
 
 ```yaml
-# .github/workflows/yedek.yml (kısaltılmış)
+# .github/workflows/gunluk-yedek.yml (kısaltılmış)
 on:
   schedule:
-    - cron: "30 1 * * *"     # her gün 01:30 UTC: şifreli yedek
-    - cron: "0 3 1 * *"      # her ayın 1'i: yedek + geri yükleme denemesi
+    - cron: "30 1 * * *"     # her gün 01:30 UTC
+  workflow_dispatch:
 env:
   GERCEK_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
   YEDEK_PAROLASI: ${{ secrets.YEDEK_PAROLASI }}
+steps: pg_dump --format=custom → kayıt sayımı → gpg --symmetric --cipher-algo AES256 → upload-artifact (30 gün)
 ```
 
 Tablo: Diğer Entegrasyonların Durumu
@@ -241,6 +240,6 @@ Tablo: Diğer Entegrasyonların Durumu
 |---|---|
 | QR kod ve `fn_rapor_dogrula` | Canlıda doğrulandı (oturumsuz çağrı) |
 | Ek dosya yükleme, SHA-256 özeti, imzalı bağlantı | Hazır; canlıda denenmedi |
-| Günlük şifreli yedek ve aylık geri yükleme | Hazır; çalıştırılmadı, iki setten biri seçilecek |
+| Günlük şifreli yedek ve aylık geri yükleme | Hazır; GitHub gizli değişkenleri tanımlanınca çalışır |
 
 Doğrulama sayfası Şekil 6.19'da verilmiştir.

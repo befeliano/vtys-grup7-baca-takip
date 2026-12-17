@@ -17,6 +17,7 @@ export const ROTALAR = [
   { yol: '/kullanicilar',     modul: 'kullanicilar', roller: ['YONETICI'] },
   { yol: '/tanimlar',         modul: 'tanimlar', roller: ['YONETICI'] },
   { yol: '/gunluk',           modul: 'gunluk', roller: ['YONETICI'] },
+  { yol: '/vt-nesneleri',     modul: 'vt_nesneleri', roller: ['YONETICI'] },
   { yol: '/eposta',           modul: 'eposta', roller: ['YONETICI', 'BURO'] },
   { yol: '/taslaklar',        modul: 'taslaklar', roller: ['MUAYENE_MUHENDISI', 'ONAY_MUHENDISI'] },
 ];

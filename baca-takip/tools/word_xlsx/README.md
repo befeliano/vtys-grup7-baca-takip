@@ -1,5 +1,11 @@
 # Word Raporlarını Aktarım Şablonuna Dönüştürme
 
+> **Not (17.12.2026):** Aynı ayrıştırma mantığı artık uygulamanın içinde de var. **Geçmiş rapor aktarımı** ekranında
+> dosya seçicide bir ya da birden çok `.docx` seçilebilir; raporlar tarayıcıda okunur (`web/js/lib/word-oku.js`) ve bu
+> aracın ürettiği satırlarla aynı sütunlarla önizleme/aktarım akışına girer. Bu araç toplu ön inceleme (Uyarı Özeti) ve
+> Excel çıktısı için kullanılmaya devam edebilir. İki ayrıştırıcının aynı sonucu verdiği
+> `supabase/tests/aktarim_word_docx.test.mjs` ile denetlenir (`json_cikti.py` bu araçla JSON üretir).
+
 Firmanın Word (.docx) ile hazırladığı geçmiş baca raporlarını okuyup Baca Takip
 sisteminin geçmiş rapor aktarımına uygun tek bir Excel dosyasına dönüştürür
 (Gereksinim Analizi Raporu v3.1, FR-49 – FR-52, VG-93).
@@ -64,6 +70,7 @@ sayfasını kontrol edin.
 | `tip_montaj_periyodik.py` | MYK personeli, 20 maddelik kontrol listesi (M01–M20). |
 | `tip_proje.py` | Baca çekişi ve proje uygunluk maddeleri. |
 | `tip_sizdirmazlik.py` | Test cihazı, kaçak değerleri, ölçümden hesaplanan sonuç. |
+| `json_cikti.py` | `donustur.rapor_oku` çıktısını JSON yazar (tarayıcıdaki ayrıştırıcıyla karşılaştırma için; openpyxl gerekmez). |
 
 Her tip dosyası tek başına da çalıştırılabilir (hata ayıklama için):
 
@@ -99,8 +106,14 @@ Bu klasördeki kodun mantığı değiştirilmedi; uyum, sistem tarafında (`web/
 | sonuc_metni | sonuç açıklaması |
 | yakma_tertibati, baca_konumu | bacanın yakma tertibatı ve konumu |
 | Muayeneyi Yapan, Onaylayan, Standartlar, notlar, M01–M20 | arşiv raporunun veri görüntüsünde saklanır |
+| cihaz_marka, cihaz_model, yakit_turu, isil_guc(_ham), isil_guc_birim, atik_gaz_sicakligi(_ham), cikis_capi(_ham), cihaz_sayisi, brulor_tipi, seri_no | bacanın yakıcı cihazı (bacada aktif cihaz yoksa; 0013, VG-93) |
+| yatay_/dikey_ cap, etkili_yukseklik, toplam_uzunluk (`_ham`), model, bolum_sayisi, uretici, sistem_tanimi | yatay/dikey baca hattı (o tipte aktif hat yoksa) |
+| rakim(_ham) | binanın rakımı (boşsa) |
+| imalatci_firma, montajci_firma | bacanın imalatçı/montajcı firması (unvanla eşlenir, yoksa firma açılır; bacada boşsa) |
 
-Diğer sütunlar (cihaz, hat, MYK…) aktarımda atlanır; Excel'de kalır.
+Birimli sütunlarda `_ham` (özgün metin, ör. `24 kW`, `0,5 m`) tercih edilir; birim oradan çevrilir (çap mm, uzunluk/rakım m).
+Bu bilgilerdeki eksik ya da hatalı değer satırı düşürmez: o parça atlanır, nedeni satırın "Not:" alanına yazılır.
+Diğer sütunlar (MYK, direnç unsurları, şaft ölçüleri, sızdırmazlık test cihazı…) aktarımda atlanır; Excel'de kalır.
 
 Adres ayrıştırma kuralları: `MH./MAH./MAHALLESİ` öncesi mahalle; `SK./SOK./SOKAK`, `CAD./CD./CADDE`, `BLV./BULVAR`, `ÇIKMAZI`
 ile biten kısım cadde/sokak; `NO:35` ve `DIŞ KAPI NO:35` dış kapı, `NO:35/4` dış kapı + iç kapı; `D:4`, `DAİRE 4`,

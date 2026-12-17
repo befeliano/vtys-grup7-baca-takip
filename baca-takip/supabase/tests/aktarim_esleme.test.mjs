@@ -125,7 +125,8 @@ test('Eşleme: Word dönüştürücüsünün başlıkları tanınır, zorunlu al
   assert.equal(harita['Adres'], 'adres');
   assert.equal(harita['sonuc_metni'], 'aciklama');
   assert.equal(harita['M01'], 'madde:M01');
-  assert.deepEqual(tanimsiz.sort(), ['cihaz_marka', 'kaynak_dosya', 'uyari_sayisi']);
+  assert.equal(harita['cihaz_marka'], 'cihaz_marka');          // VG-93 (0013): cihaz bilgisi artık aktarılır
+  assert.deepEqual(tanimsiz.sort(), ['kaynak_dosya', 'uyari_sayisi']);
 });
 
 test('Eşleme: sütun sırası sonucu değiştirmez (Muayene Tarihi önde olsa da Rapor Tarihi rapor tarihidir)', () => {

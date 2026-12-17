@@ -68,8 +68,23 @@ function cevir(e) {
 }
 export const ag_hatasi_mi = e => /Failed to fetch|NetworkError|Load failed|ulaşılamıyor/i.test(String(e?.message || e)) || (typeof navigator !== 'undefined' && !navigator.onLine);
 
-export function ac({ data, error }) {
-  if (error) throw new ApiHata(error);
+// NFR-11 / VG-38: veri tabanının reddettiği deneme (iş kuralı VT0xx, kısıt ihlali 23xxx, veri hatası 22xxx, yetki 42501,
+// adsız RAISE P0001) geri alındığı için işlem günlüğünde iz bırakmaz; ayrı bir çağrıyla hata_kaydi tablosuna yazılır.
+// Ağ hatası/çevrimdışıda yazılmaz; kayıt çağrısının kendi hatası yok sayılır (döngü olmaz); kullanıcıyı bekletmez.
+const KAYDEDILIR = kod => /^VT\d{3}$/.test(kod) || /^2[23][0-9A-Z]{3}$/.test(kod) || kod === '42501' || kod === 'P0001';
+function hataKaydet(islem, e, args) {
+  try {
+    const kod = String(e?.code || '');
+    if (!islem || !KAYDEDILIR(kod) || ag_hatasi_mi(e) || !sb()) return;
+    let ozet = null;
+    try { ozet = args == null ? null : JSON.stringify(args).slice(0, 1500); } catch { /* yok say */ }
+    Promise.resolve(sb().rpc('sp_hata_kaydet', { p_islem: String(islem).slice(0, 120), p_sqlstate: kod, p_ileti: String(e.message || e).slice(0, 2000),
+      p_ayrinti: { ayrinti: e.details || null, ipucu: e.hint || null, parametreler: ozet } })).then(() => {}, () => {});
+  } catch { /* kayıt hatası işlemi etkilemez */ }
+}
+
+export function ac({ data, error }, islem, args) {
+  if (error) { hataKaydet(islem, error, args); throw new ApiHata(error); }
   return data;
 }
 // Eşzamanlılık hatalarında (serileştirme 40001, kilitlenme 40P01) işlem toplam en fazla 3 kez (ilk deneme + 2 yeniden deneme) çalıştırılır; diğer hatalar hemen bildirilir.
@@ -78,7 +93,7 @@ export async function rpc(ad, args) {
   for (let deneme = 1; ; deneme++) {
     const r = await sb().rpc(ad, args);
     if (r.error && YENIDEN_DENE.has(r.error.code) && deneme < 3) { await new Promise(s => setTimeout(s, 150 * deneme)); continue; }
-    return ac(r);
+    return ac(r, ad === 'sp_hata_kaydet' ? null : 'rpc:' + ad, args);
   }
 }
 export const tablo = ad => sb().from(ad);
@@ -98,5 +113,5 @@ export async function tek(ad, kolon, deger, sec = '*') {
   if (r.error) throw new ApiHata(r.error);
   return r.data;
 }
-export async function ekle(ad, veri) { const r = await sb().from(ad).insert(veri).select().single(); return ac(r); }
-export async function guncelle(ad, kolon, deger, veri) { const r = await sb().from(ad).update(veri).eq(kolon, deger).select().single(); return ac(r); }
+export async function ekle(ad, veri) { const r = await sb().from(ad).insert(veri).select().single(); return ac(r, 'ekle:' + ad, veri); }
+export async function guncelle(ad, kolon, deger, veri) { const r = await sb().from(ad).update(veri).eq(kolon, deger).select().single(); return ac(r, 'guncelle:' + ad, { [kolon]: deger, ...veri }); }

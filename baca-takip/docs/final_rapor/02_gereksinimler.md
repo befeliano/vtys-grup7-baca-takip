@@ -147,8 +147,8 @@ Tablo: Fonksiyonel Gereksinimler – Rapor, Aktarım, Sorgu ve Entegrasyonlar (F
 | FR-62 | Yetkilendirme veri tabanı düzeyinde | Y | **Karşılandı** | 63 RLS politikası, `fn_yetki_zorunlu` |
 | FR-63 | Pasif kullanıcının erişimi derhal kesilir | O | **Karşılandı** | `sp_kullanici_durum_ayarla`, `fn_aktif_mi` |
 | FR-64 | Onay, red, rol, personel bağlama günlükte | Y | **Karşılandı** | `islem_logu` (`tg_islem_logu`) |
-| FR-65 | Vadesi yaklaşan bacalar için günlük e-posta | O | **Canlıda denenmedi** | `sp_hatirlatma_planla`, Edge Function `eposta-gonder`, pg_cron; Brevo ile gerçek gönderim denenmedi |
-| FR-66 | Gönderim kaydı, yeniden deneme, aynı vadeye tek e-posta | O | **Canlıda denenmedi** | `eposta_kaydi` (tekillik kısıtı, çift gönderim kilidi); kayıt demoda çalışır |
+| FR-65 | Vadesi yaklaşan bacalar için günlük e-posta | O | **Karşılandı** | `sp_hatirlatma_planla`, Edge Function `eposta-gonder`, pg_cron; Brevo ile gönderim canlıda doğrulandı |
+| FR-66 | Gönderim kaydı, yeniden deneme, aynı vadeye tek e-posta | O | **Karşılandı** | `eposta_kaydi` (tekillik kısıtı, çift gönderim kilidi); kayıt demoda çalışır |
 | FR-67 | PWA olarak kurulabilir | O | **Karşılandı** | `manifest.webmanifest`, service worker |
 | FR-68 | Çevrimdışı taslak; liste, ölçü, notlar cihazda | Y | **Karşılandı** | `lib/offline.js` (IndexedDB), Taslaklar ekranı |
 | FR-69 | Bağlantı gelince otomatik gönderim; tekil kimlik, mükerrer yok | Y | **Karşılandı** | `sp_taslak_esitle`, `uq_kontrol_istemci`, `uq_esitleme_istemci` |
@@ -182,7 +182,7 @@ Tablo: Fonksiyonel Olmayan Gereksinimler
 | NFR-16 | Betiklerle boş sunucuya kurulum | – | **Karşılandı** | 0001–0012 migrasyonları; canlı Supabase'e kurulum yapıldı |
 | NFR-17 | Çevrimdışı taslak kopma/kapanmada kaybolmaz | – | **Karşılandı** | IndexedDB; her gönderim kendi `esitleme_kimligi` ile (aynı kontrolde ikinci düzenleme hatası düzeltildi); e2e senaryosu |
 | NFR-18 | Chrome, Edge, Safari; masaüstü ve 360 px telefon | – | **Kısmen** | 360 px düzeni var; yalnız Edge ile sınandı, Chrome/Safari denenmedi |
-| NFR-19 | Günde bir zamanlı görev, vade başına tek e-posta | – | **Canlıda denenmedi** | pg_cron + tekillik kısıtı hazır; Cron canlıda çalıştırılmadı |
+| NFR-19 | Günde bir zamanlı görev, vade başına tek e-posta | – | **Karşılandı** | pg_cron işi (her gün 09.00) canlıda kuruldu ve çağrının başarılı döndüğü doğrulandı; aynı vadeye tek e-posta tekillik kısıtıyla |
 
 ### 2.2.3 Veri tabanı gereksinimleri
 
@@ -312,8 +312,8 @@ Tablo: Veri Tabanı Gereksinimleri – Sorgu, Aktarım, Güvenlik ve Eklenenler 
 | VG-103 | TC kimlik no yok; kişisel veriler yalnız yetkili rollerde | Y | **Karşılandı** | şema, RLS |
 | VG-104 | Günlük yedek, 30 gün saklama, aylık geri yükleme | Y | **Canlıda denenmedi** | GitHub Actions iş akışları hazır; sırlar tanımlanmadı |
 | VG-105 | Onay durumu, onaylayan, zaman; onaysız kullanıcıya veri yok | Y | **Karşılandı** | `kullanici`, `fn_aktif_mi`; `fn_kontrol_sonuc_hesapla` istemciye kapalı (0011) |
-| VG-106 | E-posta gönderim kaydı (alıcı, konu, vade, durum, hata, deneme) | O | **Canlıda denenmedi** | `eposta_kaydi`; kayıt demoda oluşur, gerçek gönderim denenmedi |
-| VG-107 | Aynı baca, alıcı ve vadeye tek e-posta kaydı | O | **Canlıda denenmedi** | `eposta_kaydi` tekillik kısıtı, çift gönderim kilidi |
+| VG-106 | E-posta gönderim kaydı (alıcı, konu, vade, durum, hata, deneme) | O | **Karşılandı** | `eposta_kaydi`; gönderim canlıda doğrulandı |
+| VG-107 | Aynı baca, alıcı ve vadeye tek e-posta kaydı | O | **Karşılandı** | `eposta_kaydi` tekillik kısıtı, çift gönderim kilidi |
 | VG-108 | Çevrimdışı taslakta tekil istemci kimliği | Y | **Karşılandı** | `uq_kontrol_istemci`, `uq_esitleme_istemci` |
 | VG-109 | Kontrol ve raporda sürüm numarası; uyuşmazlıkta red | O | **Karşılandı** | `surum`, `tg_surum_denetimi` (VT013) |
 | VG-110 | Eşitleme denemesi sonucu ve ayrıntıları | D | **Karşılandı** | `esitleme_kaydi` |

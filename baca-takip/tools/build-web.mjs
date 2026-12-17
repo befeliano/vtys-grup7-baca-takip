@@ -46,7 +46,7 @@ writeFileSync(join(demo, 'index.json'), JSON.stringify({ taklit: 'taklit.txt', m
 {
   const parca = mig.map(f => `-- ===== ${f} =====\n` + readFileSync(join(kok, 'supabase/migrations', f), 'utf8'));
   writeFileSync(join(kok, 'supabase/kurulum_tek_dosya.sql'),
-`-- Baca Takip: canlı Supabase kurulumu (0001…0012 + ilk firma). OTOMATİK ÜRETİLİR (npm run build); elle düzenlemeyin.
+`-- Baca Takip: canlı Supabase kurulumu (${mig[0].slice(0,4)}…${mig.at(-1).slice(0,4)} + ilk firma). OTOMATİK ÜRETİLİR (npm run build); elle düzenlemeyin.
 -- Supabase > SQL Editor > New query: bu dosyanın tamamını yapıştırıp Run. Hata olursa hiçbir değişiklik kalmaz (tek işlem).
 -- seed.sql ve demo_taklit.sql canlıda ÇALIŞTIRILMAZ.
 begin;

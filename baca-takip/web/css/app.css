@@ -203,6 +203,12 @@ input.hatali, select.hatali, textarea.hatali { border-color: var(--kirmizi); }
 .tikla { cursor: pointer; }
 details.kart summary { cursor: pointer; font-weight: 600; }
 .kod { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .86em; background: var(--stone-s); padding: 1px 6px; border-radius: 5px; }
+/* veri tabanı nesneleri ekranı */
+.vt-ozet { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); }
+.vt-satir { cursor: pointer; } .vt-satir:hover td { background: var(--zebra); } .vt-satir:focus-visible { outline: 2px solid var(--birincil); outline-offset: -2px; }
+.vt-kod > td { background: #F4F6FA; }
+.kod-blok { margin: 0; max-height: 460px; overflow: auto; padding: 12px 14px; border-radius: 3px; background: var(--lacivert); color: var(--krem);
+  font: .8rem/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: pre; tab-size: 2; }
 
 @media (max-width: 960px) {
   .kabuk { grid-template-columns: 1fr; }

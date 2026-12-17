@@ -39,13 +39,13 @@ Tablo: Kullanılan Teknolojiler
 
 ## 1.3 Yapılan Çalışmalar ve Gelinen Nokta
 
-Proje, dersin adımlarına göre Ekim'de gereksinim analiziyle (v0.2 – v2.1), Kasım'da veri tabanı tasarımıyla (v3.0) ve Kasım–Aralık'ta uygulamanın geliştirilmesiyle (v3.1 ve final) ilerlemiştir. Sürümlerin ayrıntısı raporun başındaki sürüm kontrol tablosunda verilmiştir.
+Proje, dersin adımlarına göre Ekim'de gereksinim analiziyle (v1), Kasım başında birinci sunumla (v2), Kasım–Aralık'ta veri tabanı tasarımı ve uygulamanın geliştirilmesiyle (v3.1) ve Aralık'ta canlıya alma ve finalle (v4.0) ilerlemiştir. Sürümlerin ayrıntısı raporun başındaki sürüm kontrol tablosunda verilmiştir.
 
 Final itibarıyla veri tabanı 31 tablo, 7 görünüm, 32 ENUM tipi, 44 yabancı anahtar, 96 dizin, 57 tetikleyici, 48 fonksiyon ve saklı yordam ile 63 RLS politikasından oluşmaktadır. Uygulama https://adilmuayeneyonetim.com adresinde canlı Supabase veri tabanıyla yayındadır. Google ile giriş, onay bekleme ve yönetici onayı akışı canlı ortamda denenmiştir. Aynı uygulama, adrese `?demo=` eklenerek giriş yapmadan tarayıcı içindeki PostgreSQL ile de çalıştırılabilmektedir.
 
 16–17 Aralık'ta gereksinimler iki bağımsız denetimle tek tek uygulamaya karşı sınanmıştır. Bulunan açıklar 0011 (bütünlük kuralları) ve 0012 (eksik sorgular ve tamamlamalar) migrasyonlarıyla kapatılmıştır. Bunlardan biri de çevrimdışı çalışmada aynı kontrolde ikinci düzenlemenin kaybolmasıydı. Son durumda 52 veri tabanı testi ve 29 adımlık tarayıcı senaryosu hatasız geçmektedir.
 
-Canlı ortamda henüz denenmeyenler de açıkça belirtilmiştir: gerçek e-posta gönderimi, Storage'a dosya yükleme, şifreli yedekleme iş akışı ve büyük veri başarımı. Gereksinimlerin karşılanma durumu İkinci Bölüm'de, özdeğerlendirme Dokuzuncu Bölüm'de verilmiştir.
+Google ile giriş ve e-posta gönderimi canlı ortamda doğrulanmıştır. Canlı ortamda henüz denenmeyenler de açıkça belirtilmiştir: Storage'a dosya yükleme, şifreli yedekleme iş akışı ve büyük veri başarımı. Gereksinimlerin karşılanma durumu İkinci Bölüm'de, özdeğerlendirme Dokuzuncu Bölüm'de verilmiştir.
 
 ## 1.4 Raporun Düzeni
 

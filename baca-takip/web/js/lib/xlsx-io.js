@@ -1,6 +1,7 @@
 // CSV / XLSX okuma-yazma (SheetJS) ve geçmiş rapor aktarım şablonu.
 import { trSade } from './ui.js';
 import { adresAyristir } from './adres.js';
+import { sayiAyir } from './word-oku.js';
 
 const XL = () => { if (!window.XLSX) throw new Error('SheetJS yüklenemedi.'); return window.XLSX; };
 
@@ -95,6 +96,30 @@ const ALAN_ESANLAMLI = {
   onaylayan: ['onaylayan', 'muayeneyi onaylayan'],
   standartlar: ['standartlar', 'ilgili standartlar'],
   notlar: ['notlar'],
+  // VG-93: cihaz, hat ölçüsü, rakım, firma (isteğe bağlı). Word dönüştürücüsünün "_ham" sütunları (birimli özgün metin)
+  // sayı sütunlarından önce gelir: birim (kW/kcal/h, mm/cm/m) oradan okunur.
+  cihaz_marka: ['cihaz markasi', 'cihaz marka', 'yakici cihaz markasi'],
+  cihaz_model: ['cihaz modeli', 'cihaz model', 'yakici cihaz modeli'],
+  yakit_turu: ['yakit turu', 'yakit tipi', 'yakit'],
+  isil_guc: ['isil guc ham', 'isil guc', 'cihaz isil gucu', 'isil gucu'],
+  isil_guc_birim: ['isil guc birimi', 'isil guc birim'],
+  atik_gaz_sicakligi: ['atik gaz sicakligi ham', 'atik gaz sicakligi c', 'atik gaz sicakligi'],
+  cikis_capi: ['cikis capi ham', 'cihaz cikis capi mm', 'cihaz cikis capi', 'cikis capi'],
+  cihaz_sayisi: ['cihaz sayisi'],
+  brulor_tipi: ['brulor tipi', 'cihazin brulor tipi', 'brulor'],
+  seri_no: ['cihaz seri no', 'cihaz seri numarasi', 'seri no', 'seri numarasi'],
+  rakim: ['rakim ham', 'rakim m', 'rakim'],
+  ...Object.fromEntries(['yatay', 'dikey'].flatMap(h => [
+    [`${h}_cap`, [`${h} cap ham`, `${h} hat capi mm`, `${h} hat capi`, `${h} cap`]],
+    [`${h}_etkili_yukseklik`, [`${h} etkili yukseklik ham`, `${h} hat etkili yukseklik m`, `${h} hat etkili yukseklik`, `${h} etkili yukseklik`]],
+    [`${h}_toplam_uzunluk`, [`${h} toplam uzunluk ham`, `${h} hat toplam uzunluk m`, `${h} hat toplam uzunluk`, `${h} toplam uzunluk`]],
+    [`${h}_model`, [`${h} hat modeli`, `${h} model`]],
+    [`${h}_bolum_sayisi`, [`${h} hat bolum sayisi`, `${h} bolum sayisi`]],
+    [`${h}_uretici`, [`${h} hat ureticisi`, `${h} uretici`]],
+    [`${h}_sistem_tanimi`, [`${h} hat sistem tanimi`, `${h} sistem tanimi`]],
+  ])),
+  imalatci_firma: ['imalatci firma', 'baca imalatini yapan firma', 'imalatci'],
+  montajci_firma: ['montajci firma', 'baca montajini yapan firma', 'montajci'],
 };
 const ESANLAMLI_SADE = Object.fromEntries(Object.entries(ALAN_ESANLAMLI).map(([a, t]) => [a, t.map(trSade)]));
 export const ZORUNLU_ALANLAR = ['il', 'ilce', 'mahalle', 'musteri_adi', 'rapor_tipi', 'rapor_tarihi'];
@@ -104,6 +129,14 @@ export const ALAN_ADLARI = {
   muayene_tarihi: 'Muayene tarihi', sonuc: 'Sonuç', aciklama: 'Sonuç açıklaması', eski_rapor_no: 'Eski rapor no', tesisat_no: 'Tesisat no',
   abone_no: 'Abone no', yakma_tertibati: 'Yakma tertibatı', baca_konumu: 'Baca konumu', talep_kaynagi: 'Talep kaynağı', talep_eden_firma: 'Talep eden firma', muayeneyi_yapan: 'Muayeneyi yapan', onaylayan: 'Onaylayan',
   standartlar: 'Standartlar', notlar: 'Notlar', kontrol_listesi: 'Kontrol listesi',
+  cihaz_marka: 'Cihaz markası', cihaz_model: 'Cihaz modeli', yakit_turu: 'Yakıt türü', isil_guc: 'Isıl güç', isil_guc_birim: 'Isıl güç birimi',
+  atik_gaz_sicakligi: 'Atık gaz sıcaklığı (°C)', cikis_capi: 'Cihaz çıkış çapı (mm)', cihaz_sayisi: 'Cihaz sayısı', brulor_tipi: 'Brülör tipi',
+  seri_no: 'Cihaz seri no', rakim: 'Rakım (m)',
+  yatay_cap: 'Yatay hat çapı (mm)', yatay_etkili_yukseklik: 'Yatay hat etkili yükseklik (m)', yatay_toplam_uzunluk: 'Yatay hat toplam uzunluk (m)',
+  yatay_model: 'Yatay hat modeli', yatay_bolum_sayisi: 'Yatay hat bölüm sayısı', yatay_uretici: 'Yatay hat üreticisi', yatay_sistem_tanimi: 'Yatay hat sistem tanımı',
+  dikey_cap: 'Dikey hat çapı (mm)', dikey_etkili_yukseklik: 'Dikey hat etkili yükseklik (m)', dikey_toplam_uzunluk: 'Dikey hat toplam uzunluk (m)',
+  dikey_model: 'Dikey hat modeli', dikey_bolum_sayisi: 'Dikey hat bölüm sayısı', dikey_uretici: 'Dikey hat üreticisi', dikey_sistem_tanimi: 'Dikey hat sistem tanımı',
+  imalatci_firma: 'İmalatçı firma', montajci_firma: 'Montajcı firma',
 };
 const MADDE_SUTUNU = /^m(\d{2})$/;            // Word dönüştürücüsünün M01…M20 kontrol listesi sütunları
 
@@ -145,6 +178,70 @@ export function sonucCoz(v) {
   if (/^(uygun degil|uygun degildir|ud|u d|uygunsuz|olumsuz|red)$/.test(n)) return 'UYGUN_DEGIL';
   return String(v).trim();
 }
+// ---------- VG-93: cihaz / hat / rakım alanlarının hazırlanması ----------
+const YAKIT = [[/^(dogal ?gaz|dg)$|dogalgaz|dogal gaz/, 'DOGALGAZ'], [/lpg|tup ?gaz/, 'LPG'], [/sivi|fuel|motorin|mazot/, 'SIVI_YAKIT'], [/kati|komur|odun|pelet/, 'KATI_YAKIT']];
+const BRULOR = [[/yogusma/, 'YOGUSMALI'], [/atmosfer/, 'ATMOSFERIK'], [/uflem/, 'UFLEMELI']];
+const bosOlcu = v => v == null || (typeof v === 'string' && /^\s*-?\s*$/.test(v));
+/** Değer (sayı ya da "24 kW", "0,5 m" gibi metin) → [sayı, birim]. Okunamazsa sayı null. */
+function olcuCoz(v) {
+  if (bosOlcu(v)) return [null, null, false];
+  if (typeof v === 'number') return [v, null, false];
+  const [n, b] = sayiAyir(String(v));
+  return [n, b, n == null];
+}
+const BIRIM_MM = { mm: 1, cm: 10, m: 1000 }, BIRIM_M = { m: 1, cm: 0.01, mm: 0.001 };
+function olcuAlani(o, alan, carpanlar, uyarilar, { min, max, tam } = {}) {
+  if (!(alan in o)) return;
+  const ham = o[alan]; const [n, b, hata] = olcuCoz(ham);
+  o[alan] = null;
+  if (hata) { uyarilar.push(`${ALAN_ADLARI[alan]} okunamadı (${ham}); kaydedilmeyecek`); return; }
+  if (n == null) return;
+  const c = b == null ? 1 : carpanlar[trSade(b)];
+  if (c == null) { uyarilar.push(`${ALAN_ADLARI[alan]} birimi tanınmadı (${ham}); kaydedilmeyecek`); return; }
+  let d = Math.round(n * c * 1000) / 1000; if (tam) d = Math.round(d);
+  if ((min != null && d < min) || (max != null && d > max)) { uyarilar.push(`${ALAN_ADLARI[alan]} aralık dışında (${ham}); kaydedilmeyecek`); return; }
+  o[alan] = d;
+}
+function cihazHatHazirla(o, uyarilar) {
+  for (const k of ['cihaz_marka', 'cihaz_model', 'seri_no', 'yakit_turu', 'brulor_tipi', 'isil_guc_birim', 'imalatci_firma', 'montajci_firma',
+    'yatay_model', 'yatay_uretici', 'yatay_sistem_tanimi', 'dikey_model', 'dikey_uretici', 'dikey_sistem_tanimi'])
+    if (k in o) o[k] = bosOlcu(o[k]) ? null : String(o[k]).trim();
+  if (o.yakit_turu) { const n = trSade(o.yakit_turu); const y = YAKIT.find(([r]) => r.test(n)); if (!y) uyarilar.push(`Yakıt türü tanınmadı (${o.yakit_turu})`); o.yakit_turu = y ? y[1] : null; }
+  if (o.brulor_tipi) { const n = trSade(o.brulor_tipi); o.brulor_tipi = (BRULOR.find(([r]) => r.test(n)) || [, 'DIGER'])[1]; }
+  // ısıl güç: birim ayrı sütunda ya da değerin içinde ("24 kW", "90.000 kcal/h")
+  if ('isil_guc' in o) {
+    const ham = o.isil_guc; const [n, b, hata] = olcuCoz(ham);
+    const birim = trSade(o.isil_guc_birim || b || '');
+    o.isil_guc = null; o.isil_guc_birim = null;
+    if (hata) uyarilar.push(`Isıl güç okunamadı (${ham})`);
+    else if (n != null) {
+      if (!(n > 0)) uyarilar.push(`Isıl güç sıfırdan büyük olmalı (${ham})`);
+      else { o.isil_guc = n; o.isil_guc_birim = birim === 'kw' ? 'KW' : /^kcal( h| saat)?$/.test(birim) ? 'KCAL_H' : null;
+        if (!o.isil_guc_birim) uyarilar.push(`Isıl güç birimi ${birim ? `tanınmadı (${birim})` : 'yok'} (VG-75)`); }
+    }
+  } else if ('isil_guc_birim' in o) o.isil_guc_birim = null;
+  olcuAlani(o, 'atik_gaz_sicakligi', { c: 1 }, uyarilar, { min: 0, max: 600 });
+  olcuAlani(o, 'cikis_capi', BIRIM_MM, uyarilar, { min: 50, max: 1000, tam: true });
+  olcuAlani(o, 'rakim', BIRIM_M, uyarilar, { min: 0, max: 5200 });
+  for (const k of ['cihaz_sayisi', 'yatay_bolum_sayisi', 'dikey_bolum_sayisi']) if (k in o) {
+    const [n] = olcuCoz(o[k]); o[k] = n != null && Number.isInteger(n) && n >= 1 ? n : null;
+  }
+  if (['cihaz_marka', 'cihaz_model', 'isil_guc'].some(k => o[k] != null)) {
+    const eksik = [['cihaz_marka', 'marka'], ['cihaz_model', 'model'], ['yakit_turu', 'yakıt türü'], ['isil_guc', 'ısıl güç'], ['isil_guc_birim', 'ısıl güç birimi']]
+      .filter(([k]) => o[k] == null).map(([, a]) => a);
+    if (eksik.length) uyarilar.push(`Cihaz bilgisi eksik (${eksik.join(', ')}); cihaz kaydedilmeyecek`);
+  }
+  for (const h of ['yatay', 'dikey']) {
+    const ad = h === 'yatay' ? 'Yatay hat' : 'Dikey hat';
+    olcuAlani(o, `${h}_cap`, BIRIM_MM, uyarilar, { min: 50, max: 2000, tam: true });
+    olcuAlani(o, `${h}_etkili_yukseklik`, BIRIM_M, uyarilar, { min: 0, max: 9999 });
+    olcuAlani(o, `${h}_toplam_uzunluk`, BIRIM_M, uyarilar, { min: 0.001, max: 9999 });
+    const olc = [`${h}_cap`, `${h}_etkili_yukseklik`, `${h}_toplam_uzunluk`];
+    if (olc.some(k => o[k] != null) && olc.some(k => o[k] == null)) uyarilar.push(`${ad} ölçüleri eksik (çap, etkili yükseklik, toplam uzunluk gerekir); hat kaydedilmeyecek`);
+    else if (o[olc[2]] != null && o[olc[2]] < o[olc[1]]) uyarilar.push(`${ad}: toplam uzunluk etkili yükseklikten kısa (VG-64); hat kaydedilmeyecek`);
+  }
+}
+
 const KONUM = { 'bina disi': 'BINA_DISI', 'bina disinda': 'BINA_DISI', 'bina ici': 'BINA_ICI', 'bina icinde': 'BINA_ICI', 'saft ici': 'SAFT_ICI', 'saft': 'SAFT_ICI' };
 
 /** Ham satırı sunucuya gidecek biçime çevirir (tür/sonuç/tarih normalizasyonu, tek sütunlu adresin ayrıştırılması). */
@@ -175,6 +272,7 @@ export function satiriHazirla(ham, harita) {
     uyarilar.push(...a.uyarilar.map(u => 'Adres: ' + u));
     if (a.hata) o.adres_hatasi = a.hata;     // sunucu bu satırı HATALI kaydeder (yanlış binaya yazılmaz)
   }
+  cihazHatHazirla(o, uyarilar);
   for (const k of ['telefon', 'dis_kapi_no', 'ic_kapi_no', 'tesisat_no', 'abone_no', 'eski_rapor_no']) if (o[k] != null) o[k] = String(o[k]);
   if (uyarilar.length) o.aktarim_uyarilari = uyarilar;
   return o;
@@ -196,6 +294,12 @@ export function sablonIndir() {
   const ornek = [{ 'İl': 'Eskişehir', 'İlçe': 'Tepebaşı', 'Mahalle': 'Yenibağlar', 'Cadde/Sokak': 'Zeytin Sk.', 'Dış kapı no': '12', 'İç kapı no': '3',
     'Bina adı': 'Zeytin Apt.', 'Müşteri adı': 'Ali Veli', 'Telefon': '05321234567', 'E-posta': 'ali@example.com', 'Rapor türü': 'Periyodik', 'Muayene tarihi': '2024-03-08', 'Rapor tarihi': '2024-03-10',
     'Sonuç': 'Uygun', 'Sonuç açıklaması': '', 'Eski rapor no': 'ESK-2024-0117', 'Tesisat no': '100234', 'Abone no': '', 'Yakma tertibatı': 'B tipi',
-    'Baca konumu': 'Bina dışı', 'Talep kaynağı': 'Şahsi', 'Talep eden firma': '', 'Muayeneyi yapan': 'Mehmet Yılmaz' }];
+    'Baca konumu': 'Bina dışı', 'Talep kaynağı': 'Şahsi', 'Talep eden firma': '', 'Muayeneyi yapan': 'Mehmet Yılmaz',
+    // VG-93: isteğe bağlı cihaz, hat, rakım ve firma sütunları (boş bırakılabilir; bacada kayıtlı bilgi ezilmez)
+    'Cihaz markası': 'Örnekmarka', 'Cihaz modeli': 'Kombi 24', 'Yakıt türü': 'Doğalgaz', 'Isıl güç': 24, 'Isıl güç birimi': 'kW',
+    'Atık gaz sıcaklığı (°C)': 65, 'Cihaz çıkış çapı (mm)': 60, 'Cihaz sayısı': 1, 'Brülör tipi': 'Yoğuşmalı', 'Cihaz seri no': '',
+    'Rakım (m)': 792, 'Yatay hat çapı (mm)': 60, 'Yatay hat etkili yükseklik (m)': 0.5, 'Yatay hat toplam uzunluk (m)': 1.5,
+    'Dikey hat çapı (mm)': 80, 'Dikey hat etkili yükseklik (m)': 12, 'Dikey hat toplam uzunluk (m)': 12.5, 'Dikey hat üreticisi': '',
+    'İmalatçı firma': '', 'Montajcı firma': '' }];
   dosyayaYaz(ornek, 'gecmis-rapor-aktarim-sablonu', 'xlsx', 'Şablon');
 }

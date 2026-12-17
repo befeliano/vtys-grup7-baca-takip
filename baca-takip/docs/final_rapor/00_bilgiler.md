@@ -51,10 +51,12 @@ emin değilsen migrasyonlardan say, tahmin etme.
 ## Canlıda doğrulananlar / doğrulanmayanlar (DÜRÜSTLÜK KURALI)
 - Doğrulandı (canlı): Supabase kurulumu (31 tablo vb.), alan adında yayın, Google ile giriş → "Onay bekleniyor" →
   sp_ilk_yonetici_ata ile yönetici → panel; anonim rapor doğrulama fonksiyonu; anonim kullanıcının tabloyu okuyamaması.
-- Canlıda denenmedi (yazarken "hazır, canlıda denenmedi" de): Brevo ile gerçek e-posta gönderimi ve günlük Cron,
+- Canlıda doğrulandı (17.12, ekip bildirdi): e-posta gönderimi (Edge Function + Brevo).
+- Canlıda doğrulandı (17.12): günlük Cron işi baca-takip-hatirlatma-1 (0 6 * * *), çağrı 200.
+- Canlıda denenmedi (yazarken "hazır, canlıda denenmedi" de):
   Storage'a dosya yükleme, GitHub Actions yedek/geri yükleme (sırlar tanımlanmadı), çok kullanıcılı eşzamanlılık,
   büyük veri başarımı (yalnız PGlite'ta ölçüldü), Chrome/Safari (yalnız Edge).
-- Ekip kararı bekleyen: depoda iki ayrı yedek iş akışı seti var (yedek.yml ve gunluk-yedek.yml + aylik-geri-yukleme.yml).
+- Yedek: gunluk-yedek.yml + aylik-geri-yukleme.yml tutuldu, yedek.yml silindi (17.12 ekip kararı).
 
 ## Kalan sınırlılıklar (Sonuç bölümünde "gelecek çalışma")
 - Türkçe sıralama (collation) veri tabanında tanımlı değil; dışa aktarımlarda tarih ISO, değerler kod biçiminde.

@@ -15,7 +15,7 @@ Veri bütünlüğü uygulamaya bırakılmamıştır. Süreç sırası, rapor kil
 Uygulama canlı alan adında, canlı veri tabanıyla çalışmaktadır. Google ile giriş ve kullanıcı onayı canlıda denenmiştir. Firmanın günlük işinde kullanılabilmesi için kalan adımlar şunlardır:
 
 * e-posta gönderici doğrulaması ve günlük zamanlamanın açılması,
-* şifreli yedek iş akışının sırlarının tanımlanıp ilk yedeğin ve geri yükleme denemesinin yapılması (depodaki iki iş akışı setinden biri seçilmelidir),
+* şifreli yedek iş akışının sırlarının tanımlanıp ilk yedeğin ve geri yükleme denemesinin yapılması,
 * Google onay ekranının yayın moduna alınması,
 * firmanın eski raporlarının dönüştürücüyle aktarılması ve gerçek saha örnekleriyle kabul testi.
 

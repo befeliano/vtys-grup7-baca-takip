@@ -184,4 +184,5 @@ export const IKON = {
   cikis: S('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'),
   arti: S('<path d="M12 5v14M5 12h14"/>'),
   uyari: S('<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>'),
+  veritabani: S('<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/>'),
 };

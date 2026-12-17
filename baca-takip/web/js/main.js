@@ -35,6 +35,7 @@ const MENU = [
   { yol: '/kullanicilar', ad: 'Kullanıcılar', ikon: 'kullanici', roller: ['YONETICI'], rozet: 'bekleyen' },
   { yol: '/tanimlar', ad: 'Tanımlar', ikon: 'ayar', roller: ['YONETICI'] },
   { yol: '/gunluk', ad: 'İşlem günlüğü', ikon: 'gunluk', roller: ['YONETICI'] },
+  { yol: '/vt-nesneleri', ad: 'Veri tabanı nesneleri', ikon: 'veritabani', roller: ['YONETICI'] },
 ];
 
 function kabukHtml() {

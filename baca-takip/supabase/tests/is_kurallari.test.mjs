@@ -538,3 +538,118 @@ test('Tamamlama (0012): VG-86–90 sorguları, imzalı PDF bağlama, ayrıntı g
   // NFR-01: RLS işlevleri tek seferlik alt sorguya alınmış
   assert.equal((await q1(`select count(*)::int n from pg_policies where schemaname='public' and qual ~ 'fn_aktif_mi\\(\\)' and qual !~* 'select fn_aktif_mi'`)).n, 0);
 });
+
+// ---------- 0014: sınıf sunumu araçları, reddedilen denemeler, kısaltma → adres anahtarı, Türkçe sıralama ----------
+test('Sınıf sunumu (0014): test verisi yüklenir, ekranlar dolar; tekrar yüklenmez; yalnız yönetici; sıfırlama onay metni ister ve tanımlara dokunmaz', async () => {
+  // Ayrı veri tabanı: sıfırlama diğer testlerin verisini silmesin
+  const d2 = await yeniVeritabani();
+  const sq = async (s, p = []) => (await d2.query(s, p)).rows;
+  const sq1 = async (s, p = []) => (await sq(s, p))[0];
+  const yeniAuth = async e => (await sq1(`insert into auth.users (email) values ($1) returning id`, [e])).id;
+  const firma = (await sq1(`insert into firma (unvan, firma_turu) values ('Adil Muayene','MUAYENE') returning firma_id`)).firma_id;
+  const a = { yon: await yeniAuth('y@x.test'), muh: await yeniAuth('m@x.test'), onay: await yeniAuth('o@x.test') };
+  await sq(`select sp_ilk_yonetici_ata('y@x.test','Yön','Etici',$1)`, [firma]);
+  const per = async (ad, onay) => (await sq1(`insert into personel (firma_id, ad, soyad, onay_yetkisi, myk_seviye, myk_belge_no) values ($1,$2,'Test',$3,'SEVIYE_4','MYK') returning personel_id`, [firma, ad, onay])).personel_id;
+  const pMuh = await per('Mühendis', false), pOnay = await per('Onaycı', true);
+  const kid = async u => (await sq1(`select kullanici_id from kullanici where auth_kullanici_id=$1`, [u])).kullanici_id;
+  await olarak(d2, a.yon, async () => {
+    await sq(`select sp_kullanici_onayla($1,$2,'MUAYENE_MUHENDISI')`, [await kid(a.muh), pMuh]);
+    await sq(`select sp_kullanici_onayla($1,$2,'ONAY_MUHENDISI')`, [await kid(a.onay), pOnay]);
+  });
+  const sayilar = () => sq1(`select (select count(*)::int from musteri) musteri, (select count(*)::int from bina) bina, (select count(*)::int from baca) baca,
+      (select count(*)::int from kontrol) kontrol, (select count(*)::int from rapor) rapor, (select count(*)::int from kullanici) kullanici,
+      (select count(*)::int from ilce) ilce, (select count(*)::int from kontrol_maddesi) madde, (select count(*)::int from standart) standart,
+      (select count(*)::int from sistem_parametresi) param, (select count(*)::int from adres_kisaltma) kisaltma`);
+
+  const kodu = async fn => { try { await fn(); return 'YOK'; } catch (e) { return e.code || e.message; } };
+  assert.equal(await kodu(() => olarak(d2, a.muh, () => sq(`select sp_test_verisi_yukle()`))), 'VT006', 'yönetici olmayan yükleyemez');
+  const yuk = await olarak(d2, a.yon, async () => (await sq1(`select sp_test_verisi_yukle() r`)).r);
+  assert.equal(yuk.musteri, 9); assert.equal(yuk.bina, 12); assert.equal(yuk.baca, 15); assert.equal(yuk.kontrol, 20);
+  assert.equal(yuk.onayli_rapor, 16); assert.equal(yuk.taslak_rapor, 2); assert.equal(yuk.gecersiz_rapor, 1); assert.equal(yuk.acik_kontrol, 3);
+  assert.equal(String(yuk.yapan_personel_id), String(pMuh), 'kontrolü aktif muayene mühendisi yapar');
+  assert.equal(String(yuk.onaylayan_personel_id), String(pOnay), 'onay mühendisi onaylar');
+  assert.equal((await sq1(`select count(*)::int n from kontrol where onaylayan_personel_id = yapan_personel_id`)).n, 0, 'ikinci göz');
+  assert.equal((await sq1(`select count(*)::int n from auth.users`)).n, 3, 'auth.users değişmez');
+
+  await olarak(d2, a.yon, async () => {
+    const p = (await sq1(`select fn_panel_ozeti() r`)).r;
+    assert.ok(p.acik_kontrol >= 1 && p.onay_bekleyen_rapor >= 2 && p.yaklasan_periyodik >= 1 && p.geciken_periyodik >= 1, JSON.stringify(p));
+    assert.ok(p.uygun_degil_son_12_ay >= 2);
+    const yb = await sq(`select * from fn_tamamlanmamis_yeni_baca()`);
+    assert.deepEqual(yb.map(x => x.bekleyen_adim).sort(), ['MONTAJ', 'SIZDIRMAZLIK'], 'VG-88: 90 günü aşan iki yeni baca');
+    const muk = (await sq1(`select fn_olasi_mukerrer() r`)).r;
+    assert.ok(muk.bina.length >= 2 && muk.musteri.length >= 1, 'benzer bina ve aynı adlı müşteri');
+    const ist = (await sq1(`select fn_istatistik() r`)).r;
+    assert.ok(ist.toplam.rapor >= 16 && ist.toplam.uygun_degil >= 2 && ist.cekis_uygunluk.length > 0 && ist.sik_uygunsuzluk.length > 0);
+    assert.equal((await sq(`select * from v_rapor_liste where revizyon_no = 1 and durum = 'ONAYLANDI'`)).length, 1, 'revizyonlu rapor');
+    assert.equal((await sq1(`select count(*)::int n from baca where tesisat_no = '400113' and baca_statusu = 'MEVCUT'`)).n, 1, 'sızdırmazlık onayıyla baca MEVCUT');
+  });
+  const kod1 = (await sq1(`select dogrulama_kodu from rapor where durum = 'ONAYLANDI' limit 1`)).dogrulama_kodu;
+  assert.equal((await anonOlarak(d2, () => sq1(`select fn_rapor_dogrula($1) r`, [kod1]))).r.bulundu, true);
+
+  // ikinci çağrı çift kayıt üretmez
+  const once = await sayilar();
+  assert.equal(await kodu(() => olarak(d2, a.yon, () => sq(`select sp_test_verisi_yukle()`))), 'VT015');
+  assert.deepEqual(await sayilar(), once);
+
+  // sıfırlama: yanlış metin / yönetici olmayan reddedilir; doğru metinle iş tabloları boşalır, tanımlar kalır
+  assert.equal(await kodu(() => olarak(d2, a.yon, () => sq(`select sp_tum_verileri_sifirla('tüm verileri sil')`))), 'VT015');
+  assert.equal(await kodu(() => olarak(d2, a.muh, () => sq(`select sp_tum_verileri_sifirla('TÜM VERİLERİ SİL')`))), 'VT006');
+  assert.deepEqual(await sayilar(), once, 'reddedilen sıfırlama hiçbir şey silmez');
+  const s = await olarak(d2, a.yon, async () => (await sq1(`select sp_tum_verileri_sifirla('TÜM VERİLERİ SİL') r`)).r);
+  assert.equal(s.silinen.kontrol, 20);
+  const sonra = await sayilar();
+  for (const k of ['musteri', 'bina', 'baca', 'kontrol', 'rapor']) assert.equal(sonra[k], 0, k);
+  for (const k of ['kullanici', 'ilce', 'madde', 'standart', 'param', 'kisaltma']) assert.equal(sonra[k], once[k], k);
+  assert.equal((await sq1(`select count(*)::int n from rapor_numara_sayaci`)).n, 0, 'rapor numaraları baştan başlar');
+  assert.equal((await sq1(`select count(*)::int n from personel where personel_id in ($1,$2)`, [pMuh, pOnay])).n, 2, 'kullanıcıya bağlı personel kalır');
+  assert.equal((await sq1(`select count(*)::int n from firma where eposta like '%@ornek.test'`)).n, 0, 'test firmaları silinir');
+  const log = await sq(`select tablo_adi, kullanici_id from islem_logu`);
+  assert.equal(log.length, 1); assert.equal(log[0].tablo_adi, 'tum_veriler');
+  assert.equal(String(log[0].kullanici_id), String(await kid(a.yon)));
+  // sıfırlamadan sonra yeniden yüklenebilir
+  const y2 = await olarak(d2, a.yon, async () => (await sq1(`select sp_test_verisi_yukle() r`)).r);
+  assert.equal(y2.kontrol, 20);
+  assert.equal((await sq1(`select min(rapor_no) n from rapor where rapor_tipi = 'RPR001'`)).n.slice(-5), '00001');
+  await d2.close();
+});
+
+test('Reddedilen denemeler (NFR-11, VG-38): sp_hata_kaydet kendi kimliğiyle yazar, yalnız yönetici okur, kimse değiştiremez', async () => {
+  const id = await olarak(db, U.muh, async () => (await q1(`select sp_hata_kaydet('rpc:sp_raporu_onayla','vt006','Bu işlem için yetkiniz yok.', $1::jsonb) as id`,
+    [jsonb({ ayrinti: null, parametreler: '{"p_rapor_id":1}' })])).id);
+  assert.ok(Number(id) > 0);
+  const h = await q1(`select h.*, k.auth_kullanici_id from hata_kaydi h join kullanici k using (kullanici_id) where hata_id = $1`, [id]);
+  assert.equal(h.auth_kullanici_id, U.muh); assert.equal(h.sqlstate, 'VT006'); assert.equal(h.islem, 'rpc:sp_raporu_onayla');
+  assert.equal((await olarak(db, U.muh, () => q(`select * from hata_kaydi`))).length, 0, 'mühendis okuyamaz');
+  assert.ok((await olarak(db, U.yon, () => q(`select * from hata_kaydi`))).length >= 1, 'yönetici okur');
+  assert.equal(await kod(() => olarak(db, U.muh, () => q(`insert into hata_kaydi (kullanici_id, islem, ileti) values (fn_kullanici_id(),'x','y')`))), '42501');
+  assert.equal(await kod(() => q(`update hata_kaydi set ileti='degisti' where hata_id=$1`, [id])), 'VT004');
+  assert.equal(await kod(() => olarak(db, U.bekleyen, () => q(`select sp_hata_kaydet('x','VT001','y',null)`))), 'VT014');
+});
+
+test('VG-33: kısaltma eklenince var olan binaların adres anahtarı yeniden hesaplanır; çakışan bina raporlanır', async () => {
+  const ekle = (sokak, no) => olarak(db, U.buro, async () => (await q1(`insert into bina (ilce_id, mahalle, cadde_sokak, dis_kapi_no) values ($1,'Deneme Mah.',$2,$3) returning bina_id, adres_normalize`, [ID.ilce, sokak, no])));
+  const a = await ekle('Kavak Yolu', '3'), b = await ekle('Kavak Yol', '5'), c = await ekle('Kavak Yolu', '5');
+  assert.equal(a.adres_normalize, 'deneme kavak yolu no 3');
+  assert.equal(await kod(() => olarak(db, U.muh, () => q(`select sp_adres_anahtarlarini_yenile()`))), 'VT006');
+  await olarak(db, U.yon, () => q(`insert into adres_kisaltma (kisaltma, acik_hali) values ('yolu','yol')`));
+  assert.equal((await q1(`select adres_normalize from bina where bina_id=$1`, [a.bina_id])).adres_normalize, 'deneme kavak yol no 3', 'tetikleyici anahtarı yeniledi');
+  const r = await olarak(db, U.yon, async () => (await q1(`select sp_adres_anahtarlarini_yenile() r`)).r);
+  assert.equal(r.guncellenen, 0);
+  assert.ok(r.cakisan.some(x => String(x.bina_id) === String(c.bina_id) && String(x.ayni_anahtarli_bina_id) === String(b.bina_id)), JSON.stringify(r));
+  // kısaltma pasife alınınca anahtar eski hâline döner (silme yok)
+  await olarak(db, U.yon, () => q(`update adres_kisaltma set aktif_mi=false where kisaltma='yolu'`));
+  assert.equal((await q1(`select adres_normalize from bina where bina_id=$1`, [a.bina_id])).adres_normalize, 'deneme kavak yolu no 3');
+});
+
+test('NFR-14: ad/adres sütunları ve görünümleri Türkçe harmanlamayla sıralanır; görünümlerin seçenek ve yetkileri korunur', async () => {
+  const c = await q(`select a.attrelid::regclass::text t, a.attname, co.collname from pg_attribute a join pg_collation co on co.oid = a.attcollation
+                      where (a.attrelid::regclass::text, a.attname) in (('musteri','ad_unvan'),('bina','adres_ham'),('firma','unvan'),('v_bina_ozet','adres_ham'),('v_personel_liste','ad'))`);
+  assert.equal(c.length, 5); assert.ok(c.every(x => x.collname === 'tr_siralama'), JSON.stringify(c));
+  await q(`insert into musteri (ad_unvan, musteri_tipi) values ('Zzsıra Çınar','SAHIS'),('Zzsıra Cem','SAHIS'),('Zzsıra Dilek','SAHIS')`);
+  const s = await olarak(db, U.buro, () => q(`select ad_unvan from musteri where ad_unvan like 'Zzsıra%' order by ad_unvan`));
+  assert.deepEqual(s.map(x => x.ad_unvan), ['Zzsıra Cem', 'Zzsıra Çınar', 'Zzsıra Dilek']);
+  const v = await q(`select relname, reloptions from pg_class where relkind='v' and relnamespace='public'::regnamespace`);
+  assert.ok(v.length >= 7 && v.every(x => (x.reloptions || []).includes('security_invoker=true')), 'görünümler security_invoker kalır');
+  assert.ok((await olarak(db, U.buro, () => q(`select * from v_bina_ozet limit 1`))).length >= 0);
+});

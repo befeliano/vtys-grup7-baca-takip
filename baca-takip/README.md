@@ -44,7 +44,7 @@ tools/er/                şemadan E/R diyagramı üretici (node tools/er/sema.mj
 tools/word_xlsx/         eski Word raporlarını aktarım Excel'ine çeviren Python aracı (Kıvanç; bkz. tools/word_xlsx/README.md)
 tools/rapor/             rapor parçaları: şekiller, ekran görüntüleri, md → docx, Word birleştirme (rapor31.ps1)
 docs/                    E/R diyagramları, rapor bölüm metinleri (md) ve görselleri
-../.github/workflows/yedek.yml  günlük şifreli pg_dump yedeği (NFR-12) + aylık geri yükleme denemesi (NFR-13).
+../.github/workflows/gunluk-yedek.yml, aylik-geri-yukleme.yml  günlük şifreli pg_dump yedeği (NFR-12) ve aylık geri yükleme denemesi (NFR-13).
                          Depo kökü bir üst klasördür (VTYS-Proje); GitHub Actions yalnız kökteki .github/workflows'u okur.
 ```
 
@@ -67,10 +67,10 @@ docs/                    E/R diyagramları, rapor bölüm metinleri (md) ve gör
 6. **E-posta:** `supabase functions deploy eposta-gonder`; `supabase secrets set EPOSTA_SAGLAYICI=brevo BREVO_API_KEY=… GONDEREN_EPOSTA=…`
    (test için `mailtrap` + `MAILTRAP_TOKEN`). Dashboard → Integrations → Cron ile günde bir çağırın.
 7. **Yedek:** GitHub deposuna `SUPABASE_DB_URL` ve `YEDEK_PAROLASI` (uzun, rastgele parola; depo dışında da saklayın) gizli değişkenlerini ekleyin.
-   Depo kökündeki `.github/workflows/yedek.yml` her gün 01:30 UTC'de `pg_dump` (public + auth şemaları) alır, gpg AES256 ile
-   şifreler ve 30 gün saklar. Parola yoksa iş durur; `SUPABASE_DB_URL` yoksa zamanlanmış çalıştırma başarısız olur (test modu yalnız
-   elle çalıştırmada). Her ayın 1'inde (ya da Actions → Yedek → Run workflow → `yedek_ve_geri_yukleme`) yedeği çözüp boş bir
-   PostgreSQL 17'ye geri yükler; pg_restore hatalarını iş özetine yazar, tablo ve rapor sayılarını yedektekilerle karşılaştırır.
+   Depo kökündeki `.github/workflows/gunluk-yedek.yml` her gün 01:30 UTC'de `pg_dump` alır, gpg AES256 ile şifreler ve
+   30 gün saklar (tablo başına kayıt sayımı da şifreli olarak eklenir). Parola yoksa iş durur; `SUPABASE_DB_URL` yoksa geçici bir
+   deneme veri tabanının yedeği alınır (test modu). `aylik-geri-yukleme.yml` her ayın 1'inde (ya da Actions → Run workflow) son
+   başarılı yedeği indirir, çözer, boş bir PostgreSQL 17'ye geri yükler ve sayımları karşılaştırır; son yedek 48 saatten eskiyse hata verir.
    Elle açmak: `gpg --decrypt yedek-….dump.gpg > yedek.dump`.
 
 ## Roller
