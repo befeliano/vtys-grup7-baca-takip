@@ -19,7 +19,7 @@ Tablo: Veri Tabanının Çalıştığı Ortamlar
 | Ortam | Motor | Kullanım |
 |---|---|---|
 | Üretim | Supabase PostgreSQL 17 | Canlı uygulama (adilmuayeneyonetim.com); Google ile giriş, RLS, Storage |
-| Test | PGlite (PostgreSQL 18.6), Node.js içinde, bellekte | `npm test` ile 52 otomatik test |
+| Test | PGlite (PostgreSQL 18.6), Node.js içinde, bellekte | `npm test` ile 69 otomatik test |
 | Demo | PGlite (PostgreSQL 18.6), tarayıcı içinde, IndexedDB'de kalıcı | Giriş gerektirmeyen demo modu (`?demo=`), uçtan uca tarayıcı senaryosu |
 
 Kullanılan eklentiler `extensions` şemasına kurulmuştur: `pg_trgm` (trigram benzerliği ve GIN dizini) ile `unaccent` (aksan sadeleştirme). Supabase'e özgü `auth` şeması ve `anon`/`authenticated` rolleri, test ve demo ortamında küçük bir taklit betiğiyle (`supabase/demo_taklit.sql`) oluşturulmaktadır; böylece RLS kuralları üç ortamda da aynı biçimde sınanabilmektedir.

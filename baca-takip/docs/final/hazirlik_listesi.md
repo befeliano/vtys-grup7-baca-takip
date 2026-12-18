@@ -3,7 +3,7 @@
 Grup 7 · Baca Takip ve Kontrol Sistemi · İlk sürüm 4 Aralık 2026 · **Güncelleme 17 Aralık 2026**
 
 Takvim: **final raporu (`grp_A_7_ReportFinal.pdf`), kod arşivi (`grp_A_7_codes.zip`) ve video
-(`grp_A_7_SunumVideoFinal.mp4`) 20 Aralık 17.00**, **sınıf sunumu 21 / 28 Aralık 2026**.
+(`grp_A_7_SunumVideoFinal.mp4`) 26 Aralık 23.00**, **uygulama sunumu 28 Aralık 2026** (21 Aralık'ta isteğe bağlı ön gösterim; sunum en çok 10 dk).
 
 Sunum biçimi (hocanın kuralı): sınıfta PowerPoint yok, doğrudan ürün gösterilir → `sinif_demosu.md`. Video ayrıdır,
 sunum ağırlıklıdır → `video_senaryosu.md`. Eski `demo_senaryosu.md` ve `sunum_taslagi.md` 4 Aralık durumunu
@@ -50,7 +50,7 @@ Sorumlular öneridir; ekip toplantısında kesinleştirin.
 | H-09 | **SQL Editor'de rol taklidi:** `sinif_demosu.md` §6 SQL 4 (`set local role authenticated` + `request.jwt.claim.sub` / `request.jwt.claims`) canlıda denenir. VT001 dönmeli. `UPDATE 0` dönüyorsa taklit çalışmıyordur: SQL Editor'ün üstündeki rol seçiciyle (authenticated + kullanıcı) denenir. O da olmazsa sınıfta SQL 4 atlanır, kural `npm test`'teki "Bütünlük (0011)" testiyle gösterilir. SQL 3 ve SQL 5 taklit gerektirmez. | Eren | ☐ |
 | H-10 | **Yedek iş akışı:** karar verildi (Kıvanç'ın seti). Sırlar (`SUPABASE_DB_URL`, `YEDEK_PAROLASI`) girilmeyecekse raporda ve sunumda "hazır, çalıştırılmadı" denir. | Kıvanç + Mustafa | ☐ |
 
-### 1.2 Belge ve teslim (20 Aralık 17.00)
+### 1.2 Belge ve teslim (26 Aralık 23.00)
 
 | # | Yapılacak | Sorumlu | Bitti mi? |
 |---|---|---|---|

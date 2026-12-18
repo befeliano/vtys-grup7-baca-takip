@@ -5,7 +5,7 @@ emin değilsen migrasyonlardan say, tahmin etme.
 
 ## Kimlik
 - Ders: Veri Tabanı Yönetim Sistemleri (A şubesi), ESOGÜ Bilgisayar Mühendisliği. Ders öğretmeni: Prof. Dr. Ahmet YAZICI.
-- Grup 7. Teslim adı: `grp_A_7_ReportFinal.pdf` (en çok 10 MB). Teslim: 20.12.2026 17.00. Sunum: 21/28.12.2026.
+- Grup 7. Teslim adı: `grp_A_7_ReportFinal.pdf` (en çok 10 MB). Teslim (ESUZEM): 26.12.2026 23.00. Uygulama sunumu: 28.12.2026 (21.12 ön gösterim isteğe bağlı). Sunum en çok 10 dk.
 - Ekip: 152120201122 Mustafa Erdem SOLMAZ (koordinatör, iş analizi) · 152120231040 Burak Efe ŞAHİN (ön yüz)
   · 152120231065 Eren KARAGÜL (arka yüz, veri tabanı) · 151220222122 Kıvanç Erdem ARSLAN (entegrasyonlar).
 - Paydaş: Adil Muayene Kontrol ve Eğitim Hizmetleri (Adil Baca Kontrol). Proje yetkilisi ve iletişim bilgisi kapakta,
@@ -24,7 +24,7 @@ emin değilsen migrasyonlardan say, tahmin etme.
 | v2.1 | 01.11.2026 | Adım 2, 1. sunum (02.11.2026) | grp_A_7ReqAnalyV2.1.docx, grp_A_7sun1.pdf |
 | v3.0 | 06.11.2026 | Adım 3 (veri tabanı tasarımı) | grp_A_7_GereksimimRapor3.0.docx/pdf |
 | v3.1 | 04.12.2026 | Adım 3 güncelleme (uygulama + gereksinim karşılaştırması) | grp_A_7_GereksimimRapor3.1.docx, grp_A_7_GereksinimRapor3.1.pdf |
-| Final (v4.0) | 20.12.2026 | Adım 4 | grp_A_7_ReportFinal.pdf |
+| Final (v4.0) | 26.12.2026 | Adım 4 | grp_A_7_ReportFinal.pdf |
 
 ## Şema (final, PGlite ile sayıldı 17.12.2026)
 31 tablo · 7 görünüm · 32 ENUM · 44 yabancı anahtar · 61 CHECK · 23 UNIQUE kısıt · 96 dizin ·

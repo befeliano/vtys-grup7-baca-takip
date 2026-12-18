@@ -5,7 +5,9 @@ const pptxgen = require('pptxgenjs');
 const KOK = process.argv[2] || path.join(__dirname, '..', '..', '..');
 const BT = path.join(KOK, 'baca-takip');
 const img = (...p) => path.join(BT, ...p);
-const PUAN = JSON.parse(process.env.PUAN || '[90,98,95,98,95,90,95,85,90,98]');
+const PUAN = JSON.parse(process.env.PUAN || '[10,98,95,98,95,90,95,85,90,98]');
+// rapor sayfaları (grp_A_7_ReportFinal.pdf, gövde sayfa numarası); rapor yeniden üretilince denetlenir
+const SAYFA = JSON.parse(process.env.SAYFA || '{"b1":"1–3","b2":"4–18","b3":"19–32","b4":"33–47","b5":"48–73","b6":"74–103","b64":"94–103","b7":"104–115","b9":"118–120"}');
 
 const THEME = {
   name: 'Baca Takip Lacivert', headFontFace: 'Calibri', bodyFontFace: 'Calibri',
@@ -43,6 +45,14 @@ function icerik(baslik, konusmaci, notlar, bolum) {
   s.addText(konusmaci, { x: 10.6, y: 0.5, w: 2.15, h: 0.45, fontSize: 12, color: 'FFFFFF', fill: { color: NAVY2 }, align: 'center', valign: 'middle', isTextBox: true, objectName: 'Konuşmacı' });
   s.addNotes(notlar); no++;
   return s;
+}
+// hocanın 4.1 başlıklarındaki özdeğerlendirme yüzdesi ve raporda ayrıntının yeri
+function rozet(s, metin) {
+  s.addText(metin, { x: 10.6, y: 1.0, w: 2.15, h: 0.38, fontSize: 11, bold: true, color: TURUNCU, align: 'center', valign: 'middle',
+    line: { color: TURUNCU, width: 1 }, margin: 0, isTextBox: true, objectName: 'Özdeğerlendirme' });
+}
+function kaynak(s, metin) {
+  s.addText('Raporda: ' + metin, { x: 5.6, y: 6.95, w: 5.85, h: 0.35, fontSize: 10, color: GRI, align: 'right', margin: 0, isTextBox: true, objectName: 'Rapor atfı' });
 }
 const kart = (s, x, y, w, h, renk = BUZ) => s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: renk }, line: { color: renk }, objectName: 'Kart' });
 const resim = (s, p, x, y, w, h, kirp) => s.addImage({ path: p, x, y, w, h, sizing: kirp ? { type: 'cover', w, h } : { type: 'contain', w, h }, altText: path.basename(p) });
@@ -93,15 +103,18 @@ pres.addSection({ title: 'Giriş' });
     s.addText(n, { x, y: 1.5, w: 2.3, h: 1.0, fontSize: 54, bold: true, color: C.text2, margin: 0, isTextBox: true });
     s.addText(e, { x, y: 2.5, w: 2.3, h: 0.4, fontSize: 15, color: GRI, margin: 0, isTextBox: true });
   });
-  const surum = [['v1', 'Ekim', 'Gereksinim analizi', '58 FR · 104 VG'], ['v2', 'Kasım', '1. sunum, kısıtlar', '26 kısıt'], ['v3.1', 'Aralık', 'Veri tabanı + uygulama', '31 tablo · 72 FR'], ['v4.0', '20 Aralık', 'Canlı yayın · final', 'adilmuayeneyonetim.com']];
+  const surum = [['v1', 'Ekim', 'Gereksinim analizi', '58 FR · 104 VG'], ['v2', 'Kasım', '1. sunum, kısıtlar', '26 kısıt'], ['v3.1', 'Aralık', 'Veri tabanı + uygulama', '31 tablo · 72 FR'], ['v4.0', '26 Aralık', 'Canlı yayın · final', 'adilmuayeneyonetim.com']];
   s.addShape(pres.shapes.LINE, { x: 1.2, y: 4.15, w: 10.9, h: 0, line: { color: '9AA1AB', width: 2 }, objectName: 'Zaman çizgisi' });
   surum.forEach(([v, t, a, d], i) => {
     const x = 0.6 + i * 3.1;
     s.addShape(pres.shapes.OVAL, { x: x + 0.35, y: 3.9, w: 0.5, h: 0.5, fill: { color: i === 3 ? TURUNCU : NAVY }, line: { color: 'FFFFFF', width: 2 } });
     s.addText(v, { x, y: 4.55, w: 2.9, h: 0.5, fontSize: 22, bold: true, color: C.text2, margin: 0, isTextBox: true });
     s.addText([{ text: t, options: { bold: true, breakLine: true } }, { text: a, options: { breakLine: true } }, { text: d, options: { color: GRI } }],
-      { x, y: 5.05, w: 2.9, h: 1.3, fontSize: 14, color: C.text1, margin: 0, valign: 'top', isTextBox: true });
+      { x, y: 5.05, w: 2.9, h: 1.2, fontSize: 14, color: C.text1, margin: 0, valign: 'top', isTextBox: true });
   });
+  s.addText([{ text: 'Teknolojiler  ', options: { bold: true, color: C.text2 } }, { text: 'PostgreSQL 17 (Supabase) · PL/pgSQL · PGlite · JavaScript PWA · Supabase Auth, Edge Functions, Storage · Hostinger · GitHub' }],
+    { x: 0.6, y: 6.3, w: 12.1, h: 0.4, fontSize: 14, color: C.text1, margin: 0, isTextBox: true, objectName: 'Teknolojiler' });
+  rozet(s, 'Öz. 1 · değişme %' + PUAN[0]); kaynak(s, `Bölüm 1–2, s. ${SAYFA.b1} ve ${SAYFA.b2}`);
 }
 
 // 4 VERİ YAPISI
@@ -109,12 +122,20 @@ pres.addSection({ title: 'Veri tabanı' });
 {
   const s = icerik('Veri yapısı: 32 tablo, kurallar veri tabanında', 'Eren', 'EREN (0:40). Şemamız Supabase üzerinde PostgreSQL 17. Merkezde bina, baca, kontrol ve rapor var; yeni baca için proje, montaj, sızdırmazlık zinciri onceki_kontrol_id ile bağlanıyor. 45 yabancı anahtar, 61 CHECK, 99 dizin, 64 satır düzeyi güvenlik politikası var. Kullanıcı rollerinin hiçbirinde silme yetkisi yok; onaylı kayıt değişmiyor, revizyon açılıyor. Birinci sunumdaki 29 tablodan 32ye çıktık; son eklenen hata_kaydi, reddedilen denemeleri tutuyor.', 'Veri tabanı');
   resim(s, img('docs/final_rapor/img/er_sekil_A.png'), 0.6, 1.45, 8.3, 5.2);
-  const m = [['45', 'yabancı anahtar'], ['99', 'dizin (trigram, kısmi benzersiz)'], ['64', 'RLS politikası, 4 rol'], ['0', 'DELETE yetkisi: onaylı kayıt değişmez']];
+  const m = [['45', 'yabancı anahtar'], ['99', 'dizin (trigram, kısmi benzersiz)'], ['64', 'RLS politikası, 4 rol']];
   m.forEach(([n, e], i) => {
-    kart(s, 9.2, 1.45 + i * 1.32, 3.55, 1.15, BUZ);
-    s.addText(n, { x: 9.4, y: 1.5 + i * 1.32, w: 1.2, h: 1.05, fontSize: 32, bold: true, color: C.text2, valign: 'middle', margin: 0, isTextBox: true });
-    s.addText(e, { x: 10.55, y: 1.5 + i * 1.32, w: 2.1, h: 1.05, fontSize: 14, color: C.text1, valign: 'middle', margin: 0, isTextBox: true });
+    kart(s, 9.2, 1.55 + i * 0.95, 3.55, 0.82, BUZ);
+    s.addText(n, { x: 9.4, y: 1.55 + i * 0.95, w: 1.2, h: 0.82, fontSize: 28, bold: true, color: C.text2, valign: 'middle', margin: 0, isTextBox: true });
+    s.addText(e, { x: 10.55, y: 1.55 + i * 0.95, w: 2.1, h: 0.82, fontSize: 14, color: C.text1, valign: 'middle', margin: 0, isTextBox: true });
   });
+  kart(s, 9.2, 4.45, 3.55, 2.2, NAVY);
+  s.addText([{ text: 'Birinci sunumdan sonra', options: { bold: true, breakLine: true } },
+    { text: '29 → 32 tablo (aktarım, hata kaydı)', options: { bullet: true, breakLine: true } },
+    { text: 'camelCase → snake_case, 32 ENUM', options: { bullet: true, breakLine: true } },
+    { text: 'Parola alanı kaldırıldı (Google girişi)', options: { bullet: true, breakLine: true } },
+    { text: 'Revizyon ve süreç zinciri alanları', options: { bullet: true } }],
+    { x: 9.35, y: 4.55, w: 3.3, h: 2.0, fontSize: 13, color: 'FFFFFF', valign: 'top', paraSpaceAfter: 3, margin: 0, isTextBox: true, objectName: 'Revizyonlar' });
+  rozet(s, 'Öz. 2 · %' + PUAN[1]); kaynak(s, `Bölüm 3, s. ${SAYFA.b3}`);
 }
 
 // 5 KARMAŞIK SORGULAR
@@ -135,6 +156,7 @@ pres.addSection({ title: 'Veri tabanı' });
   s.addText('Aynı adresin farklı yazımı', { x: 0.85, y: 5.3, w: 3.4, h: 1.1, fontSize: 14, color: C.text1, margin: 0, valign: 'top', isTextBox: true });
   s.addText('Mühendis bazında ay, güç aralığına göre çekiş uygunluğu', { x: 4.95, y: 5.3, w: 3.4, h: 1.1, fontSize: 14, color: C.text1, margin: 0, valign: 'top', isTextBox: true });
   s.addText('Olası mükerrer bina ve müşteri çiftleri', { x: 9.05, y: 5.3, w: 3.4, h: 1.1, fontSize: 14, color: C.text1, margin: 0, valign: 'top', isTextBox: true });
+  rozet(s, 'Öz. 3 · %' + PUAN[2]); kaynak(s, `Bölüm 4, s. ${SAYFA.b4}`);
 }
 
 // 6 TETİKLEYİCİ / YORDAM / HATA
@@ -151,6 +173,7 @@ pres.addSection({ title: 'Veri tabanı' });
   s.addText([{ text: 'VT001–VT015', options: { bold: true, color: TURUNCU } }, { text: '  kullanıcı tanımlı hata kodları → arayüzde Türkçe ileti; aktarımda satır başına SAVEPOINT' }],
     { x: 6.5, y: 1.5, w: 6.1, h: 0.95, fontSize: 14, color: C.text1, valign: 'middle', margin: 0, isTextBox: true });
   resim(s, img('docs/final_rapor/img/ekran_hata.png'), 6.3, 2.65, 6.45, 4.0);
+  rozet(s, 'Öz. 4 · %' + PUAN[3]); kaynak(s, `Bölüm 5, s. ${SAYFA.b5}`);
 }
 
 // 7 ARAYÜZ
@@ -163,6 +186,7 @@ pres.addSection({ title: 'Arayüz ve demo' });
     resim(s, img(p), x + 0.1, 1.6, 3.7, 4.4, true);
     s.addText(e, { x, y: 6.2, w: 3.9, h: 0.4, fontSize: 15, bold: true, color: C.text2, margin: 0, isTextBox: true });
   });
+  rozet(s, 'Öz. 5 · %' + PUAN[4]); kaynak(s, `Bölüm 6, s. ${SAYFA.b6}`);
 }
 
 // 8 SAHADA
@@ -205,6 +229,7 @@ pres.addSection({ title: 'Entegrasyon ve sonuç' });
     s.addText(b, { x: x + 0.25, y: y + 0.75, w: 3.4, h: 0.8, fontSize: 15, color: C.text1, margin: 0, valign: 'top', isTextBox: true });
     s.addText(d, { x: x + 0.25, y: y + 1.7, w: 3.4, h: 0.4, fontSize: 13, bold: true, color: son ? GRI : TURUNCU, margin: 0, isTextBox: true });
   });
+  rozet(s, 'Öz. 6 · %' + PUAN[5]); kaynak(s, `Bölüm 7, s. ${SAYFA.b7}`);
 }
 
 // 11 DEVREYE ALMA
@@ -220,12 +245,13 @@ pres.addSection({ title: 'Entegrasyon ve sonuç' });
   });
   s.addText('Kurulum: tek SQL dosyası · Güncelleme: işlem içinde yama · Testler: 69 otomatik test + 29 adımlık uçtan uca senaryo',
     { x: 0.6, y: 5.2, w: 12.1, h: 0.8, fontSize: 16, color: C.text1, margin: 0, isTextBox: true });
+  kaynak(s, `Bölüm 6.4, s. ${SAYFA.b64}`);
 }
 
 // 12 ÖZDEĞERLENDİRME
 {
-  const s = icerik('Özdeğerlendirme', 'Kıvanç', 'KIVANÇ (0:40). Dersin on maddelik özdeğerlendirmesinde kendimize bu puanları verdik. Başlangıç hedeflerimiz yüzde 10 oranında genişledi; veri yapısı, sorgular, tetikleyici ve yordamlar uygulamaya bağlı. Başarım ve eşzamanlılık canlıda ölçülmediği için bunlara 100 vermedik. Eksik bıraktığımız tek entegrasyon SMS, onu teslimden sonra ekleyeceğiz. Firmaya teslim öncesi gerçek saha verisiyle kabul testi ve sunum için koyduğumuz test verisi sıfırlama düğmesinin kaldırılması kalıyor. Dinlediğiniz için teşekkürler.', 'Entegrasyon ve sonuç');
-  const et = ['Amaç-hedef korunması (değişme %10)', 'Veri yapısı', 'Karmaşık sorgular', 'Yordam, tetikleyici, hata', 'Arayüz', 'Diğer entegrasyonlar', 'Tam entegre tamamlanma', 'Alanda kullanılabilirlik', 'Sunum', 'Rapor'];
+  const s = icerik('Özdeğerlendirme', 'Kıvanç', 'KIVANÇ (0:40). Her başlığın yüzdesini kendi slaytında gösterdik; burada hepsi bir arada. Birinci madde bir değişme oranı: başlangıç hedeflerimiz yüzde 10 oranında genişledi. Uygulamayı yüzde 95 tam entegre, alanda yüzde 85 kullanılabilir görüyoruz; veri yapısı, sorgular, tetikleyici ve yordamlar uygulamaya bağlı. Başarım ve eşzamanlılık canlıda ölçülmediği için bunlara 100 vermedik. Eksik bıraktığımız tek entegrasyon SMS, onu teslimden sonra ekleyeceğiz. Firmaya teslim öncesi gerçek saha verisiyle kabul testi ve sunum için koyduğumuz test verisi sıfırlama düğmesinin kaldırılması kalıyor. Dinlediğiniz için teşekkürler.', 'Entegrasyon ve sonuç');
+  const et = ['1. Amaç-hedeflerde değişme', '2. Veri yapısı', '3. Karmaşık sorgular', '4. Yordam, tetikleyici, hata', '5. Arayüz', '6. Diğer entegrasyonlar', '7. Tam entegre tamamlanma', '8. Alanda kullanılabilirlik', '9. Sunum', '10. Rapor'];
   s.addChart(pres.charts.BAR, [{ name: 'Puan', labels: et, values: PUAN }], {
     x: 0.6, y: 1.4, w: 8.2, h: 5.3, barDir: 'bar', catAxisOrientation: 'maxMin', valAxisMaxVal: 100, valAxisMinVal: 0,
     chartColors: [NAVY], showValue: true, dataLabelPosition: 'outEnd', dataLabelColor: '1B2430', dataLabelFontSize: 12, dataLabelFontFace: '+mn-lt',
@@ -237,6 +263,7 @@ pres.addSection({ title: 'Entegrasyon ve sonuç' });
     { text: 'SMS bildirimi', options: { bullet: true, breakLine: true } }, { text: 'Gerçek saha verisiyle kabul testi', options: { bullet: true, breakLine: true } },
     { text: 'Test verisi sıfırlama düğmesinin kaldırılması', options: { bullet: true, breakLine: true } }, { text: 'Canlıda başarım ölçümü', options: { bullet: true } }],
     { x: 9.35, y: 1.6, w: 3.2, h: 4.9, fontSize: 15, color: 'FFFFFF', valign: 'top', paraSpaceAfter: 8, margin: 0, isTextBox: true });
+  rozet(s, `Öz. 7 · %${PUAN[6]} / %${PUAN[7]}`); kaynak(s, `Bölüm 9, s. ${SAYFA.b9}`);
 }
 
 // 13 TEŞEKKÜR

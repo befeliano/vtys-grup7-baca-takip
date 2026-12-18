@@ -1,6 +1,6 @@
 # Final Tanıtım Videosu · Sahne Sahne Senaryo (≤ 10 dk, ≤ 20 MB)
 
-Grup 7 · Baca Takip ve Kontrol Sistemi · Teslim adı: `grp_A_7_SunumVideoFinal.mp4` · Teslim 20.12.2026
+Grup 7 · Baca Takip ve Kontrol Sistemi · Teslim adı: `grp_A_7_SunumVideoFinal.mp4` · Teslim 26.12.2026 23.00
 
 Hocanın kuralı: video sınıftaki gösterimden ayrıdır. Sunum ağırlıklıdır, uygulama görüntüsü de içerebilir; yaklaşık
 10 dakika, en çok 20 MB. Değerlendirme başlıkları sırasıyla sahnelere dağıtıldı: amaç-hedef → veri yapısı ve
