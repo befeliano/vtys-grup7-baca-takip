@@ -1,5 +1,5 @@
 {
- "uretim": "2026-11-29T08:47:07.032Z",
+ "uretim": "2026-12-24T15:21:38.217Z",
  "tablolar": {
   "adres_kisaltma": {
    "ad": "adres_kisaltma",
@@ -1738,6 +1738,88 @@
     }
    ]
   },
+  "hata_kaydi": {
+   "ad": "hata_kaydi",
+   "kolonlar": [
+    {
+     "ad": "hata_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": true,
+     "enum": false,
+     "pk": true,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "kullanici_id",
+     "tip": "bigint",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": true,
+     "tekil": false
+    },
+    {
+     "ad": "islem",
+     "tip": "varchar(120)",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "sqlstate",
+     "tip": "varchar(5)",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "ileti",
+     "tip": "text",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "ayrinti",
+     "tip": "jsonb",
+     "bos": true,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "hata_zamani",
+     "tip": "timestamptz",
+     "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    }
+   ]
+  },
   "il": {
    "ad": "il",
    "kolonlar": [
@@ -2456,6 +2538,17 @@
      "ad": "guncelleme_zamani",
      "tip": "timestamptz",
      "bos": false,
+     "hesaplanan": false,
+     "kimlik": false,
+     "enum": false,
+     "pk": false,
+     "fk": false,
+     "tekil": false
+    },
+    {
+     "ad": "ad_soyad",
+     "tip": "varchar(120)",
+     "bos": true,
      "hesaplanan": false,
      "kimlik": false,
      "enum": false,
@@ -3719,6 +3812,16 @@
    "kolon": "hat_id",
    "ebeveyn": "baca_hatti",
    "hedef_kolon": "hat_id",
+   "zorunlu": true,
+   "tekil": false,
+   "silme": "RESTRICT"
+  },
+  {
+   "ad": "hata_kaydi_kullanici_id_fkey",
+   "cocuk": "hata_kaydi",
+   "kolon": "kullanici_id",
+   "ebeveyn": "kullanici",
+   "hedef_kolon": "kullanici_id",
    "zorunlu": true,
    "tekil": false,
    "silme": "RESTRICT"

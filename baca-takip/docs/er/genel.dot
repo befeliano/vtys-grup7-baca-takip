@@ -8,7 +8,7 @@ subgraph cluster_A { label="Adres, kişi, kurum";
   "firma" [label=<<b>firma</b><br/><font point-size="11">11 sütun</font>>, color="#7B4F7D", fillcolor="#F1E7F1", fontcolor="#7B4F7D"];
   "il" [label=<<b>il</b><br/><font point-size="11">2 sütun</font>>, color="#6F757E", fillcolor="#ECECEA", fontcolor="#6F757E"];
   "ilce" [label=<<b>ilce</b><br/><font point-size="11">3 sütun</font>>, color="#6F757E", fillcolor="#ECECEA", fontcolor="#6F757E"];
-  "kullanici" [label=<<b>kullanici</b><br/><font point-size="11">12 sütun</font>>, color="#7B4F7D", fillcolor="#F1E7F1", fontcolor="#7B4F7D"];
+  "kullanici" [label=<<b>kullanici</b><br/><font point-size="11">13 sütun</font>>, color="#7B4F7D", fillcolor="#F1E7F1", fontcolor="#7B4F7D"];
   "musteri" [label=<<b>musteri</b><br/><font point-size="11">9 sütun</font>>, color="#7B4F7D", fillcolor="#F1E7F1", fontcolor="#7B4F7D"];
   "personel" [label=<<b>personel</b><br/><font point-size="11">14 sütun</font>>, color="#7B4F7D", fillcolor="#F1E7F1", fontcolor="#7B4F7D"];
 }
@@ -39,9 +39,10 @@ subgraph cluster_D { label="Rapor, aktarım, sistem";
   "rapor_numara_sayaci" [label=<<b>rapor_numara_sayaci</b><br/><font point-size="11">3 sütun</font>>, color="#6F757E", fillcolor="#ECECEA", fontcolor="#6F757E"];
   "sistem_parametresi" [label=<<b>sistem_parametresi</b><br/><font point-size="11">5 sütun</font>>, color="#6F757E", fillcolor="#ECECEA", fontcolor="#6F757E"];
 }
-subgraph cluster_E { label="v3.0 eklenenler";
+subgraph cluster_E { label="Bildirim, eşitleme, hata kaydı";
   "eposta_kaydi" [label=<<b>eposta_kaydi</b><br/><font point-size="11">12 sütun</font>>, color="#1E5E5A", fillcolor="#E2EEEB", fontcolor="#1E5E5A"];
   "esitleme_kaydi" [label=<<b>esitleme_kaydi</b><br/><font point-size="11">9 sütun</font>>, color="#1E5E5A", fillcolor="#E2EEEB", fontcolor="#1E5E5A"];
+  "hata_kaydi" [label=<<b>hata_kaydi</b><br/><font point-size="11">7 sütun</font>>, color="#1E5E5A", fillcolor="#E2EEEB", fontcolor="#1E5E5A"];
 }
 "kullanici" -> "aktarim_kaydi" [arrowtail="teetee", arrowhead="crow", color="#3B5A82"];
 "aktarim_kaydi" -> "aktarim_satiri" [arrowtail="teetee", arrowhead="crow", color="#3B5A82"];
@@ -64,6 +65,7 @@ subgraph cluster_E { label="v3.0 eklenenler";
 "kontrol" -> "esitleme_kaydi" [arrowtail="teeodot", arrowhead="crow", color="#1E5E5A", style=dashed];
 "kullanici" -> "esitleme_kaydi" [arrowtail="teetee", arrowhead="crow", color="#1E5E5A"];
 "baca_hatti" -> "hat_direnc_unsuru" [arrowtail="teetee", arrowhead="crow", color="#687A2B"];
+"kullanici" -> "hata_kaydi" [arrowtail="teetee", arrowhead="crow", color="#1E5E5A"];
 "il" -> "ilce" [arrowtail="teetee", arrowhead="crow", color="#6F757E"];
 "kullanici" -> "islem_logu" [arrowtail="teeodot", arrowhead="crow", color="#3B5A82", style=dashed];
 "baca" -> "kontrol" [arrowtail="teetee", arrowhead="crow", color="#C2551F"];

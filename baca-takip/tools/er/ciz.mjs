@@ -30,9 +30,10 @@ const SEKILLER = [
     notlar: [['Değişmez rapor', 'Onayda tüm içerik veri_goruntusu (JSONB) olarak saklanır; onaylı rapor ve kontrolü tetikleyiciyle kilitlenir.'],
              ['Numara', 'rapor_numara_sayaci (tip, yıl) başına kesintisiz sıra: B-PE-2026 00001.'],
              ['Aktarım', 'Her Excel/CSV satırı ayrı alt işlemde (SAVEPOINT) işlenir; hatalı satır diğerlerini bozmaz.']] },
-  { id: 'E', baslik: 'v3.0 ile eklenen tablolar', kolonlar: [['@kullanici', '@kontrol'], ['esitleme_kaydi'], ['eposta_kaydi'], ['@baca', '@personel']],
+  { id: 'E', baslik: 'Bildirim, eşitleme ve hata kaydı tabloları', kolonlar: [['@kullanici', '@kontrol'], ['esitleme_kaydi', 'hata_kaydi'], ['eposta_kaydi'], ['@baca', '@personel']],
     notlar: [['Eşitleme', 'Çevrimdışı taslağın her gönderimi kaydedilir; istemci_kimligi tekil olduğu için tekrar gönderim kopya üretmez.'],
-             ['E-posta', 'Aynı baca, alıcı ve vade için tek kayıt (UNIQUE NULLS NOT DISTINCT); gönderimi Edge Function yapar.']] },
+             ['E-posta', 'Aynı baca, alıcı ve vade için tek kayıt (UNIQUE NULLS NOT DISTINCT); gönderimi Edge Function yapar.'],
+             ['Hata kaydı', 'Geri alınan işlem denemeleri ayrı çağrıyla yazılır; yalnız yönetici okur.']] },
 ];
 const sekilOf = {}; SEKILLER.forEach(s => s.kolonlar.flat().forEach(t => { if (!t.startsWith('@')) sekilOf[t] = s.id; }));
 const eksik = Object.keys(sema.tablolar).filter(t => !sekilOf[t]);
@@ -57,10 +58,10 @@ const aciklama = `<div class="lejant"><span><b class="pk">PK</b> birincil anahta
   <span><i class="g">G</i> hesaplanan sütun</span><span><em>eğik tip</em> = sabit değer kümesi (ENUM)</span><span class="kesik">kesik kutu: başka şekilde ayrıntılı</span>
   <span>uçlar: ─┼ bir (zorunlu) · ─o┼ sıfır ya da bir · ─&lt; çok</span></div>`;
 
-// ---- genel bakış: Graphviz (WASM) yerleşimi; kümeler = şekiller, çizgiler = 44 ilişki ----
+// ---- genel bakış: Graphviz (WASM) yerleşimi; kümeler = şekiller, çizgiler = ilişkiler ----
 const { instance } = await import('@viz-js/viz');
 const viz = await instance();
-const KUME = { A: 'Adres, kişi, kurum', B: 'Baca ve bileşenler', C: 'Kontrol ve ayrıntılar', D: 'Rapor, aktarım, sistem', E: 'v3.0 eklenenler' };
+const KUME = { A: 'Adres, kişi, kurum', B: 'Baca ve bileşenler', C: 'Kontrol ve ayrıntılar', D: 'Rapor, aktarım, sistem', E: 'Bildirim, eşitleme, hata kaydı' };
 let dot = `digraph G { rankdir=LR; bgcolor="transparent"; splines=spline; nodesep=0.28; ranksep=1.1; newrank=true;
   graph [fontname="Onest", fontsize=15, fontcolor="#5E6774", labeljust=l, penwidth=1.2, style="rounded,dashed", color="#D8CFC0"];
   node [shape=box, style="rounded,filled", fontname="Onest", fontsize=15, penwidth=1.6, margin="0.34,0.07", height=0.5];
@@ -81,7 +82,7 @@ dot += '}';
 writeFileSync(join(kok, 'docs/er/genel.dot'), dot);
 const genelSvg = viz.renderString(dot, { format: 'svg' }).replace(/^[\s\S]*?<svg/, '<svg');
 const genelHtml = `<section class="sekil genel" id="sekil-G"><div class="gsvg">${genelSvg}</div>
-  <div class="lejant"><span>31 tablo · ${sema.iliskiler.length} ilişki · kesik çizgi: isteğe bağlı (boş olabilir) yabancı anahtar · uçlar: ─┼┼ bir · ─o┼ sıfır ya da bir · ─&lt; çok · ayrıntılar Şekil A–E'de</span></div></section>`;
+  <div class="lejant"><span>${Object.keys(sema.tablolar).length} tablo · ${sema.iliskiler.length} ilişki · kesik çizgi: isteğe bağlı (boş olabilir) yabancı anahtar · uçlar: ─┼┼ bir · ─o┼ sıfır ya da bir · ─&lt; çok · ayrıntılar Şekil A–E'de</span></div></section>`;
 const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>
 @font-face{font-family:Onest;src:url(${fontYol}/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
 @font-face{font-family:Onest;src:url(${fontYol}/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}

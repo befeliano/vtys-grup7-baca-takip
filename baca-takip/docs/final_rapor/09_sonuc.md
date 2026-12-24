@@ -55,4 +55,4 @@ Gerekçeler:
 * **7. madde:** Yedekleme iş akışı hazırdır ancak çalıştırılmamıştır; SMS teslimden sonraya kalmıştır.
 * **8. madde:** Uygulama canlıda ve çevrimdışı kullanılabilir; firma ile gerçek örneklerle kabul testi henüz yapılmamıştır.
 * **9. madde** sunumdan önce verilen bir tahmindir.
-* **10. madde:** Rapor final durumunu yansıtır; E/R diyagramı 0014 ile eklenen `hata_kaydi` tablosunu içermez.
+* **10. madde:** Rapor ve diyagramlar final şemayı yansıtır; canlı başarım ölçümü ve firma kabul testi yapılmadığı için sonuçları raporda yoktur.

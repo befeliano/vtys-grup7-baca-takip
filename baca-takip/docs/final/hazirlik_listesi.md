@@ -23,7 +23,7 @@ Sorumlular öneridir; ekip toplantısında kesinleştirin.
 | Anonim rapor doğrulama (`fn_rapor_dogrula`), anonim kullanıcının tablo okuyamaması | Canlıda doğrulandı |
 | 17.12 canlı veritabanı yaması (`supabase/guncellemeler/2026-12-17_canli_guncelleme.sql`: 0011 + 0012 + 16–17.12 düzeltmeleri) | SQL Editor'de çalıştırıldı (17.12). **Katalog sayılarıyla doğrulanması gerekiyor → H-02** |
 | Güncel `web/` dosyalarının Hostinger'a yüklenmesi | **Kontrol edilecek → H-01** |
-| `npm test` 52/52, `npm run e2e` 29/29 (PGlite / Edge) | Yapıldı (17.12) |
+| `npm test` 69/69, `npm run e2e` 29/29 (PGlite / Edge) | Yapıldı (17.12) |
 | Brevo ile gerçek e-posta, günlük zamanlama (`guncellemeler/eposta_zamanlama.sql`) | Canlıda çalışıyor (17.12.2026) |
 | Storage'a dosya yükleme | Canlıda denendi (17.12.2026); imzalı PDF bağlama canlıda denenmedi |
 | Word (.docx) doğrudan aktarım | Otomatik testli, **canlıda denenmedi** |
@@ -145,7 +145,7 @@ aralığı. `fn_yaklasan_periyodik`: CTE + `DISTINCT ON` + `make_interval`. `fn_
 çalışıyor. (Burak / Eren)
 
 **3. Hata ayıklamayı nasıl yaptınız?** *(hocanın başlığı)*
-Her kural kendi SQLSTATE koduyla döner (VT001–VT014). İstemci kodu tanıyıp Türkçe ileti gösterir. Adlı CHECK ve UNIQUE
+Her kural kendi SQLSTATE koduyla döner (VT001–VT015). İstemci kodu tanıyıp Türkçe ileti gösterir. Adlı CHECK ve UNIQUE
 kısıtlar da Türkçeye çevrilir. Toplu işlemlerde hata kaybolmaz: aktarımda `aktarim_satiri.hata_mesaji`'na,
 eşitlemede `esitleme_kaydi.mesaj`'a yazılır. 52 otomatik testin her biri beklenen hata kodunu denetler. Testler
 gerçek hatalar da yakaladı: aynı kontrolde ikinci çevrimdışı düzenlemenin kaybolması (17.12'de düzeltildi, her

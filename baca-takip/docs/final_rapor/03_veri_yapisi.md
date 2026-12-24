@@ -4,7 +4,7 @@
 * v3.1'deki Altıncı Bölüm (E/R diyagramı) ile Sekizinci Bölüm'ün tablo, kısıt, dizin, görünüm ve satır düzeyi güvenlik kısımları bu bölümde birleştirilmiş ve final şemaya göre güncellenmiştir.
 * Eklenen: 0011_butunluk.sql ile tek aktif hat dizini (ux_hat_aktif) ve ek dosya türü kısıtı (ck_ek_dosya_tur); 0012_tamamlama.sql ile kullanici.ad_soyad sütunu (Google hesabındaki ad) ve RLS politikalarının sorgu başına bir kez çalışan (select fn_aktif_mi()) biçimine alınması.
 * 17.12.2026'da eklenen: 0014 ile `hata_kaydi` tablosu (reddedilen denemeler), ad/adres sütunlarında ICU `tr_siralama` harmanlaması (Türkçe sıralama), kısaltma değişince adres anahtarını yenileyen tetikleyici; 0016 ile Ankara, Afyonkarahisar, Bilecik ve Kütahya ilçeleri (toplam 78 ilçe).
-* Değişen sayılar (v3.1 → final, 0012 itibarıyla): sütun 305 → 306, dizin 95 → 96; 0013–0016 sonrası sayılar Tablo 3.1'dedir. Tablo (31), görünüm (7), ENUM (32), yabancı anahtar (44) ve RLS politikası (63) sayıları değişmemiştir. Adres–kişi–kurum diyagramı ile genel bakış diyagramı yeni sütunla yeniden üretilmiştir.
+* Değişen sayılar (v3.1 → final, 0012 itibarıyla): sütun 305 → 306, dizin 95 → 96; 0013–0016 sonrası sayılar Tablo 3.1'dedir. Tablo (31), görünüm (7), ENUM (32), yabancı anahtar (44) ve RLS politikası (63) sayıları değişmemiştir. Diyagramlar final şemadan (32 tablo, 45 ilişki) yeniden üretilmiştir.
 * v3.0'a ve birinci sunuma göre: taslak tasarımdaki camelCase adlar snake_case'e, varchar ile tutulan değer kümeleri 32 ENUM tipine çevrilmiş; hesaplanan sütunlar, revizyon ve süreç zinciri alanları ile üç yeni ilişki (41 → 44) eklenmiştir. Tablo sayısı v3.0'dan beri 31'dir.
 ```
 
@@ -46,13 +46,13 @@ Tablo: Veri Tabanı Nesnelerinin Sayıları
 
 v3.1'deki CHECK sayısı, final sayısından 0011'de eklenen `ck_ek_dosya_tur` kısıtı çıkarılarak verilmiştir. Final sütunundaki sayılar 0001–0016 migrasyonlarına göredir. Bunlara sınıf sunumu için eklenen ve şirkete teslimden önce kaldırılacak beş geçici fonksiyon (`sp_test_verisi_yukle`, `sp_tum_verileri_sifirla` ve üç yardımcı `fn_test_…` fonksiyonu) dahildir; kaldırıldıktan sonra fonksiyon sayısı 53, `sp_` yordamı 19 olur.
 
-0014 ile eklenen `hata_kaydi` tablosu (`hata_id`, `kullanici_id`, `islem`, `sqlstate`, `ileti`, `ayrinti` jsonb, `hata_zamani`) hata verip geri alınan işlem denemelerini tutar. Tek yabancı anahtarı `kullanici` tablosunadır; iki dizini (zamana ve kullanıcıya göre), yalnız yöneticinin okuduğu bir RLS politikası ve güncelleme/silmeyi engelleyen `tg_log_degistirilemez` tetikleyicisi vardır. Doğrudan yazma yetkisi yoktur; kayıt yalnız `sp_hata_kaydet` yordamıyla yazılır (Bölüm 5.3.6). E/R diyagramları 0012 itibarıyla üretilmiştir ve bu tabloyu içermez.
+0014 ile eklenen `hata_kaydi` tablosu (`hata_id`, `kullanici_id`, `islem`, `sqlstate`, `ileti`, `ayrinti` jsonb, `hata_zamani`) hata verip geri alınan işlem denemelerini tutar. Tek yabancı anahtarı `kullanici` tablosunadır; iki dizini (zamana ve kullanıcıya göre), yalnız yöneticinin okuduğu bir RLS politikası ve güncelleme/silmeyi engelleyen `tg_log_degistirilemez` tetikleyicisi vardır. Doğrudan yazma yetkisi yoktur; kayıt yalnız `sp_hata_kaydet` yordamıyla yazılır (Bölüm 5.3.6). Tablo Şekil 3.1 ve Şekil 3.6'da yer almaktadır.
 
 ## 3.3 E/R Diyagramları
 
 E/R diyagramları, şema kataloğundan otomatik üretilmiştir (`tools/er/sema.mjs` şemayı JSON'a döker, `tools/er/ciz.mjs` çizer). Her kutu bir tablodur; sütunun yanında veri tipi, eğik yazıyla ENUM tipi gösterilir. Rozetler: **PK** birincil anahtar, **FK** yabancı anahtar, **U** tekil, **N** boş olabilir, **G** hesaplanan sütun. Çizgi uçları kardinaliteyi gösterir: çatal "çok", çift çizgi "bir (zorunlu)", daire ve çizgi "sıfır ya da bir"; kesik çizgi boş olabilen yabancı anahtardır. Başka şekilde ayrıntılandırılan tablolar kesik çerçeveli küçük kutu olarak gösterilmiştir.
 
-Şekil 3.1'de 31 tablonun tamamı ve 44 ilişki tek sayfada, sütun sayılarıyla verilmiştir. Tasarımın merkezinde `kontrol` tablosu bulunur: bir yanda bina–baca–cihaz zinciri, öbür yanda kontrol ayrıntıları (çekiş hesabı, kontrol listesi, sızdırmazlık testi, standart, not, ek dosya) ve rapor yer alır.
+Şekil 3.1'de 32 tablonun tamamı ve 45 ilişki tek sayfada, sütun sayılarıyla verilmiştir. Tasarımın merkezinde `kontrol` tablosu bulunur: bir yanda bina–baca–cihaz zinciri, öbür yanda kontrol ayrıntıları (çekiş hesabı, kontrol listesi, sızdırmazlık testi, standart, not, ek dosya) ve rapor yer alır.
 
 > Şekil 3.1 Final E/R diyagramı: genel bakış (er_sekil_G.png)
 
@@ -66,7 +66,7 @@ E/R diyagramları, şema kataloğundan otomatik üretilmiştir (`tools/er/sema.m
 
 > Şekil 3.5 Rapor, aktarım ve sistem tabloları (sekil_D.png)
 
-> Şekil 3.6 Bildirim ve çevrimdışı eşitleme tabloları (sekil_E.png)
+> Şekil 3.6 Bildirim, çevrimdışı eşitleme ve hata kaydı tabloları (sekil_E.png)
 
 ## 3.4 Tablolar
 

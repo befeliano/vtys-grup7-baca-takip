@@ -1,6 +1,6 @@
 # Final Sınıf Demosu · Canlı Ürün Gösterimi (~10 dk, PowerPoint yok)
 
-Grup 7 · Baca Takip ve Kontrol Sistemi · Sunum 21 / 28 Aralık 2026 · Hazırlanma 17.12.2026
+Grup 7 · Baca Takip ve Kontrol Sistemi · Sunum 28 Aralık 2026 (en çok 10 dk) · Hazırlanma 17.12.2026
 
 Hocanın kuralı: sınıfta slayt yok, doğrudan ürün kullanılır; saklı yordam, fonksiyon, tetikleyici ve gelişmiş
 sorguların her biri için bir kullanım örneği gösterilir. Bu belge o akışı adım adım verir. Eski `demo_senaryosu.md`
@@ -357,7 +357,7 @@ tetikleyicileri ada göre sıralar: önce kilit, sonra denetim, en son günlük.
 - Yordam içindeki hatalar veriyi kaybetmez: `sp_arsiv_satiri_aktar` hatayı `aktarim_satiri.hata_mesaji`'na,
   `sp_taslak_esitle` `esitleme_kaydi.mesaj`'a yazar. Kullanıcı neyin neden reddedildiğini görür.
 - Testlerde her kural beklenen hata koduyla doğrulanır (`supabase/tests/is_kurallari.test.mjs`, ör. "Bütünlük
-  (0011): statü, sonuç ve aynı gün kontrol elle yazılamaz…"). `npm test` 52/52.
+  (0011): statü, sonuç ve aynı gün kontrol elle yazılamaz…"). `npm test` 69/69.
 - Başarım: RLS işlevleri 0012'de `(select fn_aktif_mi())` biçimine alındı (InitPlan, sorgu başına bir kez). Denetim
   ölçümünde filtresiz sayım 13 s'den 1 s'ye indi. Bu ölçüm PGlite'ta yapıldı, canlıda yapılmadı.
 

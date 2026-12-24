@@ -121,7 +121,7 @@ pres.addSection({ title: 'Giriş' });
 pres.addSection({ title: 'Veri tabanı' });
 {
   const s = icerik('Veri yapısı: 32 tablo, kurallar veri tabanında', 'Eren', 'EREN (0:40). Şemamız Supabase üzerinde PostgreSQL 17. Merkezde bina, baca, kontrol ve rapor var; yeni baca için proje, montaj, sızdırmazlık zinciri onceki_kontrol_id ile bağlanıyor. 45 yabancı anahtar, 61 CHECK, 99 dizin, 64 satır düzeyi güvenlik politikası var. Kullanıcı rollerinin hiçbirinde silme yetkisi yok; onaylı kayıt değişmiyor, revizyon açılıyor. Birinci sunumdaki 29 tablodan 32ye çıktık; son eklenen hata_kaydi, reddedilen denemeleri tutuyor.', 'Veri tabanı');
-  resim(s, img('docs/final_rapor/img/er_sekil_A.png'), 0.6, 1.45, 8.3, 5.2);
+  resim(s, img('docs/final_rapor/img/er_sekil_G.png'), 0.6, 1.45, 8.3, 5.2);
   const m = [['45', 'yabancı anahtar'], ['99', 'dizin (trigram, kısmi benzersiz)'], ['64', 'RLS politikası, 4 rol']];
   m.forEach(([n, e], i) => {
     kart(s, 9.2, 1.55 + i * 0.95, 3.55, 0.82, BUZ);
@@ -140,11 +140,11 @@ pres.addSection({ title: 'Veri tabanı' });
 
 // 5 KARMAŞIK SORGULAR
 {
-  const s = icerik('Karmaşık sorgular: ekranların arkasındaki SQL', 'Eren', 'EREN (0:40). Üç karmaşık sorguyu örnek veriyorum. fn_benzer_bina_bul: yeni bina eklerken adresi normalize edip pg_trgm benzerliğiyle aynı binanın farklı yazımlarını bulur. fn_istatistik: CTEler, filtreli toplamalar ve rank pencere fonksiyonuyla istatistik ekranının tüm tablolarını tek JSON olarak döndürür. fn_olasi_mukerrer: tabloyu kendisiyle birleştirip benzer adresli bina çiftlerini ve aynı telefonlu müşterileri listeler. Hepsi satır düzeyi güvenlik altında, kullanıcının rolüne göre çalışıyor.', 'Veri tabanı');
+  const s = icerik('Karmaşık sorgular: ekranların arkasındaki SQL', 'Eren', 'EREN (0:40). Üç karmaşık sorguyu örnek veriyorum. fn_benzer_bina_bul: yeni bina eklerken adresi normalize edip pg_trgm benzerliğiyle aynı binanın farklı yazımlarını bulur; kapı numarası farklıysa benzerliği 0,84te keser, No 5 ile No 15 aynı bina sayılmaz. fn_istatistik: CTEler, filtreli toplamalar ve rank pencere fonksiyonuyla istatistik ekranının tablolarını tek JSON olarak döndürür. fn_olasi_mukerrer: tabloyu kendisiyle birleştirip benzer adresli bina çiftlerini ve aynı telefonlu müşterileri listeler. Hepsi satır düzeyi güvenlik altında, kullanıcının rolüne göre çalışıyor.', 'Veri tabanı');
   const q = [
-    ['fn_benzer_bina_bul', 'Yeni bina ekranı', "similarity(b.adres_anahtari,\n  fn_adres_normalize(p_adres))\n  >= p_esik\norder by benzerlik desc"],
-    ['fn_istatistik', 'İstatistik ekranı', "rank() over (partition by\n  tur, yil order by ud desc)\ncount(*) filter (where\n  sonuc = 'UYGUN_DEGIL')"],
-    ['fn_olasi_mukerrer', 'İstatistik → mükerrer', "from bina a join bina b\n  on a.bina_id < b.bina_id\n and a.ilce_id = b.ilce_id\n and a.adres % b.adres"],
+    ['fn_benzer_bina_bul', 'Yeni bina ekranı', "case when rakamlar farklı\n then least(similarity(\n  b2.adres_normalize,\n  v_anahtar), 0.84)\n else similarity(…) end\nwhere s.skor >= v_uyari"],
+    ['fn_istatistik', 'İstatistik ekranı', "rank() over (\n partition by g.kontrol_turu,\n              g.yil\n order by g.uygun_degil desc)\ncount(*) filter (where\n s.sonuc = 'UD')"],
+    ['fn_olasi_mukerrer', 'İstatistik → mükerrer', "from bina a join bina b\n  on b.ilce_id = a.ilce_id\n and b.bina_id > a.bina_id\n and a.adres_normalize\n   % b.adres_normalize"],
   ];
   q.forEach(([ad, ekran, kod], i) => {
     const x = 0.6 + i * 4.1;
@@ -154,7 +154,7 @@ pres.addSection({ title: 'Veri tabanı' });
     s.addText(kod, { x: x + 0.25, y: 2.8, w: 3.4, h: 2.3, fontSize: 13, fontFace: 'Courier New', color: 'FFFFFF', fill: { color: NAVY }, margin: 8, valign: 'top', isTextBox: true });
   });
   s.addText('Aynı adresin farklı yazımı', { x: 0.85, y: 5.3, w: 3.4, h: 1.1, fontSize: 14, color: C.text1, margin: 0, valign: 'top', isTextBox: true });
-  s.addText('Mühendis bazında ay, güç aralığına göre çekiş uygunluğu', { x: 4.95, y: 5.3, w: 3.4, h: 1.1, fontSize: 14, color: C.text1, margin: 0, valign: 'top', isTextBox: true });
+  s.addText('Kontrol türü ve yıla göre en sık uygunsuz çıkan maddeler', { x: 4.95, y: 5.3, w: 3.4, h: 1.1, fontSize: 14, color: C.text1, margin: 0, valign: 'top', isTextBox: true });
   s.addText('Olası mükerrer bina ve müşteri çiftleri', { x: 9.05, y: 5.3, w: 3.4, h: 1.1, fontSize: 14, color: C.text1, margin: 0, valign: 'top', isTextBox: true });
   rozet(s, 'Öz. 3 · %' + PUAN[2]); kaynak(s, `Bölüm 4, s. ${SAYFA.b4}`);
 }

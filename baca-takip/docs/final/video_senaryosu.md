@@ -1,201 +1,85 @@
-# Final Tanıtım Videosu · Sahne Sahne Senaryo (≤ 10 dk, ≤ 20 MB)
+# Final Tanıtım Videosu · Senaryo (≤ 20 MB)
 
 Grup 7 · Baca Takip ve Kontrol Sistemi · Teslim adı: `grp_A_7_SunumVideoFinal.mp4` · Teslim 26.12.2026 23.00
 
-Hocanın kuralı: video sınıftaki gösterimden ayrıdır. Sunum ağırlıklıdır, uygulama görüntüsü de içerebilir; yaklaşık
-10 dakika, en çok 20 MB. Değerlendirme başlıkları sırasıyla sahnelere dağıtıldı: amaç-hedef → veri yapısı ve
-revizyonlar → karmaşık sorgular → saklı yordam, tetikleyici, hata ayıklama → arayüz → devreye alma ve entegrasyonlar
-→ özdeğerlendirme.
+Video, `grp_A_7_sunumFinal.pptx` slaytlarını izler; metinler slaytların konuşma notlarıyla aynıdır, aynı akış
+28 Aralık'taki sunumda da kullanılır. Toplam **8:00** (MUSTAFA 1:30 · EREN 2:00 · BURAK 2:30 · KIVANÇ 1:50 · HEP BİRLİKTE 0:10). Sınır 10:00.
 
-**Hedef süre 9:20** (sınır 10:00; 40 sn pay). Konuşma süresi: Mustafa ≈ 2:20 · Eren ≈ 2:40 · Burak ≈ 2:10 ·
-Kıvanç ≈ 2:10. Her üye kendi sahnesinde sesiyle (tercihen kamerasıyla, köşede küçük pencere) yer alır.
+## Çekim öncesi
 
-Sayıların kaynağı `docs/final_rapor/00_bilgiler.md`. Videoda başka sayı kullanmayın. Kesin olmayan bir şey için
-"hazır, canlıda denenmedi" deyin.
-
----
-
-## Görsel hazırlığı
-
-- Slaytlar sade: lacivert başlık şeridi, krem/beyaz yazı, 3–4 px köşe yarıçapı (uygulamayla aynı dil). Her slaytta
-  tek ana mesaj ve en çok 4 madde. Okul logosu `okulLogo.png` yalnız kapakta.
-- Hazır görseller: `docs/er/sekil_G.png` (genel E/R), `sekil_C.png` (kontrol), `sekil_D.png` (rapor, aktarım,
-  sistem), `docs/rapor/sekil_yasam.png` (süreç ve durum geçişleri), `docs/rapor/sekil_mimari.png`,
-  `docs/rapor/ekran_*.png`.
-- **Dikkat:** `sekil_mimari.png` 4 Aralık'ta (Cloudflare Pages planlanırken) üretildi. Yayın şimdi Hostinger'da.
-  Görselde Cloudflare yazıyorsa `tools/rapor/sekiller.mjs`'te düzeltip yeniden üretin ya da videoda kullanmayın.
-  E/R şekilleri 29.11'de üretildi. Tablo (31) ve FK (44) sayısı değişmedi, ama 0012'de `kullanici.ad_soyad` eklendi.
-  Güncel olsun diye `node tools/er/sema.mjs && node tools/er/ciz.mjs` ile yeniden üretin.
-- Ekran kayıtları canlı sitede (https://adilmuayeneyonetim.com) yapılır. Canlıda veri yetersizse demo modunda
-  (`?demo=…`) kaydedin, köşede sarı DEMO şeridi görüneceği için bunu sesle de söyleyin. Kayıtta e-posta adresleri,
-  API anahtarları ve Supabase ayar sayfaları görünmemeli.
-- Kayıt aracı: OBS Studio (1280×720 tuval, 30 fps kayıt; sıkıştırma aşağıda) ya da Windows Clipchamp. Ses: kulaklık
-  mikrofonu, sessiz oda. Her sahne ayrı dosya kaydedilir, sonra birleştirilir.
-
----
+- Muayene mühendisi, onay mühendisi ve yönetici hesapları ayrı tarayıcı profillerinde açık olsun.
+- Canlıda sorun çıkarsa demo modu: https://adilmuayeneyonetim.com/?demo=selim.aydin (yönetici), `mehmet.yilmaz`
+  (muayene), `ayse.demir` (onay), `can.kaya` (büro). Bu durumda demo modunda olduğunuzu söyleyin.
+- Kayıt 1280×720; kulaklık mikrofonu. Her sahneyi ayrı dosyaya kaydedip birleştirin.
+- E-posta adresi, anahtar, Supabase ayar sayfası ve gerçek müşteri belgesi görünmesin.
+- Denenmemiş özelliği "çalışıyor" diye anlatmayın: yedek iş akışı ve Word aktarımı canlıda denenmedi.
 
 ## Sahneler
 
-### Sahne 1 · Kapak ve ekip (0:00–0:25, Mustafa)
+### Sahne 1 · 0:00–0:20 · MUSTAFA
 
-- **Ekranda:** kapak slaytı: "Baca Takip ve Kontrol Sistemi · Final" · ESOGÜ Bilgisayar Mühendisliği · VTYS A ·
-  Grup 7 · dört ad ve görevleri · paydaş: Adil Muayene Kontrol ve Eğitim Hizmetleri · okul logosu.
-- **Metin:** "Merhaba, biz Grup 7. Ben Mustafa Erdem Solmaz, koordinatör ve iş analistiyim. Ön yüzü Burak Efe Şahin,
-  veritabanı ve arka yüzü Eren Karagül, entegrasyonları Kıvanç Erdem Arslan geliştirdi. Projemiz, Adil Muayene
-  firması için baca kontrol ve rapor takip sistemi."
+- **Ekranda:** 1. slayt. Slayt tam ekran; konuşanın kamerası köşede küçük olabilir.
+- **Metin:** "Merhaba, biz Grup 7. Adil Muayene firması için baca kontrol süreçlerini tek bir veri tabanında toplayan Baca Takip ve Kontrol Sistemini geliştirdik. Uygulama şu an adilmuayeneyonetim.com adresinde canlı. Sırasıyla ben amaç ve süreci, Eren veri tabanını, Burak arayüzü ve canlı demoyu, Kıvanç entegrasyonları ve özdeğerlendirmeyi anlatacak."
 
-### Sahne 2 · Amaç ve hedef (0:25–1:20, Mustafa)
+### Sahne 2 · 0:20–0:50 · MUSTAFA
 
-- **Ekranda:** solda "önce": Word raporu, aynı adresin dört farklı yazımı, vade takibi yok. Sağda "şimdi": canlı
-  uygulamanın panel görüntüsü (`ekran_panel.png` ya da kayıt). Altta dört rapor tipi: RPR001 proje, RPR002 montaj,
-  RPR003 periyodik, RPR004 sızdırmazlık.
-- **Metin:** "Firma, bacaların proje, montaj, sızdırmazlık ve periyodik kontrol raporlarını Word'de yazıyordu. Aynı
-  bilgi birkaç kez giriliyor, aynı bina farklı yazılıyor, periyodik kontrol vadesi izlenemiyordu. Hedefimiz, verinin
-  bir kez girildiği ve kuralların uygulamada değil veritabanında güvenceye alındığı bir sistemdi: yeni bacada proje,
-  montaj, sızdırmazlık sırası; onaylı raporun değişmezliği; ikinci göz onayı. Amaç proje boyunca değişmedi.
-  Eklenenler Google ile giriş, çevrimdışı çalışma ve geçmiş raporların aktarımı oldu. Uygulama bugün
-  adilmuayeneyonetim.com adresinde, Supabase üzerindeki PostgreSQL 17 veritabanıyla canlıda çalışıyor."
+- **Ekranda:** 2. slayt.
+- **Metin:** "Firma iki iş yapıyor: mevcut bacaların periyodik kontrolü ve yeni bacaların proje, montaj, sızdırmazlık süreci. Önceden her şey Word ve Excel ile yürüyordu: aynı adres her raporda farklı yazıldığı için bir bacanın geçmişi bulunamıyordu, periyodik vadeler elle izleniyordu, rapor numaraları elle veriliyordu. Hedefimiz kuralları uygulamaya değil doğrudan veri tabanına emanet eden, rol tabanlı ve sahada internetsiz de çalışan bir sistem kurmaktı."
 
-### Sahne 3 · Veri yapısı ve revizyonlar (1:20–2:50, Eren)
+### Sahne 3 · 0:50–1:30 · MUSTAFA
 
-- **Ekranda (0:00–0:40):** `sekil_G.png` tam ekran, sonra `sekil_C.png` yakınlaştırma: `kontrol` merkezde;
-  `onceki_kontrol_id` ve `onceki_rapor_id` öz-ilişkileri; `cekis_yuk_degeri` bileşik anahtarı.
-- **Ekranda (0:40–1:30):** sürüm tablosu slaytı:
+- **Ekranda:** 3. slayt.
+- **Metin:** "Projeyi dört ana raporla ilerlettik. Ekimde v1 ile gereksinim analizi, Kasım başında v2 ile ilk sunum, Aralık başında v3.1 ile veri tabanı tasarımı ve çalışan uygulama, şimdi de final v4 ile canlı yayın. Gereksinimler 58 fonksiyoneldan 72ye, veri tabanı gereksinimleri 114e çıktı. Bugün 205 gereksinimin 191i karşılanıyor; kalan 14ü kısmen karşılanıyor ya da canlıda henüz denenmedi."
 
-  | Sürüm | Tarih | Veri yapısı |
-  |---|---|---|
-  | v1.1–v2.1 | Ekim–Kasım | Gereksinim analizi, ilk E/R taslağı: 29 tablo, 36 ilişki |
-  | v3.0 | 06.11 | Veritabanı tasarımı: 31 tablo, 44 yabancı anahtar, `snake_case`, 32 ENUM |
-  | v3.1 | 04.12 | Uygulama: 53 tetikleyici, 20 tetikleyici fonksiyonu, 45 fonksiyon/yordam, 95 dizin |
-  | Final | 17.12 | 59 tetikleyici, 25 tetikleyici fonksiyonu, 58 fonksiyon/yordam (21 `sp_`), 99 dizin, 64 RLS politikası, 61 CHECK |
+### Sahne 4 · 1:30–2:10 · EREN
 
-- **Metin:** "Diyagramı elle çizmedik. Migrasyonları PostgreSQL'e kurup sistem kataloğundan okuyarak ürettik, bu yüzden
-  şema ile şekil aynı. Merkezde kontrol tablosu var. Müşteri binaya değil kontrole bağlı, böylece bina sahibi değişse
-  de eski rapor doğru kalıyor. Kontrol ve rapor kendine bağlı: biri süreç zincirini, öbürü revizyon zincirini tutuyor.
-  Tasarım üçüncü normal formu hedefliyor. Bilinçli tek istisna, onay anında raporun tüm içeriğinin JSONB olarak
-  kopyalanması, çünkü rapor yasal bir belge. Ara sunumdaki 29 tablodan 32 tabloya çıktık. Final döneminde yaptığımız
-  bağımsız kapsam denetiminde bazı kuralların doğrudan SQL ile atlatılabildiğini bulduk. 0011 ve 0012
-  migrasyonlarıyla kapattık: baca statüsü kilidi, kontrol sonucunun elle yazılamaması, aynı gün aynı tür kontrol
-  yasağı, rapor tarih kuralları ve tek aktif hat dizini. Hiçbir tabloda DELETE yok; kayıtlar pasife alınır veya
-  geçersiz kılınır."
+- **Ekranda:** 4. slayt.
+- **Metin:** "Şemamız Supabase üzerinde PostgreSQL 17. Merkezde bina, baca, kontrol ve rapor var; yeni baca için proje, montaj, sızdırmazlık zinciri onceki_kontrol_id ile bağlanıyor. 45 yabancı anahtar, 61 CHECK, 99 dizin, 64 satır düzeyi güvenlik politikası var. Kullanıcı rollerinin hiçbirinde silme yetkisi yok; onaylı kayıt değişmiyor, revizyon açılıyor. Birinci sunumdaki 29 tablodan 32ye çıktık; son eklenen hata_kaydi, reddedilen denemeleri tutuyor."
 
-### Sahne 4 · Karmaşık sorgular (2:50–4:00, Burak)
+### Sahne 5 · 2:10–2:50 · EREN
 
-- **Ekranda (0:00–0:30):** canlı uygulamada İstatistikler ekranının kaydı: "Mühendis bazında aylık kontrol", "Isıl
-  güç ve yakıta göre çekiş uygunluğu", "Kontrol türü ve yıla göre en sık uygunsuz maddeler", "Tamamlanmamış yeni
-  baca süreçleri", "Olası mükerrer binalar".
-- **Ekranda (0:30–1:10):** kod slaytı, `fn_istatistik`'ten (0006/0012) kısaltılmış parça:
-  ```sql
-  select g.*, rank() over (partition by g.kontrol_turu, g.yil
-                           order by g.uygun_degil desc, g.sira_no) sira
-    from (select k.kontrol_turu, extract(year from r.rapor_tarihi)::int yil,
-                 m.sira_no, m.madde_metni, count(*) uygun_degil
-            from r join kontrol k … join kontrol_madde_sonucu s … and s.sonuc = 'UD'
-           group by 1, 2, 3, 4) g
-  ```
-  yanında `fn_benzer_bina_bul` parçası: `similarity(b2.adres_normalize, v_anahtar)`, rakamlar farklıysa
-  `least(…, 0.84)`.
-- **Metin:** "İstatistik ekranındaki her tablo bir veritabanı fonksiyonundan geliyor. Örneğin en sık uygunsuz çıkan
-  maddeleri kontrol türü ve yıl kırılımında, pencere fonksiyonu rank ile her grupta ilk beşe ayırıyoruz. Mühendisin
-  muayene ile onay arasındaki ortalama süresini FILTER'lı ortalamayla, her bacanın son onaylı kontrolünü DISTINCT ON
-  ile buluyoruz. Periyodik takvim bu sorguyla vade hesaplıyor. İkinci örnek benzer bina araması. Adres kısaltmaları
-  açılıp Türkçe karakterler sadeleştiriliyor, pg_trgm benzerliği trigram dizini üzerinden hesaplanıyor. 'No 5' ile
-  'No 15' metin olarak benziyor ama rakamlar farklı olduğu için asla aynı bina sayılmıyor."
+- **Ekranda:** 5. slayt. Slayttan sonra canlı sitede İstatistikler ekranı 5–10 sn gösterilebilir.
+- **Metin:** "Üç karmaşık sorguyu örnek veriyorum. fn_benzer_bina_bul: yeni bina eklerken adresi normalize edip pg_trgm benzerliğiyle aynı binanın farklı yazımlarını bulur; kapı numarası farklıysa benzerliği 0,84te keser, No 5 ile No 15 aynı bina sayılmaz. fn_istatistik: CTEler, filtreli toplamalar ve rank pencere fonksiyonuyla istatistik ekranının tablolarını tek JSON olarak döndürür. fn_olasi_mukerrer: tabloyu kendisiyle birleştirip benzer adresli bina çiftlerini ve aynı telefonlu müşterileri listeler. Hepsi satır düzeyi güvenlik altında, kullanıcının rolüne göre çalışıyor."
 
-### Sahne 5 · Saklı yordamlar, tetikleyiciler, hata ayıklama (4:00–5:10, Eren)
+### Sahne 6 · 2:50–3:30 · EREN
 
-- **Ekranda (0:00–0:25):** `sekil_yasam.png`: yeni baca proje → montaj → sızdırmazlık → mevcut; rapor taslak →
-  onaylandı → geçersiz.
-- **Ekranda (0:25–0:55):** Supabase SQL Editor kaydı: yeni bacaya periyodik kontrol ekleme denemesi → `VT001`;
-  onaylı raporu güncelleme denemesi → `VT004` (`sinif_demosu.md` SQL 3 ve SQL 5).
-- **Ekranda (0:55–1:10):** terminalde `npm test` çıktısının sonu: 52/52.
-- **Metin:** "İş kuralları 59 tetikleyici ve 21 saklı yordamda. Çok tabloya yazan her işlem tek bir yordam, yani tek
-  transaction. Örneğin sp_kontrol_kaydet kontrolü ve bütün ayrıntılarını birlikte yazıyor, sp_raporu_onayla ikinci
-  göz kuralını denetleyip raporun değişmez kopyasını alıyor. Rapor numarası tek bir INSERT ON CONFLICT RETURNING
-  ifadesiyle veriliyor, eşzamanlı onayda bile çakışmıyor. Tetikleyiciler ada göre sırayla çalışıyor: önce kilit,
-  sonra denetim, en son işlem günlüğü. Ekranda gördüğünüz gibi arayüzü atlayıp doğrudan SQL yazsak da kural
-  çalışıyor. Hata ayıklamayı kendi hata kodlarımızla yaptık: VT001'den VT014'e kadar her kural kendi koduyla dönüyor,
-  arayüz bunu Türkçe iletiye çeviriyor. Geçmiş rapor aktarımında her satır kendi savepoint'inde çalışıyor; hatalı
-  satır yalnız kendini geri alıyor ve hata iletisi satırın yanına yazılıyor. Her kural otomatik testlerde beklenen
-  hata koduyla doğrulanıyor. 69 testin hepsi geçiyor, testler tarayıcı içi PostgreSQL olan PGlite üzerinde
-  koşuyor."
+- **Ekranda:** 6. slayt. Slayttan sonra canlı sitede Veri tabanı nesneleri → sp_raporu_onayla satırına tıklanıp kodu gösterilebilir (yönetici hesabı).
+- **Metin:** "Bir kontrolün hayatı boyunca hangi nesnelerin çalıştığını gösteriyorum. Kontrol açılırken tg_kontrol_denetim süreç sırasını denetler; yeni bacaya periyodik kontrol açmaya çalışırsanız VT001 hatası gelir ve arayüz bunu Türkçe gösterir, sağdaki ekran bu. Kaydederken sp_kontrol_kaydet sürüm denetimi yapar ve ayrıntı değişikliklerini günlüğe yazar. sp_rapor_olustur rapor numarasını üretir, sp_raporu_onayla ikinci mühendisi zorunlu kılar, onaydan sonra kilit tetikleyicisi raporu değiştirilemez yapar. Bütün nesneleri uygulamadaki Veri tabanı nesneleri ekranında kodlarıyla gösterebiliyoruz."
 
-### Sahne 6 · Arayüz (5:10–6:10, Burak)
+### Sahne 7 · 3:30–4:10 · BURAK
 
-- **Ekranda:** canlı uygulama kaydı (hızlandırılmış kesitler): lacivert sol menü ve rol bazlı menü → kontrol formu
-  sekmeleri (Genel, Kontrol listesi, Çekiş hesabı, Özet ve rapor) → U.D. seçip açıklamasız kaydetme ve Türkçe hata →
-  rapor önizleme ve QR → telefon görünümü (360 px, `ekran_mobil_liste.png`) → çevrimdışı: Network Offline → Kaydet →
-  "Bağlantı yok…" → Online → rozet sıfırlanır.
-- **Metin:** "Arayüz çerçevesiz, düz JavaScript'le yazılmış bir PWA; yirmiden fazla ekranı var ve telefona da kurulabiliyor. Menü
-  role göre değişiyor, ama asıl yetki veritabanındaki satır düzeyi güvenlik politikalarında. Kontrol formunda sonuç
-  hiçbir yerde elle seçilmiyor: maddelerden, çekiş değerlerinden ve test ölçümünden türetiliyor. Uygun değil
-  işaretlenen madde açıklamasız kaydedilirse veritabanındaki CHECK kısıtı reddediyor, kullanıcı Türkçe bir ileti
-  görüyor. Sahada bağlantı yoksa kayıt cihazda saklanıyor, bağlantı gelince otomatik eşitleniyor. Aynı kayıt iki kez
-  gönderilse de kopya oluşmuyor; başka cihazda değiştiyse üzerine yazılmıyor, çakışma ekranı açılıyor. Demo
-  modunda uçtan uca 29 adımlık bir tarayıcı senaryosuyla da test ettik."
+- **Ekranda:** 7. slayt.
+- **Metin:** "Arayüz çerçevesiz JavaScript ile yazılmış bir PWA; telefon ve masaüstünde çalışıyor. Dört rol var: yönetici, muayene mühendisi, onay mühendisi ve büro; menü role göre değişiyor. Muayene mühendisi 20 maddelik kontrol listesini U, U.D., N.U. olarak doldurur, çekiş hesabını girer, sistem sonucu kendisi hesaplar. Onay mühendisi raporu onaylayınca QR kodlu A4 rapor oluşur."
 
-### Sahne 7 · Devreye alma ve entegrasyonlar (6:10–8:20, Kıvanç)
+### Sahne 8 · 4:10–4:40 · BURAK
 
-- **Ekranda (0:00–0:35):** mimari slaytı (Hostinger → PWA; Supabase: PostgreSQL 17, Auth, PostgREST, Storage, Edge
-  Function; Google OAuth; Brevo/Mailtrap; GitHub Actions). Tarayıcıda alan adı ve kilit simgesi.
-- **Ekranda (0:35–1:05):** kayıt: InPrivate pencerede Google ile giriş → "Onay bekleniyor" → yönetici sekmesinde
-  Kullanıcılar → Onayla → yenile → panel. (E-posta adreslerini bulanıklaştırın.)
-- **Ekranda (1:05–1:40):** kayıt: Geçmiş rapor aktarımı (uydurma örnek dosya) → başarılı / elle eşleştirme / hatalı
-  satırlar. Rapor sayfasında JSON ve XML, listede Excel ve CSV indirme. InPrivate'te QR doğrulama sayfası.
-- **Ekranda (1:40–2:10):** dürüst durum slaytı, iki sütun: **Canlıda çalışıyor:** alan adı ve yayın, Google girişi ve
-  onay akışı, anonim rapor doğrulama, dışa aktarım, Brevo ile e-posta ve günlük
-  zamanlama, Storage'a dosya yükleme. **Hazır, canlıda denenmedi:** Word (.docx) aktarımı, şifreli yedek iş akışı. **Yok:** SMS/GSM.
-- **Metin:** "Uygulamayı Hostinger'daki alan adımızda yayımladık. Veritabanı Supabase'in Avrupa bölgesinde. İstemci
-  veritabanına doğrudan değil, kullanıcının kimlik jetonuyla bağlanıyor. Giriş yalnız Google ile ve bu akış canlıda
-  çalışıyor. İlk kez giren kişi 'onay bekleniyor' ekranında kalıyor, yönetici rol verene kadar tek satır veri
-  göremiyor. Veri alışverişi için firmanın eski raporlarını Word, Excel veya CSV olarak doğrudan aktarım ekranından alıyoruz;
-  Windows-1254 kodlu CSV de okunuyor. Dışa aktarımda listeler Excel ve CSV, tek rapor
-  JSON ve XML olarak iniyor. Her raporun QR kodu var; giriş yapmadan doğrulanıyor ve kişisel veri göstermiyor.
-  Periyodik vade hatırlatması her sabah 09.00'da çalışan zamanlanmış görevle e-posta olarak gidiyor. SMS'i
-  uygulama tesliminden sonra ekleyeceğiz. Yedekleme iş akışları da yazıldı, gizli
-  anahtarlar tanımlanmadığı için ilk gerçek yedek henüz alınmadı."
+- **Ekranda:** 8. slayt. Slayt yeterli; istenirse tarayıcıda ağ kapatılıp Kaydet’e basılan 5 sn’lik kayıt eklenir.
+- **Metin:** "Bodrumda, çatıda internet olmayabiliyor. Bağlantı kopunca üstte uyarı şeridi çıkıyor, kayıt cihazda IndexedDB içinde taslak olarak saklanıyor; bağlantı gelince sp_taslak_esitle ile sunucuya yazılıyor. Aynı kaydı başkası değiştirdiyse çakışma olarak gösteriliyor, veri kaybolmuyor. Final döneminde aynı kontrolde ikinci çevrimdışı düzenlemenin kaybolduğu bir hatayı bulup düzelttik ve testini ekledik."
 
-### Sahne 8 · Özdeğerlendirme ve kapanış (8:20–9:20, Mustafa; son cümle dört kişi)
+### Sahne 9 · 4:40–6:00 · BURAK
 
-- **Ekranda:** özdeğerlendirme tablosu (`docs/final_rapor/09_sonuc.md` §9.4), sonra adam-saat özeti (565 adam-saat:
-  Burak 152, Eren 153, Mustafa 130, Kıvanç 130), son karede dört kişi ve "Teşekkürler".
+- **Ekranda:** 9. slayt. Uygulama kaydı (tek çekim olması gerekmez, sahneler ayrı kaydedilip birleştirilir). E-posta adresleri görünmemeli.
+- **Metin:** "Ekranı uygulamaya geçiriyorum. 1) Google ile giriş; ilk kez giren kullanıcı onay bekler, yönetici Kullanıcılar ekranından onaylar. 2) Yeni bina eklerken Emek Mahallesi Lale Sokağı 14 yazınca sistem Lale Sk. No:14 kaydını benzer bina olarak gösteriyor. 3) Kontrol listesini dolduruyorum, Boş olanları U yap, kaydet; rapor oluştur, onay mühendisiyle onayla. Aynı kişi onaylamaya çalışırsa hata verir. 4) Raporun QR kodu herkese açık doğrulama sayfasını açıyor. Yedek plan: ?demo=selim.aydin ile giriş gerektirmeyen demo modu."
 
-  | Başlık | % |
-  |---|---|
-  | Amaç-hedeflerde değişme | 10 |
-  | Veri yapısının isterleri karşılaması | 95 |
-  | Karmaşık sorgular | 95 |
-  | Saklı yordam, hata ayıklama, tetikleyici | 95 |
-  | Arayüz | 90 |
-  | Diğer entegrasyonlar | 80 |
-  | Tam entegre tamamlanma | 90 |
-  | Alanda kullanılabilirlik | 80 |
+### Sahne 10 · 6:00–6:40 · KIVANÇ
 
-  (Tablo rapordaki son hâliyle aynı olmalı; rapor değişirse burası da değişir.)
-- **Metin:** "Kendimizi şöyle değerlendiriyoruz: veri yapısı, sorgular ve veritabanı kuralları istenenleri büyük
-  ölçüde karşılıyor. Entegrasyonlarda puanımız daha düşük, çünkü SMS yok.
-  Alanda kullanım için firmayla gerçek örneklerle kabul testi yapmamız gerekiyor. Toplam 565 adam-saat çalıştık,
-  bunun yaklaşık yarısı analiz ve veritabanı tasarımıydı. Dinlediğiniz için teşekkür ederiz." (Dört kişi sırayla
-  adını söyler.)
+- **Ekranda:** 10. slayt. Slayt; istenirse Excel dışa aktarma ve rapordan JSON indirme 5’er sn.
+- **Metin:** "Google ile giriş Supabase Auth üzerinden çalışıyor; parola saklamıyoruz, ilk girişte kullanıcı onay bekliyor. Vadesi yaklaşan bacalar için e-posta hatırlatması Edge Function ve Brevo ile canlıda gönderiliyor. Bütün listeler Excel ve CSV olarak, raporlar JSON ve XML olarak dışa aktarılıyor. Firmanın eski raporları Excel, CSV ve doğrudan Word dosyası olarak içe aktarılıyor. SMS entegrasyonunu uygulama tesliminden sonraki sürüme bıraktık."
 
----
+### Sahne 11 · 6:40–7:10 · KIVANÇ
 
-## Süre ve denge özeti
+- **Ekranda:** 11. slayt.
+- **Metin:** "Uygulama dosyaları Hostinger üzerinde adilmuayeneyonetim.com alan adında; veri tabanı, kimlik doğrulama, dosya deposu ve e-posta fonksiyonu Supabase üzerinde. Kurulum tek bir SQL dosyasıyla, sonraki değişiklikler güncelleme yamalarıyla yapılıyor. Kod GitHubda; şifreli günlük yedek ve aylık geri yükleme iş akışları hazır, henüz çalıştırılmadı."
 
-| Sahne | Başlık | Süre | Konuşan |
-|---|---|---|---|
-| 1 | Kapak | 0:25 | Mustafa |
-| 2 | Amaç-hedef | 0:55 | Mustafa |
-| 3 | Veri yapısı ve revizyonlar | 1:30 | Eren |
-| 4 | Karmaşık sorgular | 1:10 | Burak |
-| 5 | SP, tetikleyici, hata ayıklama | 1:10 | Eren |
-| 6 | Arayüz | 1:00 | Burak |
-| 7 | Devreye alma ve entegrasyonlar | 2:10 | Kıvanç |
-| 8 | Özdeğerlendirme | 1:00 | Mustafa |
-| | **Toplam** | **9:20** | Mustafa 2:20 · Eren 2:40 · Burak 2:10 · Kıvanç 2:10 |
+### Sahne 12 · 7:10–7:50 · KIVANÇ
 
-Metinler yavaş okunursa her sahne yaklaşık 10 sn uzar. Toplam 10:00'ı geçerse önce sahne 7'deki aktarım kesiti
-kısaltılır.
+- **Ekranda:** 12. slayt.
+- **Metin:** "Her başlığın yüzdesini kendi slaytında gösterdik; burada hepsi bir arada. Birinci madde bir değişme oranı: başlangıç hedeflerimiz yüzde 10 oranında genişledi. Uygulamayı yüzde 95 tam entegre, alanda yüzde 85 kullanılabilir görüyoruz; veri yapısı, sorgular, tetikleyici ve yordamlar uygulamaya bağlı. Başarım ve eşzamanlılık canlıda ölçülmediği için bunlara 100 vermedik. Eksik bıraktığımız tek entegrasyon SMS, onu teslimden sonra ekleyeceğiz. Firmaya teslim öncesi gerçek saha verisiyle kabul testi ve sunum için koyduğumuz test verisi sıfırlama düğmesinin kaldırılması kalıyor. Dinlediğiniz için teşekkürler."
+
+### Sahne 13 · 7:50–8:00 · HEP BİRLİKTE
+
+- **Ekranda:** 13. slayt.
+- **Metin:** "Teşekkür ederiz."
 
 ---
 

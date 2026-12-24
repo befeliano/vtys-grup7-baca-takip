@@ -154,7 +154,9 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
     <span class="ad ">olusturma_zamani</span><span class="tip ">timestamptz</span>
     <span class="bayrak"></span></div><div class="sat" data-k="guncelleme_zamani"><span class="rozet"></span>
     <span class="ad ">guncelleme_zamani</span><span class="tip ">timestamptz</span>
-    <span class="bayrak"></span></div></div></div>
+    <span class="bayrak"></span></div><div class="sat" data-k="ad_soyad"><span class="rozet"></span>
+    <span class="ad ">ad_soyad</span><span class="tip ">varchar(120)</span>
+    <span class="bayrak"><i class="n">N</i></span></div></div></div>
   <div class="kol notlar"><div class="not"><b>Adres tekilliği</b><p>bina: (ilce_id, adres_normalize) tekildir. adres_normalize, kısaltmaları açılmış sade adrestir; tetikleyici üretir.</p></div><div class="not"><b>Benzerlik</b><p>pg_trgm GIN dizini ile benzer bina aranır (≥ 0,85 aynı, 0,60–0,85 uyarı).</p></div><div class="not"><b>Kullanıcı onayı</b><p>Google ile ilk giriş BEKLIYOR açılır; AKTIF için personel ve rol zorunludur. onaylayan_id: onaylayan yönetici.</p></div></div></div><svg class="cizgi"></svg><div class="lejant"><span><b class="pk">PK</b> birincil anahtar</span><span><b class="fk">FK</b> yabancı anahtar</span><span><i class="u">U</i> tekil</span><span><i class="n">N</i> boş olabilir</span>
   <span><i class="g">G</i> hesaplanan sütun</span><span><em>eğik tip</em> = sabit değer kümesi (ENUM)</span><span class="kesik">kesik kutu: başka şekilde ayrıntılı</span>
   <span>uçlar: ─┼ bir (zorunlu) · ─o┼ sıfır ya da bir · ─&lt; çok</span></div></section><section class="sekil" id="sekil-B"><div class="izgara"><div class="kol"><div class="kutu taslak" data-t="bina" data-kopya="0" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">bina<small>Şekil A</small></div></div><div class="kutu taslak" data-t="firma" data-kopya="1" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">firma<small>Şekil A</small></div></div><div class="kutu taslak" data-t="personel" data-kopya="2" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">personel<small>Şekil A</small></div></div></div><div class="kol"><div class="kutu" data-t="baca" style="--r:#687A2B;--s:#EDF0DD"><div class="bas">baca</div><div class="sat" data-k="baca_id"><span class="rozet"><b class="pk">PK</b></span>
@@ -616,6 +618,20 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
     <span class="ad ">istemci_zamani</span><span class="tip ">timestamptz</span>
     <span class="bayrak"></span></div><div class="sat" data-k="sunucu_zamani"><span class="rozet"></span>
     <span class="ad ">sunucu_zamani</span><span class="tip ">timestamptz</span>
+    <span class="bayrak"></span></div></div><div class="kutu" data-t="hata_kaydi" style="--r:#1E5E5A;--s:#E2EEEB"><div class="bas">hata_kaydi</div><div class="sat" data-k="hata_id"><span class="rozet"><b class="pk">PK</b></span>
+    <span class="ad kalin">hata_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="kullanici_id"><span class="rozet"><b class="fk">FK</b></span>
+    <span class="ad ">kullanici_id</span><span class="tip ">bigint</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="islem"><span class="rozet"></span>
+    <span class="ad ">islem</span><span class="tip ">varchar(120)</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="sqlstate"><span class="rozet"></span>
+    <span class="ad ">sqlstate</span><span class="tip ">varchar(5)</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="ileti"><span class="rozet"></span>
+    <span class="ad ">ileti</span><span class="tip ">text</span>
+    <span class="bayrak"></span></div><div class="sat" data-k="ayrinti"><span class="rozet"></span>
+    <span class="ad ">ayrinti</span><span class="tip ">jsonb</span>
+    <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="hata_zamani"><span class="rozet"></span>
+    <span class="ad ">hata_zamani</span><span class="tip ">timestamptz</span>
     <span class="bayrak"></span></div></div></div><div class="kol"><div class="kutu" data-t="eposta_kaydi" style="--r:#1E5E5A;--s:#E2EEEB"><div class="bas">eposta_kaydi</div><div class="sat" data-k="eposta_id"><span class="rozet"><b class="pk">PK</b></span>
     <span class="ad kalin">eposta_id</span><span class="tip ">bigint</span>
     <span class="bayrak"></span></div><div class="sat" data-k="baca_id"><span class="rozet"><b class="fk">FK</b></span>
@@ -641,21 +657,21 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
     <span class="bayrak"><i class="n">N</i></span></div><div class="sat" data-k="olusturma_zamani"><span class="rozet"></span>
     <span class="ad ">olusturma_zamani</span><span class="tip ">timestamptz</span>
     <span class="bayrak"></span></div></div></div><div class="kol"><div class="kutu taslak" data-t="baca" data-kopya="0" style="--r:#687A2B;--s:#EDF0DD"><div class="bas">baca<small>Şekil B</small></div></div><div class="kutu taslak" data-t="personel" data-kopya="1" style="--r:#7B4F7D;--s:#F1E7F1"><div class="bas">personel<small>Şekil A</small></div></div></div>
-  <div class="kol notlar"><div class="not"><b>Eşitleme</b><p>Çevrimdışı taslağın her gönderimi kaydedilir; istemci_kimligi tekil olduğu için tekrar gönderim kopya üretmez.</p></div><div class="not"><b>E-posta</b><p>Aynı baca, alıcı ve vade için tek kayıt (UNIQUE NULLS NOT DISTINCT); gönderimi Edge Function yapar.</p></div></div></div><svg class="cizgi"></svg><div class="lejant"><span><b class="pk">PK</b> birincil anahtar</span><span><b class="fk">FK</b> yabancı anahtar</span><span><i class="u">U</i> tekil</span><span><i class="n">N</i> boş olabilir</span>
+  <div class="kol notlar"><div class="not"><b>Eşitleme</b><p>Çevrimdışı taslağın her gönderimi kaydedilir; istemci_kimligi tekil olduğu için tekrar gönderim kopya üretmez.</p></div><div class="not"><b>E-posta</b><p>Aynı baca, alıcı ve vade için tek kayıt (UNIQUE NULLS NOT DISTINCT); gönderimi Edge Function yapar.</p></div><div class="not"><b>Hata kaydı</b><p>Geri alınan işlem denemeleri ayrı çağrıyla yazılır; yalnız yönetici okur.</p></div></div></div><svg class="cizgi"></svg><div class="lejant"><span><b class="pk">PK</b> birincil anahtar</span><span><b class="fk">FK</b> yabancı anahtar</span><span><i class="u">U</i> tekil</span><span><i class="n">N</i> boş olabilir</span>
   <span><i class="g">G</i> hesaplanan sütun</span><span><em>eğik tip</em> = sabit değer kümesi (ENUM)</span><span class="kesik">kesik kutu: başka şekilde ayrıntılı</span>
-  <span>uçlar: ─┼ bir (zorunlu) · ─o┼ sıfır ya da bir · ─&lt; çok</span></div></section><section class="sekil genel" id="sekil-G"><div class="gsvg"><svg width="1516pt" height="780pt"
- viewBox="0.00 0.00 1516.00 780.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 776)">
+  <span>uçlar: ─┼ bir (zorunlu) · ─o┼ sıfır ya da bir · ─&lt; çok</span></div></section><section class="sekil genel" id="sekil-G"><div class="gsvg"><svg width="1516pt" height="836pt"
+ viewBox="0.00 0.00 1516.00 836.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 832)">
 <title>G</title>
 <g id="clust1" class="cluster">
 <title>cluster_A</title>
-<path fill="none" stroke="#d8cfc0" stroke-width="1.2" stroke-dasharray="5,2" d="M42.08,-294C42.08,-294 734.1,-294 734.1,-294 740.1,-294 746.1,-300 746.1,-306 746.1,-306 746.1,-434 746.1,-434 746.1,-440 740.1,-446 734.1,-446 734.1,-446 42.08,-446 42.08,-446 36.08,-446 30.08,-440 30.08,-434 30.08,-434 30.08,-306 30.08,-306 30.08,-300 36.08,-294 42.08,-294"/>
-<text xml:space="preserve" text-anchor="middle" x="94.74" y="-428.5" font-family="Onest" font-size="15.00" fill="#5e6774">Adres, kişi, kurum</text>
+<path fill="none" stroke="#d8cfc0" stroke-width="1.2" stroke-dasharray="5,2" d="M42.08,-350C42.08,-350 734.1,-350 734.1,-350 740.1,-350 746.1,-356 746.1,-362 746.1,-362 746.1,-490 746.1,-490 746.1,-496 740.1,-502 734.1,-502 734.1,-502 42.08,-502 42.08,-502 36.08,-502 30.08,-496 30.08,-490 30.08,-490 30.08,-362 30.08,-362 30.08,-356 36.08,-350 42.08,-350"/>
+<text xml:space="preserve" text-anchor="middle" x="94.74" y="-484.5" font-family="Onest" font-size="15.00" fill="#5e6774">Adres, kişi, kurum</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_B</title>
-<path fill="none" stroke="#d8cfc0" stroke-width="1.2" stroke-dasharray="5,2" d="M646.42,-630C646.42,-630 1235.06,-630 1235.06,-630 1241.06,-630 1247.06,-636 1247.06,-642 1247.06,-642 1247.06,-752 1247.06,-752 1247.06,-758 1241.06,-764 1235.06,-764 1235.06,-764 646.42,-764 646.42,-764 640.42,-764 634.42,-758 634.42,-752 634.42,-752 634.42,-642 634.42,-642 634.42,-636 640.42,-630 646.42,-630"/>
-<text xml:space="preserve" text-anchor="middle" x="698.22" y="-746.5" font-family="Onest" font-size="15.00" fill="#5e6774">Baca ve bileşenler</text>
+<path fill="none" stroke="#d8cfc0" stroke-width="1.2" stroke-dasharray="5,2" d="M646.42,-686C646.42,-686 1235.06,-686 1235.06,-686 1241.06,-686 1247.06,-692 1247.06,-698 1247.06,-698 1247.06,-808 1247.06,-808 1247.06,-814 1241.06,-820 1235.06,-820 1235.06,-820 646.42,-820 646.42,-820 640.42,-820 634.42,-814 634.42,-808 634.42,-808 634.42,-698 634.42,-698 634.42,-692 640.42,-686 646.42,-686"/>
+<text xml:space="preserve" text-anchor="middle" x="698.22" y="-802.5" font-family="Onest" font-size="15.00" fill="#5e6774">Baca ve bileşenler</text>
 </g>
 <g id="clust3" class="cluster">
 <title>cluster_C</title>
@@ -669,39 +685,39 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 </g>
 <g id="clust5" class="cluster">
 <title>cluster_E</title>
-<path fill="none" stroke="#d8cfc0" stroke-width="1.2" stroke-dasharray="5,2" d="M833.18,-544C833.18,-544 1221.29,-544 1221.29,-544 1227.29,-544 1233.29,-550 1233.29,-556 1233.29,-556 1233.29,-610 1233.29,-610 1233.29,-616 1227.29,-622 1221.29,-622 1221.29,-622 833.18,-622 833.18,-622 827.18,-622 821.18,-616 821.18,-610 821.18,-610 821.18,-556 821.18,-556 821.18,-550 827.18,-544 833.18,-544"/>
-<text xml:space="preserve" text-anchor="middle" x="875.41" y="-604.5" font-family="Onest" font-size="15.00" fill="#5e6774">v3.0 eklenenler</text>
+<path fill="none" stroke="#d8cfc0" stroke-width="1.2" stroke-dasharray="5,2" d="M833.18,-544C833.18,-544 1221.29,-544 1221.29,-544 1227.29,-544 1233.29,-550 1233.29,-556 1233.29,-556 1233.29,-666 1233.29,-666 1233.29,-672 1227.29,-678 1221.29,-678 1221.29,-678 833.18,-678 833.18,-678 827.18,-678 821.18,-672 821.18,-666 821.18,-666 821.18,-556 821.18,-556 821.18,-550 827.18,-544 833.18,-544"/>
+<text xml:space="preserve" text-anchor="middle" x="920.62" y="-660.5" font-family="Onest" font-size="15.00" fill="#5e6774">Bildirim, eşitleme, hata kaydı</text>
 </g>
 <!-- adres_kisaltma -->
 <g id="node1" class="node">
 <title>adres_kisaltma</title>
-<path fill="#ececea" stroke="#6f757e" stroke-width="1.6" d="M172.54,-338.04C172.54,-338.04 50.08,-338.04 50.08,-338.04 44.08,-338.04 38.08,-332.04 38.08,-326.04 38.08,-326.04 38.08,-313.96 38.08,-313.96 38.08,-307.96 44.08,-301.96 50.08,-301.96 50.08,-301.96 172.54,-301.96 172.54,-301.96 178.54,-301.96 184.54,-307.96 184.54,-313.96 184.54,-313.96 184.54,-326.04 184.54,-326.04 184.54,-332.04 178.54,-338.04 172.54,-338.04"/>
-<text xml:space="preserve" text-anchor="start" x="62.56" y="-320.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#6f757e">adres_kisaltma</text>
-<text xml:space="preserve" text-anchor="start" x="95.27" y="-309.1" font-family="Onest" font-size="11.00" fill="#6f757e">4 sütun</text>
+<path fill="#ececea" stroke="#6f757e" stroke-width="1.6" d="M172.54,-394.04C172.54,-394.04 50.08,-394.04 50.08,-394.04 44.08,-394.04 38.08,-388.04 38.08,-382.04 38.08,-382.04 38.08,-369.96 38.08,-369.96 38.08,-363.96 44.08,-357.96 50.08,-357.96 50.08,-357.96 172.54,-357.96 172.54,-357.96 178.54,-357.96 184.54,-363.96 184.54,-369.96 184.54,-369.96 184.54,-382.04 184.54,-382.04 184.54,-388.04 178.54,-394.04 172.54,-394.04"/>
+<text xml:space="preserve" text-anchor="start" x="62.56" y="-376.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#6f757e">adres_kisaltma</text>
+<text xml:space="preserve" text-anchor="start" x="95.27" y="-365.1" font-family="Onest" font-size="11.00" fill="#6f757e">4 sütun</text>
 </g>
 <!-- bina -->
 <g id="node2" class="node">
 <title>bina</title>
-<path fill="#f1e7f1" stroke="#7b4f7d" stroke-width="1.6" d="M534,-356.04C534,-356.04 471.45,-356.04 471.45,-356.04 465.45,-356.04 459.45,-350.04 459.45,-344.04 459.45,-344.04 459.45,-331.96 459.45,-331.96 459.45,-325.96 465.45,-319.96 471.45,-319.96 471.45,-319.96 534,-319.96 534,-319.96 540,-319.96 546,-325.96 546,-331.96 546,-331.96 546,-344.04 546,-344.04 546,-350.04 540,-356.04 534,-356.04"/>
-<text xml:space="preserve" text-anchor="start" x="488.55" y="-338.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#7b4f7d">bina</text>
-<text xml:space="preserve" text-anchor="start" x="483.93" y="-327.1" font-family="Onest" font-size="11.00" fill="#7b4f7d">13 sütun</text>
+<path fill="#f1e7f1" stroke="#7b4f7d" stroke-width="1.6" d="M534,-412.04C534,-412.04 471.45,-412.04 471.45,-412.04 465.45,-412.04 459.45,-406.04 459.45,-400.04 459.45,-400.04 459.45,-387.96 459.45,-387.96 459.45,-381.96 465.45,-375.96 471.45,-375.96 471.45,-375.96 534,-375.96 534,-375.96 540,-375.96 546,-381.96 546,-387.96 546,-387.96 546,-400.04 546,-400.04 546,-406.04 540,-412.04 534,-412.04"/>
+<text xml:space="preserve" text-anchor="start" x="488.55" y="-394.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#7b4f7d">bina</text>
+<text xml:space="preserve" text-anchor="start" x="483.93" y="-383.1" font-family="Onest" font-size="11.00" fill="#7b4f7d">13 sütun</text>
 </g>
 <!-- baca -->
 <g id="node9" class="node">
 <title>baca</title>
-<path fill="#edf0dd" stroke="#687a2b" stroke-width="1.6" d="M716.97,-674.04C716.97,-674.04 654.42,-674.04 654.42,-674.04 648.42,-674.04 642.42,-668.04 642.42,-662.04 642.42,-662.04 642.42,-649.96 642.42,-649.96 642.42,-643.96 648.42,-637.96 654.42,-637.96 654.42,-637.96 716.97,-637.96 716.97,-637.96 722.97,-637.96 728.97,-643.96 728.97,-649.96 728.97,-649.96 728.97,-662.04 728.97,-662.04 728.97,-668.04 722.97,-674.04 716.97,-674.04"/>
-<text xml:space="preserve" text-anchor="start" x="670.69" y="-656.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#687a2b">baca</text>
-<text xml:space="preserve" text-anchor="start" x="666.9" y="-645.1" font-family="Onest" font-size="11.00" fill="#687a2b">17 sütun</text>
+<path fill="#edf0dd" stroke="#687a2b" stroke-width="1.6" d="M716.97,-730.04C716.97,-730.04 654.42,-730.04 654.42,-730.04 648.42,-730.04 642.42,-724.04 642.42,-718.04 642.42,-718.04 642.42,-705.96 642.42,-705.96 642.42,-699.96 648.42,-693.96 654.42,-693.96 654.42,-693.96 716.97,-693.96 716.97,-693.96 722.97,-693.96 728.97,-699.96 728.97,-705.96 728.97,-705.96 728.97,-718.04 728.97,-718.04 728.97,-724.04 722.97,-730.04 716.97,-730.04"/>
+<text xml:space="preserve" text-anchor="start" x="670.69" y="-712.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#687a2b">baca</text>
+<text xml:space="preserve" text-anchor="start" x="666.9" y="-701.1" font-family="Onest" font-size="11.00" fill="#687a2b">17 sütun</text>
 </g>
 <!-- bina&#45;&gt;baca -->
 <g id="edge5" class="edge">
 <title>bina&#45;&gt;baca</title>
-<path fill="none" stroke="#687a2b" stroke-width="1.3" d="M508.48,-364.44C519.96,-421.15 554.33,-555.69 633.29,-634 633.94,-634.65 634.62,-635.28 635.32,-635.9"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="503.17,-358.21 511.02,-356.66 511.33,-358.23 503.48,-359.78 503.17,-358.21"/>
-<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="506.95,-356.65 507.72,-360.58"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="503.95,-362.13 511.8,-360.59 512.1,-362.16 504.26,-363.7 503.95,-362.13"/>
-<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="507.72,-360.58 508.49,-364.5"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="635.31,-635.89 639.53,-643.58 638.85,-638.56 641.35,-640.44 641.35,-640.44 641.35,-640.44 638.85,-638.56 643.86,-637.82 635.31,-635.89"/>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" d="M508.48,-420.44C519.96,-477.15 554.33,-611.69 633.29,-690 633.94,-690.65 634.62,-691.28 635.32,-691.9"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="503.17,-414.21 511.02,-412.66 511.33,-414.23 503.48,-415.78 503.17,-414.21"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="506.95,-412.65 507.72,-416.58"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="503.95,-418.13 511.8,-416.59 512.1,-418.16 504.26,-419.7 503.95,-418.13"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="507.72,-416.58 508.49,-420.5"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="635.31,-691.89 639.53,-699.58 638.85,-694.56 641.35,-696.44 641.35,-696.44 641.35,-696.44 638.85,-694.56 643.86,-693.82 635.31,-691.89"/>
 </g>
 <!-- aktarim_satiri -->
 <g id="node22" class="node">
@@ -713,69 +729,69 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 <!-- bina&#45;&gt;aktarim_satiri -->
 <g id="edge3" class="edge">
 <title>bina&#45;&gt;aktarim_satiri</title>
-<path fill="none" stroke="#3b5a82" stroke-width="1.3" stroke-dasharray="5,2" d="M556.95,-315.07C637.56,-280.43 783.92,-217.95 809.1,-210 880.81,-187.37 911.74,-215.55 974.41,-174 1025.18,-140.34 1003.7,-97.2 1053.41,-62 1059.85,-57.44 1067.03,-53.61 1074.48,-50.41"/>
-<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="548.82,-322.92 545.66,-315.57 547.13,-314.93 550.29,-322.28 548.82,-322.92"/>
-<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="546.51,-319.56 550.18,-317.98"/>
-<ellipse fill="none" stroke="#3b5a82" stroke-width="1.3" cx="553.72" cy="-316.46" rx="3.2" ry="3.2"/>
+<path fill="none" stroke="#3b5a82" stroke-width="1.3" stroke-dasharray="5,2" d="M556.8,-370.42C673.55,-306.41 688.39,-259.67 809.1,-210 878.64,-181.39 911.74,-215.55 974.41,-174 1025.18,-140.34 1003.7,-97.2 1053.41,-62 1059.85,-57.44 1067.03,-53.61 1074.48,-50.41"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="549.31,-379 545.51,-371.95 546.92,-371.2 550.72,-378.24 549.31,-379"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="546.7,-375.86 550.23,-373.96"/>
+<ellipse fill="none" stroke="#3b5a82" stroke-width="1.3" cx="553.62" cy="-372.13" rx="3.2" ry="3.2"/>
 <polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="1074.18,-50.53 1082.94,-50.92 1078.3,-48.89 1081.21,-47.73 1081.21,-47.73 1081.21,-47.73 1078.3,-48.89 1080.28,-44.23 1074.18,-50.53"/>
 </g>
 <!-- firma -->
 <g id="node3" class="node">
 <title>firma</title>
-<path fill="#f1e7f1" stroke="#7b4f7d" stroke-width="1.6" d="M360.16,-412.04C360.16,-412.04 297.62,-412.04 297.62,-412.04 291.62,-412.04 285.62,-406.04 285.62,-400.04 285.62,-400.04 285.62,-387.96 285.62,-387.96 285.62,-381.96 291.62,-375.96 297.62,-375.96 297.62,-375.96 360.16,-375.96 360.16,-375.96 366.16,-375.96 372.16,-381.96 372.16,-387.96 372.16,-387.96 372.16,-400.04 372.16,-400.04 372.16,-406.04 366.16,-412.04 360.16,-412.04"/>
-<text xml:space="preserve" text-anchor="start" x="310.98" y="-394.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#7b4f7d">firma</text>
-<text xml:space="preserve" text-anchor="start" x="310.1" y="-383.1" font-family="Onest" font-size="11.00" fill="#7b4f7d">11 sütun</text>
+<path fill="#f1e7f1" stroke="#7b4f7d" stroke-width="1.6" d="M360.16,-468.04C360.16,-468.04 297.62,-468.04 297.62,-468.04 291.62,-468.04 285.62,-462.04 285.62,-456.04 285.62,-456.04 285.62,-443.96 285.62,-443.96 285.62,-437.96 291.62,-431.96 297.62,-431.96 297.62,-431.96 360.16,-431.96 360.16,-431.96 366.16,-431.96 372.16,-437.96 372.16,-443.96 372.16,-443.96 372.16,-456.04 372.16,-456.04 372.16,-462.04 366.16,-468.04 360.16,-468.04"/>
+<text xml:space="preserve" text-anchor="start" x="310.98" y="-450.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#7b4f7d">firma</text>
+<text xml:space="preserve" text-anchor="start" x="310.1" y="-439.1" font-family="Onest" font-size="11.00" fill="#7b4f7d">11 sütun</text>
 </g>
 <!-- personel -->
 <g id="node8" class="node">
 <title>personel</title>
-<path fill="#f1e7f1" stroke="#7b4f7d" stroke-width="1.6" d="M542.29,-412.04C542.29,-412.04 463.16,-412.04 463.16,-412.04 457.16,-412.04 451.16,-406.04 451.16,-400.04 451.16,-400.04 451.16,-387.96 451.16,-387.96 451.16,-381.96 457.16,-375.96 463.16,-375.96 463.16,-375.96 542.29,-375.96 542.29,-375.96 548.29,-375.96 554.29,-381.96 554.29,-387.96 554.29,-387.96 554.29,-400.04 554.29,-400.04 554.29,-406.04 548.29,-412.04 542.29,-412.04"/>
-<text xml:space="preserve" text-anchor="start" x="475.64" y="-394.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#7b4f7d">personel</text>
-<text xml:space="preserve" text-anchor="start" x="483.93" y="-383.1" font-family="Onest" font-size="11.00" fill="#7b4f7d">14 sütun</text>
+<path fill="#f1e7f1" stroke="#7b4f7d" stroke-width="1.6" d="M542.29,-468.04C542.29,-468.04 463.16,-468.04 463.16,-468.04 457.16,-468.04 451.16,-462.04 451.16,-456.04 451.16,-456.04 451.16,-443.96 451.16,-443.96 451.16,-437.96 457.16,-431.96 463.16,-431.96 463.16,-431.96 542.29,-431.96 542.29,-431.96 548.29,-431.96 554.29,-437.96 554.29,-443.96 554.29,-443.96 554.29,-456.04 554.29,-456.04 554.29,-462.04 548.29,-468.04 542.29,-468.04"/>
+<text xml:space="preserve" text-anchor="start" x="475.64" y="-450.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#7b4f7d">personel</text>
+<text xml:space="preserve" text-anchor="start" x="483.93" y="-439.1" font-family="Onest" font-size="11.00" fill="#7b4f7d">14 sütun</text>
 </g>
 <!-- firma&#45;&gt;personel -->
-<g id="edge39" class="edge">
+<g id="edge40" class="edge">
 <title>firma&#45;&gt;personel</title>
-<path fill="none" stroke="#7b4f7d" stroke-width="1.3" d="M380.73,-394C399.99,-394 422.08,-394 442.07,-394"/>
-<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="373.61,-398 373.61,-390 375.21,-390 375.21,-398 373.61,-398"/>
-<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="372.81,-394 376.81,-394"/>
-<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="377.61,-398 377.61,-390 379.21,-390 379.21,-398 377.61,-398"/>
-<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="376.81,-394 380.81,-394"/>
-<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="442.06,-394 450.06,-397.6 446.49,-394 449.62,-394 449.62,-394 449.62,-394 446.49,-394 450.06,-390.4 442.06,-394"/>
+<path fill="none" stroke="#7b4f7d" stroke-width="1.3" d="M380.73,-450C399.99,-450 422.08,-450 442.07,-450"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="373.61,-454 373.61,-446 375.21,-446 375.21,-454 373.61,-454"/>
+<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="372.81,-450 376.81,-450"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="377.61,-454 377.61,-446 379.21,-446 379.21,-454 377.61,-454"/>
+<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="376.81,-450 380.81,-450"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="442.06,-450 450.06,-453.6 446.49,-450 449.62,-450 449.62,-450 449.62,-450 446.49,-450 450.06,-446.4 442.06,-450"/>
 </g>
 <!-- firma&#45;&gt;baca -->
 <g id="edge6" class="edge">
 <title>firma&#45;&gt;baca</title>
-<path fill="none" stroke="#687a2b" stroke-width="1.3" stroke-dasharray="5,2" d="M345.61,-422.96C364.93,-460.64 401.36,-525.52 451.16,-564 505.6,-606.06 583.28,-627.58 633.84,-640.25"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="337.19,-415.16 344.33,-411.55 345.05,-412.98 337.91,-416.59 337.19,-415.16"/>
-<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="340.4,-412.64 342.2,-416.21"/>
-<ellipse fill="none" stroke="#687a2b" stroke-width="1.3" cx="343.94" cy="-419.65" rx="3.2" ry="3.2"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="633.84,-640.25 640.73,-645.67 638.14,-641.32 641.18,-642.08 641.18,-642.08 641.18,-642.08 638.14,-641.32 642.47,-638.69 633.84,-640.25"/>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" stroke-dasharray="5,2" d="M345.61,-478.96C364.93,-516.64 401.36,-581.52 451.16,-620 505.6,-662.06 583.28,-683.58 633.84,-696.25"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="337.19,-471.16 344.33,-467.55 345.05,-468.98 337.91,-472.59 337.19,-471.16"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="340.4,-468.64 342.2,-472.21"/>
+<ellipse fill="none" stroke="#687a2b" stroke-width="1.3" cx="343.94" cy="-475.65" rx="3.2" ry="3.2"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="633.84,-696.25 640.73,-701.67 638.14,-697.32 641.18,-698.08 641.18,-698.08 641.18,-698.08 638.14,-697.32 642.47,-694.69 633.84,-696.25"/>
 </g>
 <!-- firma&#45;&gt;baca -->
 <g id="edge7" class="edge">
 <title>firma&#45;&gt;baca</title>
-<path fill="none" stroke="#687a2b" stroke-width="1.3" stroke-dasharray="5,2" d="M339.69,-423.56C356.81,-465.54 395.7,-541.15 451.16,-584 505.6,-626.06 583.28,-647.58 633.84,-655.36"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="332.01,-414.87 339.46,-411.96 340.04,-413.45 332.59,-416.36 332.01,-414.87"/>
-<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="335.44,-412.67 336.9,-416.39"/>
-<ellipse fill="none" stroke="#687a2b" stroke-width="1.3" cx="338.3" cy="-419.98" rx="3.2" ry="3.2"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="633.67,-655.34 641.08,-660.03 638.06,-655.96 641.16,-656.41 641.16,-656.41 641.16,-656.41 638.06,-655.96 642.1,-652.91 633.67,-655.34"/>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" stroke-dasharray="5,2" d="M339.69,-479.56C356.81,-521.54 395.7,-597.15 451.16,-640 505.6,-682.06 583.28,-703.58 633.84,-711.36"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="332.01,-470.87 339.46,-467.96 340.04,-469.45 332.59,-472.36 332.01,-470.87"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="335.44,-468.67 336.9,-472.39"/>
+<ellipse fill="none" stroke="#687a2b" stroke-width="1.3" cx="338.3" cy="-475.98" rx="3.2" ry="3.2"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="633.67,-711.34 641.08,-716.03 638.06,-711.96 641.16,-712.41 641.16,-712.41 641.16,-712.41 638.06,-711.96 642.1,-708.91 633.67,-711.34"/>
 </g>
 <!-- baca_hatti -->
 <g id="node10" class="node">
 <title>baca_hatti</title>
-<path fill="#edf0dd" stroke="#687a2b" stroke-width="1.6" d="M941.99,-730.04C941.99,-730.04 849.53,-730.04 849.53,-730.04 843.53,-730.04 837.53,-724.04 837.53,-718.04 837.53,-718.04 837.53,-705.96 837.53,-705.96 837.53,-699.96 843.53,-693.96 849.53,-693.96 849.53,-693.96 941.99,-693.96 941.99,-693.96 947.99,-693.96 953.99,-699.96 953.99,-705.96 953.99,-705.96 953.99,-718.04 953.99,-718.04 953.99,-724.04 947.99,-730.04 941.99,-730.04"/>
-<text xml:space="preserve" text-anchor="start" x="862.01" y="-712.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#687a2b">baca_hatti</text>
-<text xml:space="preserve" text-anchor="start" x="876.96" y="-701.1" font-family="Onest" font-size="11.00" fill="#687a2b">16 sütun</text>
+<path fill="#edf0dd" stroke="#687a2b" stroke-width="1.6" d="M941.99,-786.04C941.99,-786.04 849.53,-786.04 849.53,-786.04 843.53,-786.04 837.53,-780.04 837.53,-774.04 837.53,-774.04 837.53,-761.96 837.53,-761.96 837.53,-755.96 843.53,-749.96 849.53,-749.96 849.53,-749.96 941.99,-749.96 941.99,-749.96 947.99,-749.96 953.99,-755.96 953.99,-761.96 953.99,-761.96 953.99,-774.04 953.99,-774.04 953.99,-780.04 947.99,-786.04 941.99,-786.04"/>
+<text xml:space="preserve" text-anchor="start" x="862.01" y="-768.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#687a2b">baca_hatti</text>
+<text xml:space="preserve" text-anchor="start" x="876.96" y="-757.1" font-family="Onest" font-size="11.00" fill="#687a2b">16 sütun</text>
 </g>
 <!-- firma&#45;&gt;baca_hatti -->
 <g id="edge11" class="edge">
 <title>firma&#45;&gt;baca_hatti</title>
-<path fill="none" stroke="#687a2b" stroke-width="1.3" stroke-dasharray="5,2" d="M331.84,-423.87C337.7,-486.13 360.82,-629.3 451.16,-693 563.68,-772.34 735.12,-750.22 828.5,-729.59"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="326.97,-413.67 334.94,-413 335.08,-414.59 327.11,-415.27 326.97,-413.67"/>
-<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="330.89,-412.54 331.23,-416.52"/>
-<ellipse fill="none" stroke="#687a2b" stroke-width="1.3" cx="331.55" cy="-420.36" rx="3.2" ry="3.2"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="828.51,-729.59 837.1,-731.34 832.83,-728.61 835.89,-727.92 835.89,-727.92 835.89,-727.92 832.83,-728.61 835.52,-724.32 828.51,-729.59"/>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" stroke-dasharray="5,2" d="M331.84,-479.87C337.7,-542.13 360.82,-685.3 451.16,-749 563.68,-828.34 735.12,-806.22 828.5,-785.59"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="326.97,-469.67 334.94,-469 335.08,-470.59 327.11,-471.27 326.97,-469.67"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="330.89,-468.54 331.23,-472.52"/>
+<ellipse fill="none" stroke="#687a2b" stroke-width="1.3" cx="331.55" cy="-476.36" rx="3.2" ry="3.2"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="828.51,-785.59 837.1,-787.34 832.83,-784.61 835.89,-783.92 835.89,-783.92 835.89,-783.92 832.83,-784.61 835.52,-780.32 828.51,-785.59"/>
 </g>
 <!-- kontrol -->
 <g id="node15" class="node">
@@ -785,72 +801,72 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 <text xml:space="preserve" text-anchor="start" x="876.96" y="-309.1" font-family="Onest" font-size="11.00" fill="#c2551f">20 sütun</text>
 </g>
 <!-- firma&#45;&gt;kontrol -->
-<g id="edge29" class="edge">
+<g id="edge30" class="edge">
 <title>firma&#45;&gt;kontrol</title>
-<path fill="none" stroke="#c2551f" stroke-width="1.3" stroke-dasharray="5,2" d="M345.15,-422.9C364.65,-456.35 401.87,-509.7 451.16,-532 570.59,-586.04 638.21,-606.45 746.1,-532 811.05,-487.18 757.05,-425.31 809.1,-366 817.5,-356.43 828.4,-348.5 839.58,-342.08"/>
-<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="336.36,-415.47 343.33,-411.54 344.11,-412.93 337.15,-416.86 336.36,-415.47"/>
-<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="339.45,-412.81 341.42,-416.29"/>
-<ellipse fill="none" stroke="#c2551f" stroke-width="1.3" cx="343.31" cy="-419.64" rx="3.2" ry="3.2"/>
-<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="839.54,-342.1 848.29,-341.45 843.43,-339.99 846.18,-338.49 846.18,-338.49 846.18,-338.49 843.43,-339.99 844.85,-335.12 839.54,-342.1"/>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" stroke-dasharray="5,2" d="M345.15,-478.9C364.65,-512.35 401.87,-565.7 451.16,-588 570.59,-642.04 641.52,-667.03 746.1,-588 827.93,-526.16 744.83,-445.93 809.1,-366 817.17,-355.96 828.04,-347.83 839.32,-341.34"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="336.36,-471.47 343.33,-467.54 344.11,-468.93 337.15,-472.86 336.36,-471.47"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="339.45,-468.81 341.42,-472.29"/>
+<ellipse fill="none" stroke="#c2551f" stroke-width="1.3" cx="343.31" cy="-475.64" rx="3.2" ry="3.2"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="839.34,-341.33 848.09,-340.69 843.25,-339.22 846,-337.73 846,-337.73 846,-337.73 843.25,-339.22 844.67,-334.36 839.34,-341.33"/>
 </g>
 <!-- il -->
 <g id="node4" class="node">
 <title>il</title>
-<path fill="#ececea" stroke="#6f757e" stroke-width="1.6" d="M139.83,-394.04C139.83,-394.04 82.79,-394.04 82.79,-394.04 76.79,-394.04 70.79,-388.04 70.79,-382.04 70.79,-382.04 70.79,-369.96 70.79,-369.96 70.79,-363.96 76.79,-357.96 82.79,-357.96 82.79,-357.96 139.83,-357.96 139.83,-357.96 145.83,-357.96 151.83,-363.96 151.83,-369.96 151.83,-369.96 151.83,-382.04 151.83,-382.04 151.83,-388.04 145.83,-394.04 139.83,-394.04"/>
-<text xml:space="preserve" text-anchor="start" x="107.14" y="-376.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#6f757e">il</text>
-<text xml:space="preserve" text-anchor="start" x="95.27" y="-365.1" font-family="Onest" font-size="11.00" fill="#6f757e">2 sütun</text>
+<path fill="#ececea" stroke="#6f757e" stroke-width="1.6" d="M139.83,-450.04C139.83,-450.04 82.79,-450.04 82.79,-450.04 76.79,-450.04 70.79,-444.04 70.79,-438.04 70.79,-438.04 70.79,-425.96 70.79,-425.96 70.79,-419.96 76.79,-413.96 82.79,-413.96 82.79,-413.96 139.83,-413.96 139.83,-413.96 145.83,-413.96 151.83,-419.96 151.83,-425.96 151.83,-425.96 151.83,-438.04 151.83,-438.04 151.83,-444.04 145.83,-450.04 139.83,-450.04"/>
+<text xml:space="preserve" text-anchor="start" x="107.14" y="-432.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#6f757e">il</text>
+<text xml:space="preserve" text-anchor="start" x="95.27" y="-421.1" font-family="Onest" font-size="11.00" fill="#6f757e">2 sütun</text>
 </g>
 <!-- ilce -->
 <g id="node5" class="node">
 <title>ilce</title>
-<path fill="#ececea" stroke="#6f757e" stroke-width="1.6" d="M357.41,-356.04C357.41,-356.04 300.37,-356.04 300.37,-356.04 294.37,-356.04 288.37,-350.04 288.37,-344.04 288.37,-344.04 288.37,-331.96 288.37,-331.96 288.37,-325.96 294.37,-319.96 300.37,-319.96 300.37,-319.96 357.41,-319.96 357.41,-319.96 363.41,-319.96 369.41,-325.96 369.41,-331.96 369.41,-331.96 369.41,-344.04 369.41,-344.04 369.41,-350.04 363.41,-356.04 357.41,-356.04"/>
-<text xml:space="preserve" text-anchor="start" x="318.07" y="-338.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#6f757e">ilce</text>
-<text xml:space="preserve" text-anchor="start" x="312.85" y="-327.1" font-family="Onest" font-size="11.00" fill="#6f757e">3 sütun</text>
+<path fill="#ececea" stroke="#6f757e" stroke-width="1.6" d="M357.41,-412.04C357.41,-412.04 300.37,-412.04 300.37,-412.04 294.37,-412.04 288.37,-406.04 288.37,-400.04 288.37,-400.04 288.37,-387.96 288.37,-387.96 288.37,-381.96 294.37,-375.96 300.37,-375.96 300.37,-375.96 357.41,-375.96 357.41,-375.96 363.41,-375.96 369.41,-381.96 369.41,-387.96 369.41,-387.96 369.41,-400.04 369.41,-400.04 369.41,-406.04 363.41,-412.04 357.41,-412.04"/>
+<text xml:space="preserve" text-anchor="start" x="318.07" y="-394.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#6f757e">ilce</text>
+<text xml:space="preserve" text-anchor="start" x="312.85" y="-383.1" font-family="Onest" font-size="11.00" fill="#6f757e">3 sütun</text>
 </g>
 <!-- il&#45;&gt;ilce -->
-<g id="edge22" class="edge">
+<g id="edge23" class="edge">
 <title>il&#45;&gt;ilce</title>
-<path fill="none" stroke="#6f757e" stroke-width="1.3" d="M160.07,-367.58C195.56,-361.32 243.82,-352.82 279.47,-346.53"/>
-<polygon fill="#6f757e" stroke="#6f757e" stroke-width="1.3" points="154.09,-372.7 152.7,-364.82 154.27,-364.54 155.66,-372.42 154.09,-372.7"/>
-<polyline fill="none" stroke="#6f757e" stroke-width="1.3" points="152.61,-368.9 156.54,-368.2"/>
-<polygon fill="#6f757e" stroke="#6f757e" stroke-width="1.3" points="158.03,-372 156.64,-364.12 158.21,-363.85 159.6,-371.73 158.03,-372"/>
-<polyline fill="none" stroke="#6f757e" stroke-width="1.3" points="156.54,-368.2 160.48,-367.51"/>
-<polygon fill="#6f757e" stroke="#6f757e" stroke-width="1.3" points="279.49,-346.53 287.99,-348.69 283.85,-345.76 286.94,-345.22 286.94,-345.22 286.94,-345.22 283.85,-345.76 286.74,-341.6 279.49,-346.53"/>
+<path fill="none" stroke="#6f757e" stroke-width="1.3" d="M160.07,-423.58C195.56,-417.32 243.82,-408.82 279.47,-402.53"/>
+<polygon fill="#6f757e" stroke="#6f757e" stroke-width="1.3" points="154.09,-428.7 152.7,-420.82 154.27,-420.54 155.66,-428.42 154.09,-428.7"/>
+<polyline fill="none" stroke="#6f757e" stroke-width="1.3" points="152.61,-424.9 156.54,-424.2"/>
+<polygon fill="#6f757e" stroke="#6f757e" stroke-width="1.3" points="158.03,-428 156.64,-420.12 158.21,-419.85 159.6,-427.73 158.03,-428"/>
+<polyline fill="none" stroke="#6f757e" stroke-width="1.3" points="156.54,-424.2 160.48,-423.51"/>
+<polygon fill="#6f757e" stroke="#6f757e" stroke-width="1.3" points="279.49,-402.53 287.99,-404.69 283.85,-401.76 286.94,-401.22 286.94,-401.22 286.94,-401.22 283.85,-401.76 286.74,-397.6 279.49,-402.53"/>
 </g>
 <!-- ilce&#45;&gt;bina -->
 <g id="edge12" class="edge">
 <title>ilce&#45;&gt;bina</title>
-<path fill="none" stroke="#7b4f7d" stroke-width="1.3" d="M377.86,-338C400.45,-338 427.41,-338 450.41,-338"/>
-<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="370.98,-342 370.98,-334 372.58,-334 372.58,-342 370.98,-342"/>
-<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="370.18,-338 374.18,-338"/>
-<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="374.98,-342 374.98,-334 376.58,-334 376.58,-342 374.98,-342"/>
-<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="374.18,-338 378.18,-338"/>
-<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="450.25,-338 458.25,-341.6 454.69,-338 457.82,-338 457.82,-338 457.82,-338 454.69,-338 458.25,-334.4 450.25,-338"/>
+<path fill="none" stroke="#7b4f7d" stroke-width="1.3" d="M377.86,-394C400.45,-394 427.41,-394 450.41,-394"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="370.98,-398 370.98,-390 372.58,-390 372.58,-398 370.98,-398"/>
+<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="370.18,-394 374.18,-394"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="374.98,-398 374.98,-390 376.58,-390 376.58,-398 374.98,-398"/>
+<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="374.18,-394 378.18,-394"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="450.25,-394 458.25,-397.6 454.69,-394 457.82,-394 457.82,-394 457.82,-394 454.69,-394 458.25,-390.4 450.25,-394"/>
 </g>
 <!-- kullanici -->
 <g id="node6" class="node">
 <title>kullanici</title>
-<path fill="#f1e7f1" stroke="#7b4f7d" stroke-width="1.6" d="M726.1,-338.04C726.1,-338.04 645.29,-338.04 645.29,-338.04 639.29,-338.04 633.29,-332.04 633.29,-326.04 633.29,-326.04 633.29,-313.96 633.29,-313.96 633.29,-307.96 639.29,-301.96 645.29,-301.96 645.29,-301.96 726.1,-301.96 726.1,-301.96 732.1,-301.96 738.1,-307.96 738.1,-313.96 738.1,-313.96 738.1,-326.04 738.1,-326.04 738.1,-332.04 732.1,-338.04 726.1,-338.04"/>
-<text xml:space="preserve" text-anchor="start" x="657.77" y="-320.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#7b4f7d">kullanici</text>
-<text xml:space="preserve" text-anchor="start" x="666.9" y="-309.1" font-family="Onest" font-size="11.00" fill="#7b4f7d">12 sütun</text>
+<path fill="#f1e7f1" stroke="#7b4f7d" stroke-width="1.6" d="M726.1,-394.04C726.1,-394.04 645.29,-394.04 645.29,-394.04 639.29,-394.04 633.29,-388.04 633.29,-382.04 633.29,-382.04 633.29,-369.96 633.29,-369.96 633.29,-363.96 639.29,-357.96 645.29,-357.96 645.29,-357.96 726.1,-357.96 726.1,-357.96 732.1,-357.96 738.1,-363.96 738.1,-369.96 738.1,-369.96 738.1,-382.04 738.1,-382.04 738.1,-388.04 732.1,-394.04 726.1,-394.04"/>
+<text xml:space="preserve" text-anchor="start" x="657.77" y="-376.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#7b4f7d">kullanici</text>
+<text xml:space="preserve" text-anchor="start" x="666.9" y="-365.1" font-family="Onest" font-size="11.00" fill="#7b4f7d">13 sütun</text>
 </g>
 <!-- kullanici&#45;&gt;kullanici -->
-<g id="edge37" class="edge">
+<g id="edge38" class="edge">
 <title>kullanici&#45;&gt;kullanici</title>
-<path fill="none" stroke="#9aa1ab" stroke-width="1.3" stroke-dasharray="5,2" d="M654.19,-350.07C658.85,-354.8 669.36,-358.04 685.69,-358.04 705.04,-358.04 716.21,-353.5 719.19,-347.31"/>
-<polygon fill="#9aa1ab" stroke="#9aa1ab" stroke-width="1.3" points="648.93,-340.07 656.87,-339.1 657.07,-340.68 649.13,-341.66 648.93,-340.07"/>
-<polyline fill="none" stroke="#9aa1ab" stroke-width="1.3" points="652.8,-338.79 653.29,-342.76"/>
-<ellipse fill="none" stroke="#9aa1ab" stroke-width="1.3" cx="653.76" cy="-346.58" rx="3.2" ry="3.2"/>
-<polygon fill="#9aa1ab" stroke="#9aa1ab" stroke-width="1.3" points="719.18,-347.2 722.21,-338.97 718.87,-342.78 718.65,-339.66 718.65,-339.66 718.65,-339.66 718.87,-342.78 715.03,-339.48 719.18,-347.2"/>
+<path fill="none" stroke="#9aa1ab" stroke-width="1.3" stroke-dasharray="5,2" d="M654.19,-406.07C658.85,-410.8 669.36,-414.04 685.69,-414.04 705.04,-414.04 716.21,-409.5 719.19,-403.31"/>
+<polygon fill="#9aa1ab" stroke="#9aa1ab" stroke-width="1.3" points="648.93,-396.07 656.87,-395.1 657.07,-396.68 649.13,-397.66 648.93,-396.07"/>
+<polyline fill="none" stroke="#9aa1ab" stroke-width="1.3" points="652.8,-394.79 653.29,-398.76"/>
+<ellipse fill="none" stroke="#9aa1ab" stroke-width="1.3" cx="653.76" cy="-402.58" rx="3.2" ry="3.2"/>
+<polygon fill="#9aa1ab" stroke="#9aa1ab" stroke-width="1.3" points="719.18,-403.2 722.21,-394.97 718.87,-398.78 718.65,-395.66 718.65,-395.66 718.65,-395.66 718.87,-398.78 715.03,-395.48 719.18,-403.2"/>
 </g>
 <!-- kullanici&#45;&gt;kontrol -->
-<g id="edge26" class="edge">
+<g id="edge27" class="edge">
 <title>kullanici&#45;&gt;kontrol</title>
-<path fill="none" stroke="#c2551f" stroke-width="1.3" stroke-dasharray="5,2" d="M750.29,-320C778.52,-320 811.45,-320 838.73,-320"/>
-<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="739.46,-324 739.46,-316 741.06,-316 741.06,-324 739.46,-324"/>
-<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="738.66,-320 742.66,-320"/>
-<ellipse fill="none" stroke="#c2551f" stroke-width="1.3" cx="746.51" cy="-320" rx="3.2" ry="3.2"/>
-<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="838.57,-320 846.57,-323.6 843.01,-320 846.14,-320 846.14,-320 846.14,-320 843.01,-320 846.57,-316.4 838.57,-320"/>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" stroke-dasharray="5,2" d="M749.88,-358.99C778.3,-351.34 811.57,-342.39 839.05,-334.99"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="740.47,-365.67 738.39,-357.94 739.94,-357.53 742.02,-365.25 740.47,-365.67"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="738.66,-362.01 742.52,-360.97"/>
+<ellipse fill="none" stroke="#c2551f" stroke-width="1.3" cx="746.24" cy="-359.97" rx="3.2" ry="3.2"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="838.86,-335.04 847.53,-336.44 843.15,-333.89 846.17,-333.08 846.17,-333.08 846.17,-333.08 843.15,-333.89 845.65,-329.49 838.86,-335.04"/>
 </g>
 <!-- aktarim_kaydi -->
 <g id="node21" class="node">
@@ -862,12 +878,12 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 <!-- kullanici&#45;&gt;aktarim_kaydi -->
 <g id="edge1" class="edge">
 <title>kullanici&#45;&gt;aktarim_kaydi</title>
-<path fill="none" stroke="#3b5a82" stroke-width="1.3" d="M744.82,-299.26C745.25,-298.85 745.68,-298.43 746.1,-298 805.49,-237.53 748.55,-177.31 809.1,-118 811.3,-115.85 813.66,-113.86 816.16,-112.03"/>
-<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="741.84,-306.77 736.84,-300.53 738.08,-299.53 743.09,-305.77 741.84,-306.77"/>
-<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="738.72,-304.15 741.84,-301.65"/>
-<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="744.96,-304.27 739.96,-298.03 741.21,-297.03 746.21,-303.27 744.96,-304.27"/>
-<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="741.84,-301.65 744.96,-299.14"/>
-<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="815.98,-112.15 824.64,-110.77 819.69,-109.71 822.3,-108 822.3,-108 822.3,-108 819.69,-109.71 820.69,-104.75 815.98,-112.15"/>
+<path fill="none" stroke="#3b5a82" stroke-width="1.3" d="M744.38,-355.78C744.97,-355.2 745.55,-354.61 746.1,-354 819.18,-273.72 734.48,-196.85 809.1,-118 811.27,-115.71 813.63,-113.6 816.14,-111.67"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="741.82,-363.11 736.71,-356.95 737.94,-355.93 743.05,-362.08 741.82,-363.11"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="738.65,-360.54 741.73,-357.98"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="744.9,-360.55 739.79,-354.4 741.02,-353.37 746.13,-359.53 744.9,-360.55"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="741.73,-357.98 744.81,-355.43"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="816.12,-111.68 824.76,-110.16 819.79,-109.19 822.37,-107.43 822.37,-107.43 822.37,-107.43 819.79,-109.19 820.71,-104.21 816.12,-111.68"/>
 </g>
 <!-- ek_dosya -->
 <g id="node23" class="node">
@@ -879,12 +895,12 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 <!-- kullanici&#45;&gt;ek_dosya -->
 <g id="edge16" class="edge">
 <title>kullanici&#45;&gt;ek_dosya</title>
-<path fill="none" stroke="#3b5a82" stroke-width="1.3" d="M745.65,-298.24C745.8,-298.16 745.95,-298.08 746.1,-298 776.65,-281.6 777.69,-266.67 809.1,-252 877.69,-219.97 902.02,-233.13 974.41,-211 1016.22,-198.22 1062.58,-181.18 1097.5,-167.76"/>
-<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="741.1,-304.99 737.52,-297.83 738.95,-297.11 742.53,-304.27 741.1,-304.99"/>
-<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="738.6,-301.77 742.17,-299.98"/>
-<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="744.68,-303.2 741.1,-296.04 742.53,-295.33 746.11,-302.48 744.68,-303.2"/>
-<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="742.17,-299.98 745.75,-298.19"/>
-<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="1097.35,-167.82 1106.11,-168.29 1101.48,-166.22 1104.4,-165.09 1104.4,-165.09 1104.4,-165.09 1101.48,-166.22 1103.51,-161.58 1097.35,-167.82"/>
+<path fill="none" stroke="#3b5a82" stroke-width="1.3" d="M745.23,-354.7C745.52,-354.47 745.81,-354.24 746.1,-354 787.33,-320.24 766.06,-283.4 809.1,-252 870.25,-207.39 902.54,-234.77 974.41,-211 1010.54,-199.05 1017.72,-191.2 1053.41,-178 1065.35,-173.58 1078.22,-169.17 1090.6,-165.09"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="741.68,-362.03 737.12,-355.46 738.44,-354.54 742.99,-361.12 741.68,-362.03"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="738.74,-359.2 742.03,-356.92"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="744.97,-359.75 740.41,-353.18 741.72,-352.26 746.28,-358.84 744.97,-359.75"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="742.03,-356.92 745.32,-354.64"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="1090.64,-165.08 1099.36,-166.03 1094.85,-163.71 1097.83,-162.74 1097.83,-162.74 1097.83,-162.74 1094.85,-163.71 1097.13,-159.18 1090.64,-165.08"/>
 </g>
 <!-- islem_logu -->
 <g id="node24" class="node">
@@ -894,13 +910,13 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 <text xml:space="preserve" text-anchor="start" x="879.71" y="-23.1" font-family="Onest" font-size="11.00" fill="#3b5a82">8 sütun</text>
 </g>
 <!-- kullanici&#45;&gt;islem_logu -->
-<g id="edge23" class="edge">
+<g id="edge24" class="edge">
 <title>kullanici&#45;&gt;islem_logu</title>
-<path fill="none" stroke="#3b5a82" stroke-width="1.3" stroke-dasharray="5,2" d="M746.14,-295.92C813.73,-212.61 736.96,-138.23 809.1,-62 814.75,-56.03 821.68,-51.34 829.13,-47.64"/>
-<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="742.2,-306.56 736.16,-301.31 737.21,-300.1 743.25,-305.35 742.2,-306.56"/>
-<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="738.65,-304.54 741.28,-301.52"/>
-<ellipse fill="none" stroke="#3b5a82" stroke-width="1.3" cx="743.8" cy="-298.61" rx="3.2" ry="3.2"/>
-<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="829.02,-47.69 837.8,-47.73 833.08,-45.89 835.94,-44.62 835.94,-44.62 835.94,-44.62 833.08,-45.89 834.88,-41.15 829.02,-47.69"/>
+<path fill="none" stroke="#3b5a82" stroke-width="1.3" stroke-dasharray="5,2" d="M746.07,-351.92C827.05,-248.6 722.63,-157.91 809.1,-62 814.6,-55.9 821.45,-51.12 828.86,-47.39"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="742.38,-362.61 736.23,-357.49 737.25,-356.26 743.4,-361.38 742.38,-362.61"/>
+<polyline fill="none" stroke="#3b5a82" stroke-width="1.3" points="738.79,-360.66 741.35,-357.59"/>
+<ellipse fill="none" stroke="#3b5a82" stroke-width="1.3" cx="743.81" cy="-354.63" rx="3.2" ry="3.2"/>
+<polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="828.73,-47.44 837.5,-47.44 832.78,-45.62 835.63,-44.34 835.63,-44.34 835.63,-44.34 832.78,-45.62 834.55,-40.88 828.73,-47.44"/>
 </g>
 <!-- esitleme_kaydi -->
 <g id="node31" class="node">
@@ -912,157 +928,174 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 <!-- kullanici&#45;&gt;esitleme_kaydi -->
 <g id="edge20" class="edge">
 <title>kullanici&#45;&gt;esitleme_kaydi</title>
-<path fill="none" stroke="#1e5e5a" stroke-width="1.3" d="M696.08,-346.12C712.3,-387.25 749.67,-466.5 809.1,-506 820.08,-513.29 974.57,-540.22 1072.5,-556.73"/>
-<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="689.76,-340.84 697.23,-337.97 697.8,-339.46 690.34,-342.34 689.76,-340.84"/>
-<polyline fill="none" stroke="#1e5e5a" stroke-width="1.3" points="693.21,-338.66 694.64,-342.39"/>
-<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="691.2,-344.58 698.66,-341.7 699.24,-343.19 691.77,-346.07 691.2,-344.58"/>
-<polyline fill="none" stroke="#1e5e5a" stroke-width="1.3" points="694.64,-342.39 696.08,-346.12"/>
-<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="1072.6,-556.75 1079.89,-561.63 1076.97,-557.49 1080.06,-558.01 1080.06,-558.01 1080.06,-558.01 1076.97,-557.49 1081.08,-554.53 1072.6,-556.75"/>
+<path fill="none" stroke="#1e5e5a" stroke-width="1.3" d="M702.81,-401.04C723.56,-431.09 762.56,-480.58 809.1,-506 831.92,-518.46 978.32,-542.97 1072.4,-557.77"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="695.56,-397.49 702.17,-392.99 703.07,-394.31 696.46,-398.81 695.56,-397.49"/>
+<polyline fill="none" stroke="#1e5e5a" stroke-width="1.3" points="698.42,-394.58 700.66,-397.89"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="697.81,-400.8 704.42,-396.3 705.32,-397.62 698.7,-402.12 697.81,-400.8"/>
+<polyline fill="none" stroke="#1e5e5a" stroke-width="1.3" points="700.66,-397.89 702.91,-401.19"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="1072.43,-557.78 1079.78,-562.58 1076.82,-558.47 1079.91,-558.95 1079.91,-558.95 1079.91,-558.95 1076.82,-558.47 1080.9,-555.46 1072.43,-557.78"/>
+</g>
+<!-- hata_kaydi -->
+<g id="node32" class="node">
+<title>hata_kaydi</title>
+<path fill="#e2eeeb" stroke="#1e5e5a" stroke-width="1.6" d="M944.08,-588.04C944.08,-588.04 847.43,-588.04 847.43,-588.04 841.43,-588.04 835.43,-582.04 835.43,-576.04 835.43,-576.04 835.43,-563.96 835.43,-563.96 835.43,-557.96 841.43,-551.96 847.43,-551.96 847.43,-551.96 944.08,-551.96 944.08,-551.96 950.08,-551.96 956.08,-557.96 956.08,-563.96 956.08,-563.96 956.08,-576.04 956.08,-576.04 956.08,-582.04 950.08,-588.04 944.08,-588.04"/>
+<text xml:space="preserve" text-anchor="start" x="859.91" y="-570.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#1e5e5a">hata_kaydi</text>
+<text xml:space="preserve" text-anchor="start" x="879.71" y="-559.1" font-family="Onest" font-size="11.00" fill="#1e5e5a">7 sütun</text>
+</g>
+<!-- kullanici&#45;&gt;hata_kaydi -->
+<g id="edge22" class="edge">
+<title>kullanici&#45;&gt;hata_kaydi</title>
+<path fill="none" stroke="#1e5e5a" stroke-width="1.3" d="M699.9,-401.2C719.42,-436.2 759.09,-499.44 809.1,-537 814.69,-541.2 820.87,-544.92 827.29,-548.22"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="693.15,-397.22 700.16,-393.37 700.93,-394.77 693.92,-398.63 693.15,-397.22"/>
+<polyline fill="none" stroke="#1e5e5a" stroke-width="1.3" points="696.27,-394.6 698.2,-398.1"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="695.08,-400.73 702.09,-396.88 702.86,-398.28 695.85,-402.13 695.08,-400.73"/>
+<polyline fill="none" stroke="#1e5e5a" stroke-width="1.3" points="698.2,-398.1 700.12,-401.61"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="827.31,-548.23 832.95,-554.94 831.3,-550.15 834.12,-551.51 834.12,-551.51 834.12,-551.51 831.3,-550.15 836.07,-548.46 827.31,-548.23"/>
 </g>
 <!-- musteri -->
 <g id="node7" class="node">
 <title>musteri</title>
-<path fill="#f1e7f1" stroke="#7b4f7d" stroke-width="1.6" d="M722.75,-412.04C722.75,-412.04 648.64,-412.04 648.64,-412.04 642.64,-412.04 636.64,-406.04 636.64,-400.04 636.64,-400.04 636.64,-387.96 636.64,-387.96 636.64,-381.96 642.64,-375.96 648.64,-375.96 648.64,-375.96 722.75,-375.96 722.75,-375.96 728.75,-375.96 734.75,-381.96 734.75,-387.96 734.75,-387.96 734.75,-400.04 734.75,-400.04 734.75,-406.04 728.75,-412.04 722.75,-412.04"/>
-<text xml:space="preserve" text-anchor="start" x="661.12" y="-394.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#7b4f7d">musteri</text>
-<text xml:space="preserve" text-anchor="start" x="669.65" y="-383.1" font-family="Onest" font-size="11.00" fill="#7b4f7d">9 sütun</text>
+<path fill="#f1e7f1" stroke="#7b4f7d" stroke-width="1.6" d="M722.75,-468.04C722.75,-468.04 648.64,-468.04 648.64,-468.04 642.64,-468.04 636.64,-462.04 636.64,-456.04 636.64,-456.04 636.64,-443.96 636.64,-443.96 636.64,-437.96 642.64,-431.96 648.64,-431.96 648.64,-431.96 722.75,-431.96 722.75,-431.96 728.75,-431.96 734.75,-437.96 734.75,-443.96 734.75,-443.96 734.75,-456.04 734.75,-456.04 734.75,-462.04 728.75,-468.04 722.75,-468.04"/>
+<text xml:space="preserve" text-anchor="start" x="661.12" y="-450.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#7b4f7d">musteri</text>
+<text xml:space="preserve" text-anchor="start" x="669.65" y="-439.1" font-family="Onest" font-size="11.00" fill="#7b4f7d">9 sütun</text>
 </g>
 <!-- musteri&#45;&gt;kontrol -->
-<g id="edge25" class="edge">
+<g id="edge26" class="edge">
 <title>musteri&#45;&gt;kontrol</title>
-<path fill="none" stroke="#c2551f" stroke-width="1.3" d="M742.72,-374.07C772.63,-363.43 809.33,-350.38 839.17,-339.77"/>
-<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="737.57,-380.15 734.89,-372.61 736.4,-372.08 739.08,-379.61 737.57,-380.15"/>
-<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="735.48,-376.65 739.24,-375.31"/>
-<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="741.34,-378.81 738.66,-371.27 740.17,-370.74 742.85,-378.27 741.34,-378.81"/>
-<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="739.24,-375.31 743.01,-373.97"/>
-<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="839.05,-339.81 847.79,-340.52 843.23,-338.33 846.18,-337.28 846.18,-337.28 846.18,-337.28 843.23,-338.33 845.38,-333.74 839.05,-339.81"/>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" d="M742.25,-430.32C743.56,-429.57 744.85,-428.8 746.1,-428 779.26,-406.93 777.48,-389.31 809.1,-366 820.69,-357.46 834.06,-349.51 846.74,-342.7"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="738.08,-437.05 734.34,-429.98 735.76,-429.23 739.49,-436.3 738.08,-437.05"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="735.5,-433.89 739.04,-432.02"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="741.62,-435.18 737.88,-428.11 739.29,-427.36 743.03,-434.43 741.62,-435.18"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="739.04,-432.02 742.58,-430.15"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="846.64,-342.75 855.4,-342.21 850.57,-340.68 853.34,-339.23 853.34,-339.23 853.34,-339.23 850.57,-340.68 852.05,-335.84 846.64,-342.75"/>
 </g>
 <!-- personel&#45;&gt;kullanici -->
-<g id="edge38" class="edge">
+<g id="edge39" class="edge">
 <title>personel&#45;&gt;kullanici</title>
-<path fill="none" stroke="#7b4f7d" stroke-width="1.3" stroke-dasharray="5,2" d="M559.95,-371.01C582.79,-361.67 609.05,-350.93 631.56,-341.73"/>
-<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="551.65,-378.73 548.62,-371.32 550.1,-370.72 553.13,-378.12 551.65,-378.73"/>
-<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="549.39,-375.33 553.09,-373.81"/>
-<ellipse fill="none" stroke="#7b4f7d" stroke-width="1.3" cx="556.66" cy="-372.36" rx="3.2" ry="3.2"/>
-<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="636.47,-335.4 639.5,-342.8 638.02,-343.41 634.99,-336 636.47,-335.4"/>
-<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="638.73,-338.8 635.03,-340.31"/>
-<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="632.77,-336.91 635.8,-344.32 634.32,-344.92 631.29,-337.52 632.77,-336.91"/>
-<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="635.03,-340.31 631.32,-341.82"/>
+<path fill="none" stroke="#7b4f7d" stroke-width="1.3" stroke-dasharray="5,2" d="M559.95,-427.01C582.79,-417.67 609.05,-406.93 631.56,-397.73"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="551.65,-434.73 548.62,-427.32 550.1,-426.72 553.13,-434.12 551.65,-434.73"/>
+<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="549.39,-431.33 553.09,-429.81"/>
+<ellipse fill="none" stroke="#7b4f7d" stroke-width="1.3" cx="556.66" cy="-428.36" rx="3.2" ry="3.2"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="636.47,-391.4 639.5,-398.8 638.02,-399.41 634.99,-392 636.47,-391.4"/>
+<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="638.73,-394.8 635.03,-396.31"/>
+<polygon fill="#7b4f7d" stroke="#7b4f7d" stroke-width="1.3" points="632.77,-392.91 635.8,-400.32 634.32,-400.92 631.29,-393.52 632.77,-392.91"/>
+<polyline fill="none" stroke="#7b4f7d" stroke-width="1.3" points="635.03,-396.31 631.32,-397.82"/>
 </g>
 <!-- personel&#45;&gt;baca -->
 <g id="edge8" class="edge">
 <title>personel&#45;&gt;baca</title>
-<path fill="none" stroke="#687a2b" stroke-width="1.3" stroke-dasharray="5,2" d="M514.65,-423.43C532,-471.56 570.46,-566.63 633.29,-624 637.19,-627.57 641.76,-630.61 646.54,-633.29"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="507.29,-414.62 514.83,-411.95 515.36,-413.46 507.82,-416.13 507.29,-414.62"/>
-<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="510.79,-412.53 512.13,-416.3"/>
-<ellipse fill="none" stroke="#687a2b" stroke-width="1.3" cx="513.41" cy="-419.93" rx="3.2" ry="3.2"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="646.65,-633.35 652.11,-640.22 650.59,-635.39 653.37,-636.82 653.37,-636.82 653.37,-636.82 650.59,-635.39 655.41,-633.83 646.65,-633.35"/>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" stroke-dasharray="5,2" d="M514.65,-479.43C532,-527.56 570.46,-622.63 633.29,-680 637.19,-683.57 641.76,-686.61 646.54,-689.29"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="507.29,-470.62 514.83,-467.95 515.36,-469.46 507.82,-472.13 507.29,-470.62"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="510.79,-468.53 512.13,-472.3"/>
+<ellipse fill="none" stroke="#687a2b" stroke-width="1.3" cx="513.41" cy="-475.93" rx="3.2" ry="3.2"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="646.65,-689.35 652.11,-696.22 650.59,-691.39 653.37,-692.82 653.37,-692.82 653.37,-692.82 650.59,-691.39 655.41,-689.83 646.65,-689.35"/>
 </g>
 <!-- personel&#45;&gt;baca -->
 <g id="edge9" class="edge">
 <title>personel&#45;&gt;baca</title>
-<path fill="none" stroke="#687a2b" stroke-width="1.3" stroke-dasharray="5,2" d="M510.82,-423.87C525.88,-475.77 565.33,-581.94 633.29,-644 633.85,-644.52 634.43,-645.02 635.02,-645.51"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="504.11,-414.62 511.82,-412.48 512.24,-414.02 504.53,-416.16 504.11,-414.62"/>
-<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="507.75,-412.78 508.82,-416.63"/>
-<ellipse fill="none" stroke="#687a2b" stroke-width="1.3" cx="509.84" cy="-420.34" rx="3.2" ry="3.2"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="634.93,-645.44 639.31,-653.04 638.52,-648.04 641.06,-649.87 641.06,-649.87 641.06,-649.87 638.52,-648.04 643.52,-647.2 634.93,-645.44"/>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" stroke-dasharray="5,2" d="M510.82,-479.87C525.88,-531.77 565.33,-637.94 633.29,-700 633.85,-700.52 634.43,-701.02 635.02,-701.51"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="504.11,-470.62 511.82,-468.48 512.24,-470.02 504.53,-472.16 504.11,-470.62"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="507.75,-468.78 508.82,-472.63"/>
+<ellipse fill="none" stroke="#687a2b" stroke-width="1.3" cx="509.84" cy="-476.34" rx="3.2" ry="3.2"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="634.93,-701.44 639.31,-709.04 638.52,-704.04 641.06,-705.87 641.06,-705.87 641.06,-705.87 638.52,-704.04 643.52,-703.2 634.93,-701.44"/>
 </g>
 <!-- personel&#45;&gt;kontrol -->
-<g id="edge27" class="edge">
+<g id="edge28" class="edge">
 <title>personel&#45;&gt;kontrol</title>
-<path fill="none" stroke="#c2551f" stroke-width="1.3" stroke-dasharray="5,2" d="M565.85,-411.76C616.16,-426.78 687.98,-441.8 746.1,-418 782.46,-403.11 777.48,-379.31 809.1,-356 818.5,-349.07 829.08,-342.53 839.51,-336.86"/>
-<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="554.41,-412.43 556.76,-404.78 558.29,-405.25 555.94,-412.9 554.41,-412.43"/>
-<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="554.82,-408.37 558.64,-409.54"/>
-<ellipse fill="none" stroke="#c2551f" stroke-width="1.3" cx="562.32" cy="-410.68" rx="3.2" ry="3.2"/>
-<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="839.6,-336.82 848.35,-336.29 843.52,-334.76 846.3,-333.3 846.3,-333.3 846.3,-333.3 843.52,-334.76 845.01,-329.91 839.6,-336.82"/>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" stroke-dasharray="5,2" d="M565.54,-471.42C617.32,-489.4 691.33,-506.85 746.1,-474 797.09,-443.42 767.11,-398.09 809.1,-356 817.82,-347.26 828.54,-339.76 839.42,-333.74"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="554.25,-471.63 556.95,-464.1 558.46,-464.64 555.76,-472.17 554.25,-471.63"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="554.85,-467.59 558.61,-468.94"/>
+<ellipse fill="none" stroke="#c2551f" stroke-width="1.3" cx="562.24" cy="-470.24" rx="3.2" ry="3.2"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="839.47,-333.71 848.23,-333.2 843.4,-331.66 846.18,-330.21 846.18,-330.21 846.18,-330.21 843.4,-331.66 844.9,-326.82 839.47,-333.71"/>
 </g>
 <!-- personel&#45;&gt;kontrol -->
-<g id="edge30" class="edge">
+<g id="edge31" class="edge">
 <title>personel&#45;&gt;kontrol</title>
-<path fill="none" stroke="#c2551f" stroke-width="1.3" d="M538.13,-416.22C586.4,-439.07 676.16,-466.64 746.1,-438 782.46,-423.11 777.48,-399.31 809.1,-376 826.07,-363.5 846.86,-352.24 863.72,-342.84"/>
-<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="529.99,-416.69 533.51,-409.5 534.95,-410.21 531.43,-417.39 529.99,-416.69"/>
-<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="531.03,-412.74 534.63,-414.5"/>
-<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="533.59,-418.45 537.1,-411.26 538.54,-411.96 535.02,-419.15 533.59,-418.45"/>
-<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="534.63,-414.5 538.22,-416.26"/>
-<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="863.8,-342.79 872.54,-342 867.67,-340.61 870.39,-339.08 870.39,-339.08 870.39,-339.08 867.67,-340.61 869.01,-335.73 863.8,-342.79"/>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" d="M534.96,-472.61C583.72,-499.25 679.24,-534.1 746.1,-494 797.09,-463.42 767.11,-418.09 809.1,-376 823.06,-362.01 842.16,-351.2 858.79,-342.62"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="526.85,-472.63 530.78,-465.66 532.17,-466.45 528.24,-473.41 526.85,-472.63"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="528.12,-468.75 531.6,-470.72"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="530.33,-474.59 534.26,-467.63 535.66,-468.41 531.73,-475.38 530.33,-474.59"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="531.6,-470.72 535.09,-472.68"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="858.71,-342.66 867.47,-342.24 862.66,-340.65 865.45,-339.23 865.45,-339.23 865.45,-339.23 862.66,-340.65 864.2,-335.83 858.71,-342.66"/>
 </g>
 <!-- eposta_kaydi -->
 <g id="node30" class="node">
 <title>eposta_kaydi</title>
-<path fill="#e2eeeb" stroke="#1e5e5a" stroke-width="1.6" d="M950.33,-588.04C950.33,-588.04 841.18,-588.04 841.18,-588.04 835.18,-588.04 829.18,-582.04 829.18,-576.04 829.18,-576.04 829.18,-563.96 829.18,-563.96 829.18,-557.96 835.18,-551.96 841.18,-551.96 841.18,-551.96 950.33,-551.96 950.33,-551.96 956.33,-551.96 962.33,-557.96 962.33,-563.96 962.33,-563.96 962.33,-576.04 962.33,-576.04 962.33,-582.04 956.33,-588.04 950.33,-588.04"/>
-<text xml:space="preserve" text-anchor="start" x="853.66" y="-570.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#1e5e5a">eposta_kaydi</text>
-<text xml:space="preserve" text-anchor="start" x="876.96" y="-559.1" font-family="Onest" font-size="11.00" fill="#1e5e5a">12 sütun</text>
+<path fill="#e2eeeb" stroke="#1e5e5a" stroke-width="1.6" d="M950.33,-644.04C950.33,-644.04 841.18,-644.04 841.18,-644.04 835.18,-644.04 829.18,-638.04 829.18,-632.04 829.18,-632.04 829.18,-619.96 829.18,-619.96 829.18,-613.96 835.18,-607.96 841.18,-607.96 841.18,-607.96 950.33,-607.96 950.33,-607.96 956.33,-607.96 962.33,-613.96 962.33,-619.96 962.33,-619.96 962.33,-632.04 962.33,-632.04 962.33,-638.04 956.33,-644.04 950.33,-644.04"/>
+<text xml:space="preserve" text-anchor="start" x="853.66" y="-626.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#1e5e5a">eposta_kaydi</text>
+<text xml:space="preserve" text-anchor="start" x="876.96" y="-615.1" font-family="Onest" font-size="11.00" fill="#1e5e5a">12 sütun</text>
 </g>
 <!-- personel&#45;&gt;eposta_kaydi -->
 <g id="edge18" class="edge">
 <title>personel&#45;&gt;eposta_kaydi</title>
-<path fill="none" stroke="#1e5e5a" stroke-width="1.3" stroke-dasharray="5,2" d="M532.88,-420.18C557.95,-441.52 595.89,-471.13 633.29,-490 693.15,-520.21 766.55,-541.43 820.33,-554.4"/>
-<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="522.23,-416.27 527.46,-410.22 528.68,-411.26 523.45,-417.32 522.23,-416.27"/>
-<polyline fill="none" stroke="#1e5e5a" stroke-width="1.3" points="524.24,-412.72 527.27,-415.34"/>
-<ellipse fill="none" stroke="#1e5e5a" stroke-width="1.3" cx="530.18" cy="-417.85" rx="3.2" ry="3.2"/>
-<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="820.25,-554.38 827.2,-559.73 824.56,-555.4 827.61,-556.13 827.61,-556.13 827.61,-556.13 824.56,-555.4 828.86,-552.72 820.25,-554.38"/>
+<path fill="none" stroke="#1e5e5a" stroke-width="1.3" stroke-dasharray="5,2" d="M532.88,-476.18C557.95,-497.52 595.89,-527.13 633.29,-546 693.15,-576.21 766.55,-597.43 820.33,-610.4"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="522.23,-472.27 527.46,-466.22 528.68,-467.26 523.45,-473.32 522.23,-472.27"/>
+<polyline fill="none" stroke="#1e5e5a" stroke-width="1.3" points="524.24,-468.72 527.27,-471.34"/>
+<ellipse fill="none" stroke="#1e5e5a" stroke-width="1.3" cx="530.18" cy="-473.85" rx="3.2" ry="3.2"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="820.25,-610.38 827.2,-615.73 824.56,-611.4 827.61,-612.13 827.61,-612.13 827.61,-612.13 824.56,-611.4 828.86,-608.72 820.25,-610.38"/>
 </g>
 <!-- baca&#45;&gt;baca_hatti -->
 <g id="edge10" class="edge">
 <title>baca&#45;&gt;baca_hatti</title>
-<path fill="none" stroke="#687a2b" stroke-width="1.3" d="M737.03,-669.55C764.57,-676.96 799.04,-686.24 828.72,-694.23"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="729.29,-671.61 731.36,-663.88 732.91,-664.3 730.83,-672.02 729.29,-671.61"/>
-<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="729.55,-667.54 733.42,-668.57"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="733.15,-672.65 735.23,-664.92 736.77,-665.34 734.69,-673.06 733.15,-672.65"/>
-<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="733.42,-668.57 737.28,-669.61"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="828.81,-694.25 835.6,-699.81 833.1,-695.4 836.12,-696.22 836.12,-696.22 836.12,-696.22 833.1,-695.4 837.47,-692.85 828.81,-694.25"/>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" d="M737.03,-725.55C764.57,-732.96 799.04,-742.24 828.72,-750.23"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="729.29,-727.61 731.36,-719.88 732.91,-720.3 730.83,-728.02 729.29,-727.61"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="729.55,-723.54 733.42,-724.57"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="733.15,-728.65 735.23,-720.92 736.77,-721.34 734.69,-729.06 733.15,-728.65"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="733.42,-724.57 737.28,-725.61"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="828.81,-750.25 835.6,-755.81 833.1,-751.4 836.12,-752.22 836.12,-752.22 836.12,-752.22 833.1,-751.4 837.47,-748.85 828.81,-750.25"/>
 </g>
 <!-- yakici_cihaz -->
 <g id="node12" class="node">
 <title>yakici_cihaz</title>
-<path fill="#edf0dd" stroke="#687a2b" stroke-width="1.6" d="M947.82,-674.04C947.82,-674.04 843.7,-674.04 843.7,-674.04 837.7,-674.04 831.7,-668.04 831.7,-662.04 831.7,-662.04 831.7,-649.96 831.7,-649.96 831.7,-643.96 837.7,-637.96 843.7,-637.96 843.7,-637.96 947.82,-637.96 947.82,-637.96 953.82,-637.96 959.82,-643.96 959.82,-649.96 959.82,-649.96 959.82,-662.04 959.82,-662.04 959.82,-668.04 953.82,-674.04 947.82,-674.04"/>
-<text xml:space="preserve" text-anchor="start" x="856.18" y="-656.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#687a2b">yakici_cihaz</text>
-<text xml:space="preserve" text-anchor="start" x="876.96" y="-645.1" font-family="Onest" font-size="11.00" fill="#687a2b">18 sütun</text>
+<path fill="#edf0dd" stroke="#687a2b" stroke-width="1.6" d="M947.82,-730.04C947.82,-730.04 843.7,-730.04 843.7,-730.04 837.7,-730.04 831.7,-724.04 831.7,-718.04 831.7,-718.04 831.7,-705.96 831.7,-705.96 831.7,-699.96 837.7,-693.96 843.7,-693.96 843.7,-693.96 947.82,-693.96 947.82,-693.96 953.82,-693.96 959.82,-699.96 959.82,-705.96 959.82,-705.96 959.82,-718.04 959.82,-718.04 959.82,-724.04 953.82,-730.04 947.82,-730.04"/>
+<text xml:space="preserve" text-anchor="start" x="856.18" y="-712.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#687a2b">yakici_cihaz</text>
+<text xml:space="preserve" text-anchor="start" x="876.96" y="-701.1" font-family="Onest" font-size="11.00" fill="#687a2b">18 sütun</text>
 </g>
 <!-- baca&#45;&gt;yakici_cihaz -->
-<g id="edge44" class="edge">
+<g id="edge45" class="edge">
 <title>baca&#45;&gt;yakici_cihaz</title>
-<path fill="none" stroke="#687a2b" stroke-width="1.3" d="M737.31,-656C762.99,-656 794.62,-656 822.78,-656"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="730.35,-660 730.35,-652 731.95,-652 731.95,-660 730.35,-660"/>
-<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="729.55,-656 733.55,-656"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="734.35,-660 734.35,-652 735.95,-652 735.95,-660 734.35,-660"/>
-<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="733.55,-656 737.55,-656"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="822.58,-656 830.58,-659.6 827.01,-656 830.14,-656 830.14,-656 830.14,-656 827.01,-656 830.58,-652.4 822.58,-656"/>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" d="M737.31,-712C762.99,-712 794.62,-712 822.78,-712"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="730.35,-716 730.35,-708 731.95,-708 731.95,-716 730.35,-716"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="729.55,-712 733.55,-712"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="734.35,-716 734.35,-708 735.95,-708 735.95,-716 734.35,-716"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="733.55,-712 737.55,-712"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="822.58,-712 830.58,-715.6 827.01,-712 830.14,-712 830.14,-712 830.14,-712 827.01,-712 830.58,-708.4 822.58,-712"/>
 </g>
 <!-- baca&#45;&gt;kontrol -->
-<g id="edge24" class="edge">
+<g id="edge25" class="edge">
 <title>baca&#45;&gt;kontrol</title>
-<path fill="none" stroke="#c2551f" stroke-width="1.3" d="M736.33,-642.26C739.95,-639.93 743.28,-637.19 746.1,-634 827.1,-542.29 734.62,-463.08 809.1,-366 817.02,-355.67 827.95,-347.39 839.34,-340.87"/>
-<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="732.21,-649.15 728.3,-642.17 729.7,-641.39 733.61,-648.37 732.21,-649.15"/>
-<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="729.56,-646.05 733.05,-644.1"/>
-<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="735.7,-647.2 731.8,-640.22 733.19,-639.44 737.1,-646.42 735.7,-647.2"/>
-<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="733.05,-644.1 736.54,-642.15"/>
-<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="839.44,-340.81 848.19,-340.2 843.34,-338.72 846.1,-337.24 846.1,-337.24 846.1,-337.24 843.34,-338.72 844.78,-333.86 839.44,-340.81"/>
+<path fill="none" stroke="#c2551f" stroke-width="1.3" d="M736.47,-698.38C740.06,-696.02 743.34,-693.25 746.1,-690 841.06,-578.19 722.08,-484.1 809.1,-366 816.98,-355.31 828.1,-346.85 839.74,-340.25"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="732.4,-705.28 728.45,-698.33 729.84,-697.54 733.79,-704.5 732.4,-705.28"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="729.73,-702.2 733.21,-700.23"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="735.88,-703.31 731.93,-696.35 733.32,-695.56 737.27,-702.52 735.88,-703.31"/>
+<polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="733.21,-700.23 736.69,-698.25"/>
+<polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="839.57,-340.34 848.32,-339.76 843.49,-338.26 846.25,-336.79 846.25,-336.79 846.25,-336.79 843.49,-338.26 844.95,-333.4 839.57,-340.34"/>
 </g>
 <!-- baca&#45;&gt;eposta_kaydi -->
 <g id="edge17" class="edge">
 <title>baca&#45;&gt;eposta_kaydi</title>
-<path fill="none" stroke="#1e5e5a" stroke-width="1.3" stroke-dasharray="5,2" d="M740.54,-636.2C742.42,-635.47 744.28,-634.73 746.1,-634 779.39,-620.68 816.42,-604.74 845.2,-592.1"/>
-<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="731.81,-643.85 728.94,-636.38 730.43,-635.81 733.31,-643.27 731.81,-643.85"/>
-<polyline fill="none" stroke="#1e5e5a" stroke-width="1.3" points="729.63,-640.4 733.36,-638.96"/>
-<ellipse fill="none" stroke="#1e5e5a" stroke-width="1.3" cx="736.95" cy="-637.58" rx="3.2" ry="3.2"/>
-<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="844.99,-592.19 853.76,-592.26 849.05,-590.41 851.91,-589.14 851.91,-589.14 851.91,-589.14 849.05,-590.41 850.86,-585.67 844.99,-592.19"/>
+<path fill="none" stroke="#1e5e5a" stroke-width="1.3" stroke-dasharray="5,2" d="M740.54,-692.2C742.42,-691.47 744.28,-690.73 746.1,-690 779.39,-676.68 816.42,-660.74 845.2,-648.1"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="731.81,-699.85 728.94,-692.38 730.43,-691.81 733.31,-699.27 731.81,-699.85"/>
+<polyline fill="none" stroke="#1e5e5a" stroke-width="1.3" points="729.63,-696.4 733.36,-694.96"/>
+<ellipse fill="none" stroke="#1e5e5a" stroke-width="1.3" cx="736.95" cy="-693.58" rx="3.2" ry="3.2"/>
+<polygon fill="#1e5e5a" stroke="#1e5e5a" stroke-width="1.3" points="844.99,-648.19 853.76,-648.26 849.05,-646.41 851.91,-645.14 851.91,-645.14 851.91,-645.14 849.05,-646.41 850.86,-641.67 844.99,-648.19"/>
 </g>
 <!-- hat_direnc_unsuru -->
 <g id="node11" class="node">
 <title>hat_direnc_unsuru</title>
-<path fill="#edf0dd" stroke="#687a2b" stroke-width="1.6" d="M1227.06,-730.04C1227.06,-730.04 1079.58,-730.04 1079.58,-730.04 1073.58,-730.04 1067.58,-724.04 1067.58,-718.04 1067.58,-718.04 1067.58,-705.96 1067.58,-705.96 1067.58,-699.96 1073.58,-693.96 1079.58,-693.96 1079.58,-693.96 1227.06,-693.96 1227.06,-693.96 1233.06,-693.96 1239.06,-699.96 1239.06,-705.96 1239.06,-705.96 1239.06,-718.04 1239.06,-718.04 1239.06,-724.04 1233.06,-730.04 1227.06,-730.04"/>
-<text xml:space="preserve" text-anchor="start" x="1092.06" y="-712.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#687a2b">hat_direnc_unsuru</text>
-<text xml:space="preserve" text-anchor="start" x="1137.28" y="-701.1" font-family="Onest" font-size="11.00" fill="#687a2b">5 sütun</text>
+<path fill="#edf0dd" stroke="#687a2b" stroke-width="1.6" d="M1227.06,-786.04C1227.06,-786.04 1079.58,-786.04 1079.58,-786.04 1073.58,-786.04 1067.58,-780.04 1067.58,-774.04 1067.58,-774.04 1067.58,-761.96 1067.58,-761.96 1067.58,-755.96 1073.58,-749.96 1079.58,-749.96 1079.58,-749.96 1227.06,-749.96 1227.06,-749.96 1233.06,-749.96 1239.06,-755.96 1239.06,-761.96 1239.06,-761.96 1239.06,-774.04 1239.06,-774.04 1239.06,-780.04 1233.06,-786.04 1227.06,-786.04"/>
+<text xml:space="preserve" text-anchor="start" x="1092.06" y="-768.5" font-family="Onest" font-weight="bold" font-size="15.00" fill="#687a2b">hat_direnc_unsuru</text>
+<text xml:space="preserve" text-anchor="start" x="1137.28" y="-757.1" font-family="Onest" font-size="11.00" fill="#687a2b">5 sütun</text>
 </g>
 <!-- baca_hatti&#45;&gt;hat_direnc_unsuru -->
 <g id="edge21" class="edge">
 <title>baca_hatti&#45;&gt;hat_direnc_unsuru</title>
-<path fill="none" stroke="#687a2b" stroke-width="1.3" d="M962.67,-712C991.83,-712 1026.66,-712 1058.47,-712"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="955.55,-716 955.55,-708 957.15,-708 957.15,-716 955.55,-716"/>
-<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="954.75,-712 958.75,-712"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="959.55,-716 959.55,-708 961.15,-708 961.15,-716 959.55,-716"/>
-<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="958.75,-712 962.75,-712"/>
-<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="1058.48,-712 1066.48,-715.6 1062.91,-712 1066.04,-712 1066.04,-712 1066.04,-712 1062.91,-712 1066.48,-708.4 1058.48,-712"/>
+<path fill="none" stroke="#687a2b" stroke-width="1.3" d="M962.67,-768C991.83,-768 1026.66,-768 1058.47,-768"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="955.55,-772 955.55,-764 957.15,-764 957.15,-772 955.55,-772"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="954.75,-768 958.75,-768"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="959.55,-772 959.55,-764 961.15,-764 961.15,-772 959.55,-772"/>
+<polyline fill="none" stroke="#687a2b" stroke-width="1.3" points="958.75,-768 962.75,-768"/>
+<polygon fill="#687a2b" stroke="#687a2b" stroke-width="1.3" points="1058.48,-768 1066.48,-771.6 1062.91,-768 1066.04,-768 1066.04,-768 1066.04,-768 1062.91,-768 1066.48,-764.4 1058.48,-768"/>
 </g>
 <!-- cekis_hesabi -->
 <g id="node13" class="node">
@@ -1102,7 +1135,7 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 <polyline fill="none" stroke="#c2551f" stroke-width="1.3" points="1084.43,-292.09 1080.47,-292.68"/>
 </g>
 <!-- kontrol&#45;&gt;kontrol -->
-<g id="edge28" class="edge">
+<g id="edge29" class="edge">
 <title>kontrol&#45;&gt;kontrol</title>
 <path fill="none" stroke="#9aa1ab" stroke-width="1.3" stroke-dasharray="5,2" d="M859.58,-350.07C864.94,-354.8 877,-358.04 895.76,-358.04 917.97,-358.04 930.79,-353.5 934.21,-347.31"/>
 <polygon fill="#9aa1ab" stroke="#9aa1ab" stroke-width="1.3" points="854.14,-340.14 862.07,-339.02 862.29,-340.61 854.37,-341.72 854.14,-340.14"/>
@@ -1118,7 +1151,7 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 <text xml:space="preserve" text-anchor="start" x="1137.28" y="-383.1" font-family="Onest" font-size="11.00" fill="#c2551f">4 sütun</text>
 </g>
 <!-- kontrol&#45;&gt;kontrol_madde_sonucu -->
-<g id="edge31" class="edge">
+<g id="edge32" class="edge">
 <title>kontrol&#45;&gt;kontrol_madde_sonucu</title>
 <path fill="none" stroke="#c2551f" stroke-width="1.3" d="M952.16,-336.41C982.11,-345.25 1019.76,-356.3 1053.41,-366 1061.19,-368.24 1069.32,-370.57 1077.43,-372.88"/>
 <polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="944.35,-338.28 946.61,-330.6 948.15,-331.06 945.88,-338.73 944.35,-338.28"/>
@@ -1135,7 +1168,7 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 <text xml:space="preserve" text-anchor="start" x="1137.28" y="-439.1" font-family="Onest" font-size="11.00" fill="#c2551f">2 sütun</text>
 </g>
 <!-- kontrol&#45;&gt;kontrol_standart -->
-<g id="edge35" class="edge">
+<g id="edge36" class="edge">
 <title>kontrol&#45;&gt;kontrol_standart</title>
 <path fill="none" stroke="#c2551f" stroke-width="1.3" d="M936.32,-342.59C948.65,-349.86 962.21,-358.08 974.41,-366 1010.51,-389.43 1014.59,-403.43 1053.41,-422 1058.06,-424.22 1062.92,-426.3 1067.88,-428.24"/>
 <polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="928.28,-342.52 932.32,-335.62 933.7,-336.42 929.66,-343.33 928.28,-342.52"/>
@@ -1152,7 +1185,7 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 <text xml:space="preserve" text-anchor="start" x="1134.53" y="-327.1" font-family="Onest" font-size="11.00" fill="#c2551f">14 sütun</text>
 </g>
 <!-- kontrol&#45;&gt;sizdirmazlik_testi -->
-<g id="edge43" class="edge">
+<g id="edge44" class="edge">
 <title>kontrol&#45;&gt;sizdirmazlik_testi</title>
 <path fill="none" stroke="#c2551f" stroke-width="1.3" d="M952.25,-323.91C984.83,-326.2 1026.75,-329.16 1063.8,-331.77"/>
 <polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="945.04,-327.41 945.6,-319.43 947.2,-319.54 946.64,-327.52 945.04,-327.41"/>
@@ -1191,7 +1224,7 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 <text xml:space="preserve" text-anchor="start" x="1137.28" y="-79.1" font-family="Onest" font-size="11.00" fill="#3b5a82">5 sütun</text>
 </g>
 <!-- kontrol&#45;&gt;kontrol_notu -->
-<g id="edge33" class="edge">
+<g id="edge34" class="edge">
 <title>kontrol&#45;&gt;kontrol_notu</title>
 <path fill="none" stroke="#3b5a82" stroke-width="1.3" d="M913.41,-294.7C945.9,-246.05 1017.66,-142.12 1053.41,-118 1060.94,-112.92 1069.39,-108.75 1078.09,-105.33"/>
 <polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="912.87,-302.73 906.21,-298.3 907.09,-296.97 913.75,-301.4 912.87,-302.73"/>
@@ -1208,7 +1241,7 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 <text xml:space="preserve" text-anchor="start" x="1393.33" y="-117.1" font-family="Onest" font-size="11.00" fill="#3b5a82">16 sütun</text>
 </g>
 <!-- kontrol&#45;&gt;rapor -->
-<g id="edge41" class="edge">
+<g id="edge42" class="edge">
 <title>kontrol&#45;&gt;rapor</title>
 <path fill="none" stroke="#3b5a82" stroke-width="1.3" d="M946.54,-298.13C977.17,-284.89 1017.35,-267.93 1053.41,-254 1162,-212.04 1291.23,-167.94 1360.79,-144.67"/>
 <polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="941.68,-304.59 938.5,-297.25 939.97,-296.61 943.15,-303.95 941.68,-304.59"/>
@@ -1237,7 +1270,7 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 <text xml:space="preserve" text-anchor="start" x="879.71" y="-383.1" font-family="Onest" font-size="11.00" fill="#6f757e">6 sütun</text>
 </g>
 <!-- kontrol_maddesi&#45;&gt;kontrol_madde_sonucu -->
-<g id="edge32" class="edge">
+<g id="edge33" class="edge">
 <title>kontrol_maddesi&#45;&gt;kontrol_madde_sonucu</title>
 <path fill="none" stroke="#c2551f" stroke-width="1.3" d="M983.01,-394C1002.71,-394 1023.89,-394 1044.37,-394"/>
 <polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="975.97,-398 975.97,-390 977.57,-390 977.57,-398 975.97,-398"/>
@@ -1254,7 +1287,7 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 <text xml:space="preserve" text-anchor="start" x="879.71" y="-439.1" font-family="Onest" font-size="11.00" fill="#6f757e">8 sütun</text>
 </g>
 <!-- standart&#45;&gt;kontrol_standart -->
-<g id="edge36" class="edge">
+<g id="edge37" class="edge">
 <title>standart&#45;&gt;kontrol_standart</title>
 <path fill="none" stroke="#c2551f" stroke-width="1.3" d="M955.63,-450C988.2,-450 1029.3,-450 1065.49,-450"/>
 <polygon fill="#c2551f" stroke="#c2551f" stroke-width="1.3" points="948.66,-454 948.66,-446 950.26,-446 950.26,-454 948.66,-454"/>
@@ -1274,7 +1307,7 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 <polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="1073.9,-51.18 1082.48,-52.99 1078.23,-50.24 1081.29,-49.57 1081.29,-49.57 1081.29,-49.57 1078.23,-50.24 1080.94,-45.96 1073.9,-51.18"/>
 </g>
 <!-- ek_dosya&#45;&gt;rapor -->
-<g id="edge40" class="edge">
+<g id="edge41" class="edge">
 <title>ek_dosya&#45;&gt;rapor</title>
 <path fill="none" stroke="#3b5a82" stroke-width="1.3" stroke-dasharray="5,2" d="M1219.69,-141.42C1263.28,-138.36 1319.77,-134.4 1360.06,-131.58"/>
 <polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="1209.23,-146.16 1208.67,-138.18 1210.27,-138.07 1210.83,-146.05 1209.23,-146.16"/>
@@ -1290,7 +1323,7 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 <text xml:space="preserve" text-anchor="start" x="879.71" y="-135.1" font-family="Onest" font-size="11.00" fill="#6f757e">4 sütun</text>
 </g>
 <!-- not_sablonu&#45;&gt;kontrol_notu -->
-<g id="edge34" class="edge">
+<g id="edge35" class="edge">
 <title>not_sablonu&#45;&gt;kontrol_notu</title>
 <path fill="none" stroke="#3b5a82" stroke-width="1.3" stroke-dasharray="5,2" d="M971,-129.73C1004.76,-122.33 1044.6,-113.6 1078.32,-106.21"/>
 <polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="961.57,-135.89 959.85,-128.08 961.42,-127.74 963.13,-135.55 961.57,-135.89"/>
@@ -1299,7 +1332,7 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 <polygon fill="#3b5a82" stroke="#3b5a82" stroke-width="1.3" points="1078.07,-106.27 1086.66,-108.07 1082.4,-105.32 1085.46,-104.65 1085.46,-104.65 1085.46,-104.65 1082.4,-105.32 1085.11,-101.04 1078.07,-106.27"/>
 </g>
 <!-- rapor&#45;&gt;rapor -->
-<g id="edge42" class="edge">
+<g id="edge43" class="edge">
 <title>rapor&#45;&gt;rapor</title>
 <path fill="none" stroke="#9aa1ab" stroke-width="1.3" stroke-dasharray="5,2" d="M1364.53,-154.97C1368.4,-161.34 1384.26,-166.04 1412.13,-166.04 1445.3,-166.04 1461.47,-159.37 1460.62,-151.17"/>
 <polygon fill="#9aa1ab" stroke="#9aa1ab" stroke-width="1.3" points="1364.3,-143.47 1371.86,-146.1 1371.33,-147.61 1363.77,-144.98 1364.3,-143.47"/>
@@ -1324,9 +1357,9 @@ svg.cizgi{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:
 </g>
 </svg>
 </div>
-  <div class="lejant"><span>31 tablo · 44 ilişki · kesik çizgi: isteğe bağlı (boş olabilir) yabancı anahtar · uçlar: ─┼┼ bir · ─o┼ sıfır ya da bir · ─&lt; çok · ayrıntılar Şekil A–E'de</span></div></section>
+  <div class="lejant"><span>32 tablo · 45 ilişki · kesik çizgi: isteğe bağlı (boş olabilir) yabancı anahtar · uçlar: ─┼┼ bir · ─o┼ sıfır ya da bir · ─&lt; çok · ayrıntılar Şekil A–E'de</span></div></section>
 <script>
-const ILISKI = [{"ad":"aktarim_kaydi_kullanici_id_fkey","cocuk":"aktarim_kaydi","kolon":"kullanici_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"aktarim_satiri_aktarim_id_fkey","cocuk":"aktarim_satiri","kolon":"aktarim_id","ebeveyn":"aktarim_kaydi","hedef_kolon":"aktarim_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"aktarim_satiri_bina_id_fkey","cocuk":"aktarim_satiri","kolon":"bina_id","ebeveyn":"bina","hedef_kolon":"bina_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"aktarim_satiri_olusturulan_kontrol_id_fkey","cocuk":"aktarim_satiri","kolon":"olusturulan_kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_bina_id_fkey","cocuk":"baca","kolon":"bina_id","ebeveyn":"bina","hedef_kolon":"bina_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_imalatci_firma_id_fkey","cocuk":"baca","kolon":"imalatci_firma_id","ebeveyn":"firma","hedef_kolon":"firma_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_montajci_firma_id_fkey","cocuk":"baca","kolon":"montajci_firma_id","ebeveyn":"firma","hedef_kolon":"firma_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_myk3_personel_id_fkey","cocuk":"baca","kolon":"myk3_personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_myk4_personel_id_fkey","cocuk":"baca","kolon":"myk4_personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_hatti_baca_id_fkey","cocuk":"baca_hatti","kolon":"baca_id","ebeveyn":"baca","hedef_kolon":"baca_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_hatti_uretici_firma_id_fkey","cocuk":"baca_hatti","kolon":"uretici_firma_id","ebeveyn":"firma","hedef_kolon":"firma_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"bina_ilce_id_fkey","cocuk":"bina","kolon":"ilce_id","ebeveyn":"ilce","hedef_kolon":"ilce_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"cekis_hesabi_kontrol_id_fkey","cocuk":"cekis_hesabi","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":true,"silme":"RESTRICT"},{"ad":"cekis_yuk_degeri_hesap_id_fkey","cocuk":"cekis_yuk_degeri","kolon":"hesap_id","ebeveyn":"cekis_hesabi","hedef_kolon":"hesap_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"ek_dosya_kontrol_id_fkey","cocuk":"ek_dosya","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"ek_dosya_yukleyen_id_fkey","cocuk":"ek_dosya","kolon":"yukleyen_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"eposta_kaydi_baca_id_fkey","cocuk":"eposta_kaydi","kolon":"baca_id","ebeveyn":"baca","hedef_kolon":"baca_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"eposta_kaydi_personel_id_fkey","cocuk":"eposta_kaydi","kolon":"personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"esitleme_kaydi_kontrol_id_fkey","cocuk":"esitleme_kaydi","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"esitleme_kaydi_kullanici_id_fkey","cocuk":"esitleme_kaydi","kolon":"kullanici_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"hat_direnc_unsuru_hat_id_fkey","cocuk":"hat_direnc_unsuru","kolon":"hat_id","ebeveyn":"baca_hatti","hedef_kolon":"hat_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"ilce_il_id_fkey","cocuk":"ilce","kolon":"il_id","ebeveyn":"il","hedef_kolon":"il_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"islem_logu_kullanici_id_fkey","cocuk":"islem_logu","kolon":"kullanici_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":false,"tekil":false,"silme":"SET NULL"},{"ad":"kontrol_baca_id_fkey","cocuk":"kontrol","kolon":"baca_id","ebeveyn":"baca","hedef_kolon":"baca_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_musteri_id_fkey","cocuk":"kontrol","kolon":"musteri_id","ebeveyn":"musteri","hedef_kolon":"musteri_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_olusturan_kullanici_id_fkey","cocuk":"kontrol","kolon":"olusturan_kullanici_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_onaylayan_personel_id_fkey","cocuk":"kontrol","kolon":"onaylayan_personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_onceki_kontrol_id_fkey","cocuk":"kontrol","kolon":"onceki_kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_talep_eden_firma_id_fkey","cocuk":"kontrol","kolon":"talep_eden_firma_id","ebeveyn":"firma","hedef_kolon":"firma_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_yapan_personel_id_fkey","cocuk":"kontrol","kolon":"yapan_personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_madde_sonucu_kontrol_id_fkey","cocuk":"kontrol_madde_sonucu","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_madde_sonucu_madde_id_fkey","cocuk":"kontrol_madde_sonucu","kolon":"madde_id","ebeveyn":"kontrol_maddesi","hedef_kolon":"madde_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_notu_kontrol_id_fkey","cocuk":"kontrol_notu","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_notu_not_id_fkey","cocuk":"kontrol_notu","kolon":"not_id","ebeveyn":"not_sablonu","hedef_kolon":"not_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_standart_kontrol_id_fkey","cocuk":"kontrol_standart","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_standart_standart_id_fkey","cocuk":"kontrol_standart","kolon":"standart_id","ebeveyn":"standart","hedef_kolon":"standart_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kullanici_onaylayan_id_fkey","cocuk":"kullanici","kolon":"onaylayan_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kullanici_personel_id_fkey","cocuk":"kullanici","kolon":"personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":false,"tekil":true,"silme":"RESTRICT"},{"ad":"personel_firma_id_fkey","cocuk":"personel","kolon":"firma_id","ebeveyn":"firma","hedef_kolon":"firma_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"rapor_imzali_pdf_dosya_id_fkey","cocuk":"rapor","kolon":"imzali_pdf_dosya_id","ebeveyn":"ek_dosya","hedef_kolon":"dosya_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"rapor_kontrol_id_fkey","cocuk":"rapor","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":true,"silme":"RESTRICT"},{"ad":"rapor_onceki_rapor_id_fkey","cocuk":"rapor","kolon":"onceki_rapor_id","ebeveyn":"rapor","hedef_kolon":"rapor_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"sizdirmazlik_testi_kontrol_id_fkey","cocuk":"sizdirmazlik_testi","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":true,"silme":"RESTRICT"},{"ad":"yakici_cihaz_baca_id_fkey","cocuk":"yakici_cihaz","kolon":"baca_id","ebeveyn":"baca","hedef_kolon":"baca_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"}];
+const ILISKI = [{"ad":"aktarim_kaydi_kullanici_id_fkey","cocuk":"aktarim_kaydi","kolon":"kullanici_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"aktarim_satiri_aktarim_id_fkey","cocuk":"aktarim_satiri","kolon":"aktarim_id","ebeveyn":"aktarim_kaydi","hedef_kolon":"aktarim_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"aktarim_satiri_bina_id_fkey","cocuk":"aktarim_satiri","kolon":"bina_id","ebeveyn":"bina","hedef_kolon":"bina_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"aktarim_satiri_olusturulan_kontrol_id_fkey","cocuk":"aktarim_satiri","kolon":"olusturulan_kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_bina_id_fkey","cocuk":"baca","kolon":"bina_id","ebeveyn":"bina","hedef_kolon":"bina_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_imalatci_firma_id_fkey","cocuk":"baca","kolon":"imalatci_firma_id","ebeveyn":"firma","hedef_kolon":"firma_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_montajci_firma_id_fkey","cocuk":"baca","kolon":"montajci_firma_id","ebeveyn":"firma","hedef_kolon":"firma_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_myk3_personel_id_fkey","cocuk":"baca","kolon":"myk3_personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_myk4_personel_id_fkey","cocuk":"baca","kolon":"myk4_personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_hatti_baca_id_fkey","cocuk":"baca_hatti","kolon":"baca_id","ebeveyn":"baca","hedef_kolon":"baca_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"baca_hatti_uretici_firma_id_fkey","cocuk":"baca_hatti","kolon":"uretici_firma_id","ebeveyn":"firma","hedef_kolon":"firma_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"bina_ilce_id_fkey","cocuk":"bina","kolon":"ilce_id","ebeveyn":"ilce","hedef_kolon":"ilce_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"cekis_hesabi_kontrol_id_fkey","cocuk":"cekis_hesabi","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":true,"silme":"RESTRICT"},{"ad":"cekis_yuk_degeri_hesap_id_fkey","cocuk":"cekis_yuk_degeri","kolon":"hesap_id","ebeveyn":"cekis_hesabi","hedef_kolon":"hesap_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"ek_dosya_kontrol_id_fkey","cocuk":"ek_dosya","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"ek_dosya_yukleyen_id_fkey","cocuk":"ek_dosya","kolon":"yukleyen_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"eposta_kaydi_baca_id_fkey","cocuk":"eposta_kaydi","kolon":"baca_id","ebeveyn":"baca","hedef_kolon":"baca_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"eposta_kaydi_personel_id_fkey","cocuk":"eposta_kaydi","kolon":"personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"esitleme_kaydi_kontrol_id_fkey","cocuk":"esitleme_kaydi","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"esitleme_kaydi_kullanici_id_fkey","cocuk":"esitleme_kaydi","kolon":"kullanici_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"hat_direnc_unsuru_hat_id_fkey","cocuk":"hat_direnc_unsuru","kolon":"hat_id","ebeveyn":"baca_hatti","hedef_kolon":"hat_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"hata_kaydi_kullanici_id_fkey","cocuk":"hata_kaydi","kolon":"kullanici_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"ilce_il_id_fkey","cocuk":"ilce","kolon":"il_id","ebeveyn":"il","hedef_kolon":"il_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"islem_logu_kullanici_id_fkey","cocuk":"islem_logu","kolon":"kullanici_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":false,"tekil":false,"silme":"SET NULL"},{"ad":"kontrol_baca_id_fkey","cocuk":"kontrol","kolon":"baca_id","ebeveyn":"baca","hedef_kolon":"baca_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_musteri_id_fkey","cocuk":"kontrol","kolon":"musteri_id","ebeveyn":"musteri","hedef_kolon":"musteri_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_olusturan_kullanici_id_fkey","cocuk":"kontrol","kolon":"olusturan_kullanici_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_onaylayan_personel_id_fkey","cocuk":"kontrol","kolon":"onaylayan_personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_onceki_kontrol_id_fkey","cocuk":"kontrol","kolon":"onceki_kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_talep_eden_firma_id_fkey","cocuk":"kontrol","kolon":"talep_eden_firma_id","ebeveyn":"firma","hedef_kolon":"firma_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_yapan_personel_id_fkey","cocuk":"kontrol","kolon":"yapan_personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_madde_sonucu_kontrol_id_fkey","cocuk":"kontrol_madde_sonucu","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_madde_sonucu_madde_id_fkey","cocuk":"kontrol_madde_sonucu","kolon":"madde_id","ebeveyn":"kontrol_maddesi","hedef_kolon":"madde_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_notu_kontrol_id_fkey","cocuk":"kontrol_notu","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_notu_not_id_fkey","cocuk":"kontrol_notu","kolon":"not_id","ebeveyn":"not_sablonu","hedef_kolon":"not_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_standart_kontrol_id_fkey","cocuk":"kontrol_standart","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kontrol_standart_standart_id_fkey","cocuk":"kontrol_standart","kolon":"standart_id","ebeveyn":"standart","hedef_kolon":"standart_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"kullanici_onaylayan_id_fkey","cocuk":"kullanici","kolon":"onaylayan_id","ebeveyn":"kullanici","hedef_kolon":"kullanici_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"kullanici_personel_id_fkey","cocuk":"kullanici","kolon":"personel_id","ebeveyn":"personel","hedef_kolon":"personel_id","zorunlu":false,"tekil":true,"silme":"RESTRICT"},{"ad":"personel_firma_id_fkey","cocuk":"personel","kolon":"firma_id","ebeveyn":"firma","hedef_kolon":"firma_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"},{"ad":"rapor_imzali_pdf_dosya_id_fkey","cocuk":"rapor","kolon":"imzali_pdf_dosya_id","ebeveyn":"ek_dosya","hedef_kolon":"dosya_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"rapor_kontrol_id_fkey","cocuk":"rapor","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":true,"silme":"RESTRICT"},{"ad":"rapor_onceki_rapor_id_fkey","cocuk":"rapor","kolon":"onceki_rapor_id","ebeveyn":"rapor","hedef_kolon":"rapor_id","zorunlu":false,"tekil":false,"silme":"RESTRICT"},{"ad":"sizdirmazlik_testi_kontrol_id_fkey","cocuk":"sizdirmazlik_testi","kolon":"kontrol_id","ebeveyn":"kontrol","hedef_kolon":"kontrol_id","zorunlu":true,"tekil":true,"silme":"RESTRICT"},{"ad":"yakici_cihaz_baca_id_fkey","cocuk":"yakici_cihaz","kolon":"baca_id","ebeveyn":"baca","hedef_kolon":"baca_id","zorunlu":true,"tekil":false,"silme":"RESTRICT"}];
 function ciz(sec, genel) {
   const svg = sec.querySelector('svg.cizgi'), o = sec.getBoundingClientRect();
   svg.setAttribute('width', o.width); svg.setAttribute('height', o.height);
