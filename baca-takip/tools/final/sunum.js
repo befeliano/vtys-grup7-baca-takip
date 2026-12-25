@@ -70,12 +70,12 @@ pres.addSection({ title: 'Giriş' });
       { x: 0.6 + i * 3.05, y: 5.4, w: 2.9, h: 0.8, fontSize: 14, margin: 0, valign: 'top', isTextBox: true });
   });
   s.addText('Paydaş: Adil Muayene Kontrol ve Eğitim Hizmetleri · Ders: Prof. Dr. Ahmet YAZICI', { x: 0.6, y: 6.6, w: 12, h: 0.4, fontSize: 12, color: KREM, margin: 0, isTextBox: true });
-  s.addNotes('MUSTAFA (0:20). Merhaba, biz Grup 7. Adil Muayene firması için baca kontrol süreçlerini tek bir veri tabanında toplayan Baca Takip ve Kontrol Sistemini geliştirdik. Uygulama şu an adilmuayeneyonetim.com adresinde canlı. Sırasıyla ben amaç ve süreci, Eren veri tabanını, Burak arayüzü ve canlı demoyu, Kıvanç entegrasyonları ve özdeğerlendirmeyi anlatacak.');
+  s.addNotes('BURAK (0:20). Merhaba, biz Grup 7. Adil Muayene firması için baca kontrol süreçlerini tek bir veri tabanında toplayan Baca Takip ve Kontrol Sistemini geliştirdik. Uygulama şu an adilmuayeneyonetim.com adresinde canlı. Ben kısaca sorunu ve amacı anlatacağım; ardından Mustafa süreci ve arayüzü, Eren veri tabanını, Kıvanç canlı demoyu ve entegrasyonları anlatacak.');
 }
 
 // 2 SORUN VE AMAÇ
 {
-  const s = icerik('Sorun: Word ve Excel ile yürüyen baca kontrolü', 'Mustafa', 'MUSTAFA (0:30). Firma iki iş yapıyor: mevcut bacaların periyodik kontrolü ve yeni bacaların proje, montaj, sızdırmazlık süreci. Önceden her şey Word ve Excel ile yürüyordu: aynı adres her raporda farklı yazıldığı için bir bacanın geçmişi bulunamıyordu, periyodik vadeler elle izleniyordu, rapor numaraları elle veriliyordu. Hedefimiz kuralları uygulamaya değil doğrudan veri tabanına emanet eden, rol tabanlı ve sahada internetsiz de çalışan bir sistem kurmaktı.', 'Giriş');
+  const s = icerik('Sorun: Word ve Excel ile yürüyen baca kontrolü', 'Burak', 'BURAK (0:30). Firma iki iş yapıyor: mevcut bacaların periyodik kontrolü ve yeni bacaların proje, montaj, sızdırmazlık süreci. Önceden her şey Word ve Excel ile yürüyordu: aynı adres her raporda farklı yazıldığı için bir bacanın geçmişi bulunamıyordu, periyodik vadeler elle izleniyordu, rapor numaraları elle veriliyordu. Hedefimiz kuralları uygulamaya değil doğrudan veri tabanına emanet eden, rol tabanlı ve sahada internetsiz de çalışan bir sistem kurmaktı.', 'Giriş');
   kart(s, 0.6, 1.5, 5.9, 5.1, BUZ);
   s.addText('Önce', { x: 0.9, y: 1.7, w: 5.3, h: 0.5, fontSize: 22, bold: true, color: C.text2, margin: 0, isTextBox: true });
   s.addText([
@@ -179,7 +179,7 @@ pres.addSection({ title: 'Veri tabanı' });
 // 7 ARAYÜZ
 pres.addSection({ title: 'Arayüz ve demo' });
 {
-  const s = icerik('Arayüz: dört rol, tek akış', 'Burak', 'BURAK (0:40). Arayüz çerçevesiz JavaScript ile yazılmış bir PWA; telefon ve masaüstünde çalışıyor. Dört rol var: yönetici, muayene mühendisi, onay mühendisi ve büro; menü role göre değişiyor. Muayene mühendisi 20 maddelik kontrol listesini U, U.D., N.U. olarak doldurur, çekiş hesabını girer, sistem sonucu kendisi hesaplar. Onay mühendisi raporu onaylayınca QR kodlu A4 rapor oluşur.', 'Arayüz ve demo');
+  const s = icerik('Arayüz: dört rol, tek akış', 'Mustafa', 'MUSTAFA (0:40). Arayüz çerçevesiz JavaScript ile yazılmış bir PWA; telefon ve masaüstünde çalışıyor. Dört rol var: yönetici, muayene mühendisi, onay mühendisi ve büro; menü role göre değişiyor. Muayene mühendisi 20 maddelik kontrol listesini U, U.D., N.U. olarak doldurur, çekiş hesabını girer, sistem sonucu kendisi hesaplar. Onay mühendisi raporu onaylayınca QR kodlu A4 rapor oluşur.', 'Arayüz ve demo');
   [['docs/rapor/ekran_panel.png', 'Panel'], ['docs/rapor/ekran_kontrol_listesi.png', 'Kontrol listesi'], ['docs/rapor/ekran_rapor_onayli.png', 'Onaylı rapor (QR)']].forEach(([p, e], i) => {
     const x = 0.6 + i * 4.1;
     s.addShape(pres.shapes.RECTANGLE, { x, y: 1.5, w: 3.9, h: 4.6, fill: { color: BUZ }, line: { color: 'D5DBE5' } });
@@ -191,7 +191,7 @@ pres.addSection({ title: 'Arayüz ve demo' });
 
 // 8 SAHADA
 {
-  const s = icerik('Sahada: internet yoksa da çalışır', 'Burak', 'BURAK (0:30). Bodrumda, çatıda internet olmayabiliyor. Bağlantı kopunca üstte uyarı şeridi çıkıyor, kayıt cihazda IndexedDB içinde taslak olarak saklanıyor; bağlantı gelince sp_taslak_esitle ile sunucuya yazılıyor. Aynı kaydı başkası değiştirdiyse çakışma olarak gösteriliyor, veri kaybolmuyor. Final döneminde aynı kontrolde ikinci çevrimdışı düzenlemenin kaybolduğu bir hatayı bulup düzelttik ve testini ekledik.', 'Arayüz ve demo');
+  const s = icerik('Sahada: internet yoksa da çalışır', 'Mustafa', 'MUSTAFA (0:30). Bodrumda, çatıda internet olmayabiliyor. Bağlantı kopunca üstte uyarı şeridi çıkıyor, kayıt cihazda IndexedDB içinde taslak olarak saklanıyor; bağlantı gelince sp_taslak_esitle ile sunucuya yazılıyor. Aynı kaydı başkası değiştirdiyse çakışma olarak gösteriliyor, veri kaybolmuyor. Final döneminde aynı kontrolde ikinci çevrimdışı düzenlemenin kaybolduğu bir hatayı bulup düzelttik ve testini ekledik.', 'Arayüz ve demo');
   resim(s, img('docs/final_rapor/img/ekran_cevrimdisi.png'), 0.6, 1.5, 8.0, 5.0);
   resim(s, img('docs/final_rapor/img/ekran_mobil.png'), 8.9, 1.5, 2.3, 5.0);
   s.addText([{ text: 'Taslak', options: { bold: true, breakLine: true } }, { text: 'cihazda saklanır', options: { breakLine: true } }, { text: ' ', options: { breakLine: true } },
@@ -211,23 +211,21 @@ pres.addSection({ title: 'Arayüz ve demo' });
     s.addText(String(i + 1), { x: 0.6, y: 3.6 + i * 0.75, w: 0.5, h: 0.5, fontSize: 16, bold: true, color: NAVY, align: 'center', valign: 'middle', margin: 0, isTextBox: true });
     s.addText(t, { x: 1.3, y: 3.6 + i * 0.75, w: 10, h: 0.5, fontSize: 18, color: 'FFFFFF', valign: 'middle', margin: 0, isTextBox: true });
   });
-  s.addNotes('BURAK (1:20). Ekranı uygulamaya geçiriyorum. 1) Google ile giriş; ilk kez giren kullanıcı onay bekler, yönetici Kullanıcılar ekranından onaylar. 2) Yeni bina eklerken Emek Mahallesi Lale Sokağı 14 yazınca sistem Lale Sk. No:14 kaydını benzer bina olarak gösteriyor. 3) Kontrol listesini dolduruyorum, Boş olanları U yap, kaydet; rapor oluştur, onay mühendisiyle onayla. Aynı kişi onaylamaya çalışırsa hata verir. 4) Raporun QR kodu herkese açık doğrulama sayfasını açıyor. Yedek plan: ?demo=selim.aydin ile giriş gerektirmeyen demo modu.');
+  s.addNotes('KIVANÇ (1:20). Ekranı uygulamaya geçiriyorum. 1) Google ile giriş; ilk kez giren kullanıcı onay bekler, yönetici Kullanıcılar ekranından onaylar. 2) Yeni bina eklerken Emek Mahallesi Lale Sokağı 14 yazınca sistem Lale Sk. No:14 kaydını benzer bina olarak gösteriyor. 3) Kontrol listesini dolduruyorum, Boş olanları U yap, kaydet; rapor oluştur, onay mühendisiyle onayla. Aynı kişi onaylamaya çalışırsa hata verir. 4) Raporun QR kodu herkese açık doğrulama sayfasını açıyor. [Okunmaz, yedek plan] ?demo=selim.aydin ile giriş gerektirmeyen demo modu.');
 }
 
 // 10 ENTEGRASYONLAR
 pres.addSection({ title: 'Entegrasyon ve sonuç' });
 {
-  const s = icerik('Entegrasyonlar', 'Kıvanç', 'KIVANÇ (0:40). Google ile giriş Supabase Auth üzerinden çalışıyor; parola saklamıyoruz, ilk girişte kullanıcı onay bekliyor. Vadesi yaklaşan bacalar için e-posta hatırlatması Edge Function ve Brevo ile canlıda gönderiliyor. Bütün listeler Excel ve CSV olarak, raporlar JSON ve XML olarak dışa aktarılıyor. Firmanın eski raporları Excel, CSV ve doğrudan Word dosyası olarak içe aktarılıyor. SMS entegrasyonunu uygulama tesliminden sonraki sürüme bıraktık.', 'Entegrasyon ve sonuç');
+  const s = icerik('Entegrasyonlar', 'Kıvanç', 'KIVANÇ (0:40). Google ile giriş Supabase Auth üzerinden çalışıyor; parola saklamıyoruz, ilk girişte kullanıcı onay bekliyor. Vadesi yaklaşan bacalar için e-posta hatırlatması Edge Function ve Brevo ile canlıda gönderiliyor. Bütün listeler Excel ve CSV olarak, raporlar JSON ve XML olarak dışa aktarılıyor. Firmanın eski raporları Excel, CSV ve doğrudan Word dosyası olarak içe aktarılıyor. Bütün ekranlar veri tabanına Supabase API üzerinden, satır düzeyi güvenlikle erişiyor.', 'Entegrasyon ve sonuç');
   const e = [['Google ile giriş', 'Supabase Auth · yönetici onayı', 'Canlıda çalışıyor'], ['E-posta hatırlatması', 'Edge Function · Brevo · pg_cron', 'Canlıda çalışıyor'], ['Dışa aktarım', 'XLSX · CSV · JSON · XML', 'Tüm listeler'],
-    ['İçe aktarım', 'Excel · CSV · Word (.docx)', 'Geçmiş raporlar'], ['QR doğrulama', 'Anonim, kişisel veri yok', 'Herkese açık'], ['SMS bildirimi', 'Teslim sonrası sürüm', 'Planlandı']];
+    ['İçe aktarım', 'Excel · CSV · Word (.docx)', 'Geçmiş raporlar'], ['QR doğrulama', 'Anonim, kişisel veri yok', 'Herkese açık'], ['Veri erişim API’si', 'Supabase REST · RPC · RLS', 'Canlıda çalışıyor']];
   e.forEach(([a, b, d], i) => {
     const x = 0.6 + (i % 3) * 4.1, y = 1.5 + Math.floor(i / 3) * 2.6;
-    const son = i === 5;
-    kart(s, x, y, 3.9, 2.35, son ? 'FFFFFF' : BUZ);
-    if (son) s.addShape(pres.shapes.RECTANGLE, { x, y, w: 3.9, h: 2.35, fill: { color: 'FFFFFF' }, line: { color: '9AA1AB', dashType: 'dash' } });
+    kart(s, x, y, 3.9, 2.35, BUZ);
     s.addText(a, { x: x + 0.25, y: y + 0.2, w: 3.4, h: 0.5, fontSize: 19, bold: true, color: C.text2, margin: 0, isTextBox: true });
     s.addText(b, { x: x + 0.25, y: y + 0.75, w: 3.4, h: 0.8, fontSize: 15, color: C.text1, margin: 0, valign: 'top', isTextBox: true });
-    s.addText(d, { x: x + 0.25, y: y + 1.7, w: 3.4, h: 0.4, fontSize: 13, bold: true, color: son ? GRI : TURUNCU, margin: 0, isTextBox: true });
+    s.addText(d, { x: x + 0.25, y: y + 1.7, w: 3.4, h: 0.4, fontSize: 13, bold: true, color: TURUNCU, margin: 0, isTextBox: true });
   });
   rozet(s, 'Öz. 6 · %' + PUAN[5]); kaynak(s, `Bölüm 7, s. ${SAYFA.b7}`);
 }
@@ -250,7 +248,7 @@ pres.addSection({ title: 'Entegrasyon ve sonuç' });
 
 // 12 ÖZDEĞERLENDİRME
 {
-  const s = icerik('Özdeğerlendirme', 'Kıvanç', 'KIVANÇ (0:40). Her başlığın yüzdesini kendi slaytında gösterdik; burada hepsi bir arada. Birinci madde bir değişme oranı: başlangıç hedeflerimiz yüzde 10 oranında genişledi. Uygulamayı yüzde 95 tam entegre, alanda yüzde 85 kullanılabilir görüyoruz; veri yapısı, sorgular, tetikleyici ve yordamlar uygulamaya bağlı. Başarım ve eşzamanlılık canlıda ölçülmediği için bunlara 100 vermedik. Eksik bıraktığımız tek entegrasyon SMS, onu teslimden sonra ekleyeceğiz. Firmaya teslim öncesi gerçek saha verisiyle kabul testi ve sunum için koyduğumuz test verisi sıfırlama düğmesinin kaldırılması kalıyor. Dinlediğiniz için teşekkürler.', 'Entegrasyon ve sonuç');
+  const s = icerik('Özdeğerlendirme', 'Mustafa', 'MUSTAFA (0:40). Her başlığın yüzdesini kendi slaytında gösterdik; burada hepsi bir arada. Birinci madde bir değişme oranı: başlangıç hedeflerimiz yüzde 10 oranında genişledi. Uygulamayı yüzde 95 tam entegre, alanda yüzde 85 kullanılabilir görüyoruz; veri yapısı, sorgular, tetikleyici ve yordamlar uygulamaya bağlı. Başarım ve eşzamanlılık canlıda ölçülmediği için bunlara 100 vermedik. Firmaya teslim öncesi gerçek saha verisiyle kabul testi ve sunum için koyduğumuz test verisi sıfırlama düğmesinin kaldırılması kalıyor. Dinlediğiniz için teşekkürler.', 'Entegrasyon ve sonuç');
   const et = ['1. Amaç-hedeflerde değişme', '2. Veri yapısı', '3. Karmaşık sorgular', '4. Yordam, tetikleyici, hata', '5. Arayüz', '6. Diğer entegrasyonlar', '7. Tam entegre tamamlanma', '8. Alanda kullanılabilirlik', '9. Sunum', '10. Rapor'];
   s.addChart(pres.charts.BAR, [{ name: 'Puan', labels: et, values: PUAN }], {
     x: 0.6, y: 1.4, w: 8.2, h: 5.3, barDir: 'bar', catAxisOrientation: 'maxMin', valAxisMaxVal: 100, valAxisMinVal: 0,
@@ -260,7 +258,7 @@ pres.addSection({ title: 'Entegrasyon ve sonuç' });
   });
   kart(s, 9.1, 1.4, 3.65, 5.3, NAVY);
   s.addText([{ text: 'Sonraki adımlar', options: { bold: true, fontSize: 20, breakLine: true } }, { text: ' ', options: { breakLine: true, fontSize: 8 } },
-    { text: 'SMS bildirimi', options: { bullet: true, breakLine: true } }, { text: 'Gerçek saha verisiyle kabul testi', options: { bullet: true, breakLine: true } },
+    { text: 'Gerçek saha verisiyle kabul testi', options: { bullet: true, breakLine: true } },
     { text: 'Test verisi sıfırlama düğmesinin kaldırılması', options: { bullet: true, breakLine: true } }, { text: 'Canlıda başarım ölçümü', options: { bullet: true } }],
     { x: 9.35, y: 1.6, w: 3.2, h: 4.9, fontSize: 15, color: 'FFFFFF', valign: 'top', paraSpaceAfter: 8, margin: 0, isTextBox: true });
   rozet(s, `Öz. 7 · %${PUAN[6]} / %${PUAN[7]}`); kaynak(s, `Bölüm 9, s. ${SAYFA.b9}`);

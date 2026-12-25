@@ -3,7 +3,7 @@
 Grup 7 · Baca Takip ve Kontrol Sistemi · Teslim adı: `grp_A_7_SunumVideoFinal.mp4` · Teslim 26.12.2026 23.00
 
 Video, `grp_A_7_sunumFinal.pptx` slaytlarını izler; metinler slaytların konuşma notlarıyla aynıdır, aynı akış
-28 Aralık'taki sunumda da kullanılır. Toplam **8:00** (MUSTAFA 1:30 · EREN 2:00 · BURAK 2:30 · KIVANÇ 1:50 · HEP BİRLİKTE 0:10). Sınır 10:00.
+28 Aralık'taki sunumda da kullanılır. Toplam **8:00** (BURAK 0:50 · MUSTAFA 2:30 · EREN 2:00 · KIVANÇ 2:30 · HEP BİRLİKTE 0:10). Sınır 10:00.
 
 ## Çekim öncesi
 
@@ -16,12 +16,12 @@ Video, `grp_A_7_sunumFinal.pptx` slaytlarını izler; metinler slaytların konu�
 
 ## Sahneler
 
-### Sahne 1 · 0:00–0:20 · MUSTAFA
+### Sahne 1 · 0:00–0:20 · BURAK
 
 - **Ekranda:** 1. slayt. Slayt tam ekran; konuşanın kamerası köşede küçük olabilir.
-- **Metin:** "Merhaba, biz Grup 7. Adil Muayene firması için baca kontrol süreçlerini tek bir veri tabanında toplayan Baca Takip ve Kontrol Sistemini geliştirdik. Uygulama şu an adilmuayeneyonetim.com adresinde canlı. Sırasıyla ben amaç ve süreci, Eren veri tabanını, Burak arayüzü ve canlı demoyu, Kıvanç entegrasyonları ve özdeğerlendirmeyi anlatacak."
+- **Metin:** "Merhaba, biz Grup 7. Adil Muayene firması için baca kontrol süreçlerini tek bir veri tabanında toplayan Baca Takip ve Kontrol Sistemini geliştirdik. Uygulama şu an adilmuayeneyonetim.com adresinde canlı. Ben kısaca sorunu ve amacı anlatacağım; ardından Mustafa süreci ve arayüzü, Eren veri tabanını, Kıvanç canlı demoyu ve entegrasyonları anlatacak."
 
-### Sahne 2 · 0:20–0:50 · MUSTAFA
+### Sahne 2 · 0:20–0:50 · BURAK
 
 - **Ekranda:** 2. slayt.
 - **Metin:** "Firma iki iş yapıyor: mevcut bacaların periyodik kontrolü ve yeni bacaların proje, montaj, sızdırmazlık süreci. Önceden her şey Word ve Excel ile yürüyordu: aynı adres her raporda farklı yazıldığı için bir bacanın geçmişi bulunamıyordu, periyodik vadeler elle izleniyordu, rapor numaraları elle veriliyordu. Hedefimiz kuralları uygulamaya değil doğrudan veri tabanına emanet eden, rol tabanlı ve sahada internetsiz de çalışan bir sistem kurmaktı."
@@ -46,35 +46,35 @@ Video, `grp_A_7_sunumFinal.pptx` slaytlarını izler; metinler slaytların konu�
 - **Ekranda:** 6. slayt. Slayttan sonra canlı sitede Veri tabanı nesneleri → sp_raporu_onayla satırına tıklanıp kodu gösterilebilir (yönetici hesabı).
 - **Metin:** "Bir kontrolün hayatı boyunca hangi nesnelerin çalıştığını gösteriyorum. Kontrol açılırken tg_kontrol_denetim süreç sırasını denetler; yeni bacaya periyodik kontrol açmaya çalışırsanız VT001 hatası gelir ve arayüz bunu Türkçe gösterir, sağdaki ekran bu. Kaydederken sp_kontrol_kaydet sürüm denetimi yapar ve ayrıntı değişikliklerini günlüğe yazar. sp_rapor_olustur rapor numarasını üretir, sp_raporu_onayla ikinci mühendisi zorunlu kılar, onaydan sonra kilit tetikleyicisi raporu değiştirilemez yapar. Bütün nesneleri uygulamadaki Veri tabanı nesneleri ekranında kodlarıyla gösterebiliyoruz."
 
-### Sahne 7 · 3:30–4:10 · BURAK
+### Sahne 7 · 3:30–4:10 · MUSTAFA
 
 - **Ekranda:** 7. slayt.
 - **Metin:** "Arayüz çerçevesiz JavaScript ile yazılmış bir PWA; telefon ve masaüstünde çalışıyor. Dört rol var: yönetici, muayene mühendisi, onay mühendisi ve büro; menü role göre değişiyor. Muayene mühendisi 20 maddelik kontrol listesini U, U.D., N.U. olarak doldurur, çekiş hesabını girer, sistem sonucu kendisi hesaplar. Onay mühendisi raporu onaylayınca QR kodlu A4 rapor oluşur."
 
-### Sahne 8 · 4:10–4:40 · BURAK
+### Sahne 8 · 4:10–4:40 · MUSTAFA
 
 - **Ekranda:** 8. slayt. Slayt yeterli; istenirse tarayıcıda ağ kapatılıp Kaydet’e basılan 5 sn’lik kayıt eklenir.
 - **Metin:** "Bodrumda, çatıda internet olmayabiliyor. Bağlantı kopunca üstte uyarı şeridi çıkıyor, kayıt cihazda IndexedDB içinde taslak olarak saklanıyor; bağlantı gelince sp_taslak_esitle ile sunucuya yazılıyor. Aynı kaydı başkası değiştirdiyse çakışma olarak gösteriliyor, veri kaybolmuyor. Final döneminde aynı kontrolde ikinci çevrimdışı düzenlemenin kaybolduğu bir hatayı bulup düzelttik ve testini ekledik."
 
-### Sahne 9 · 4:40–6:00 · BURAK
+### Sahne 9 · 4:40–6:00 · KIVANÇ
 
 - **Ekranda:** 9. slayt. Uygulama kaydı (tek çekim olması gerekmez, sahneler ayrı kaydedilip birleştirilir). E-posta adresleri görünmemeli.
-- **Metin:** "Ekranı uygulamaya geçiriyorum. 1) Google ile giriş; ilk kez giren kullanıcı onay bekler, yönetici Kullanıcılar ekranından onaylar. 2) Yeni bina eklerken Emek Mahallesi Lale Sokağı 14 yazınca sistem Lale Sk. No:14 kaydını benzer bina olarak gösteriyor. 3) Kontrol listesini dolduruyorum, Boş olanları U yap, kaydet; rapor oluştur, onay mühendisiyle onayla. Aynı kişi onaylamaya çalışırsa hata verir. 4) Raporun QR kodu herkese açık doğrulama sayfasını açıyor. Yedek plan: ?demo=selim.aydin ile giriş gerektirmeyen demo modu."
+- **Metin:** "Ekranı uygulamaya geçiriyorum. 1) Google ile giriş; ilk kez giren kullanıcı onay bekler, yönetici Kullanıcılar ekranından onaylar. 2) Yeni bina eklerken Emek Mahallesi Lale Sokağı 14 yazınca sistem Lale Sk. No:14 kaydını benzer bina olarak gösteriyor. 3) Kontrol listesini dolduruyorum, Boş olanları U yap, kaydet; rapor oluştur, onay mühendisiyle onayla. Aynı kişi onaylamaya çalışırsa hata verir. 4) Raporun QR kodu herkese açık doğrulama sayfasını açıyor. [Okunmaz, yedek plan] ?demo=selim.aydin ile giriş gerektirmeyen demo modu."
 
 ### Sahne 10 · 6:00–6:40 · KIVANÇ
 
 - **Ekranda:** 10. slayt. Slayt; istenirse Excel dışa aktarma ve rapordan JSON indirme 5’er sn.
-- **Metin:** "Google ile giriş Supabase Auth üzerinden çalışıyor; parola saklamıyoruz, ilk girişte kullanıcı onay bekliyor. Vadesi yaklaşan bacalar için e-posta hatırlatması Edge Function ve Brevo ile canlıda gönderiliyor. Bütün listeler Excel ve CSV olarak, raporlar JSON ve XML olarak dışa aktarılıyor. Firmanın eski raporları Excel, CSV ve doğrudan Word dosyası olarak içe aktarılıyor. SMS entegrasyonunu uygulama tesliminden sonraki sürüme bıraktık."
+- **Metin:** "Google ile giriş Supabase Auth üzerinden çalışıyor; parola saklamıyoruz, ilk girişte kullanıcı onay bekliyor. Vadesi yaklaşan bacalar için e-posta hatırlatması Edge Function ve Brevo ile canlıda gönderiliyor. Bütün listeler Excel ve CSV olarak, raporlar JSON ve XML olarak dışa aktarılıyor. Firmanın eski raporları Excel, CSV ve doğrudan Word dosyası olarak içe aktarılıyor. Bütün ekranlar veri tabanına Supabase API üzerinden, satır düzeyi güvenlikle erişiyor."
 
 ### Sahne 11 · 6:40–7:10 · KIVANÇ
 
 - **Ekranda:** 11. slayt.
 - **Metin:** "Uygulama dosyaları Hostinger üzerinde adilmuayeneyonetim.com alan adında; veri tabanı, kimlik doğrulama, dosya deposu ve e-posta fonksiyonu Supabase üzerinde. Kurulum tek bir SQL dosyasıyla, sonraki değişiklikler güncelleme yamalarıyla yapılıyor. Kod GitHubda; şifreli günlük yedek ve aylık geri yükleme iş akışları hazır, henüz çalıştırılmadı."
 
-### Sahne 12 · 7:10–7:50 · KIVANÇ
+### Sahne 12 · 7:10–7:50 · MUSTAFA
 
 - **Ekranda:** 12. slayt.
-- **Metin:** "Her başlığın yüzdesini kendi slaytında gösterdik; burada hepsi bir arada. Birinci madde bir değişme oranı: başlangıç hedeflerimiz yüzde 10 oranında genişledi. Uygulamayı yüzde 95 tam entegre, alanda yüzde 85 kullanılabilir görüyoruz; veri yapısı, sorgular, tetikleyici ve yordamlar uygulamaya bağlı. Başarım ve eşzamanlılık canlıda ölçülmediği için bunlara 100 vermedik. Eksik bıraktığımız tek entegrasyon SMS, onu teslimden sonra ekleyeceğiz. Firmaya teslim öncesi gerçek saha verisiyle kabul testi ve sunum için koyduğumuz test verisi sıfırlama düğmesinin kaldırılması kalıyor. Dinlediğiniz için teşekkürler."
+- **Metin:** "Her başlığın yüzdesini kendi slaytında gösterdik; burada hepsi bir arada. Birinci madde bir değişme oranı: başlangıç hedeflerimiz yüzde 10 oranında genişledi. Uygulamayı yüzde 95 tam entegre, alanda yüzde 85 kullanılabilir görüyoruz; veri yapısı, sorgular, tetikleyici ve yordamlar uygulamaya bağlı. Başarım ve eşzamanlılık canlıda ölçülmediği için bunlara 100 vermedik. Firmaya teslim öncesi gerçek saha verisiyle kabul testi ve sunum için koyduğumuz test verisi sıfırlama düğmesinin kaldırılması kalıyor. Dinlediğiniz için teşekkürler."
 
 ### Sahne 13 · 7:50–8:00 · HEP BİRLİKTE
 
